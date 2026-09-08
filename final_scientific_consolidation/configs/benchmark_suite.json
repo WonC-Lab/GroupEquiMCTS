@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "obs_radius": 3,
+  "max_episode_steps": 48,
+  "collision_system": "block_both",
+  "pogema_commit": "2e27a16af86fe47dfa62ab2f685a659ed5dc9910",
+  "use_cuda": false,
+  "methods": ["bfs_greedy", "static_puct", "esp_dts_heuristic", "centralized_joint_oracle"],
+  "search": {
+    "simulations": 16,
+    "max_depth": 4,
+    "c_puct": 1.4,
+    "gamma": 0.95,
+    "temperature": 0.2,
+    "commitment_horizon": 4,
+    "oracle_expansions": 500
+  },
+  "model": {"hidden_dim": 64, "num_layers": 2, "num_heads": 4},
+  "instances": [{"family": "random", "seed": 101, "height": 8, "width": 8, "num_agents": 4, "density": 0.1}]
+}

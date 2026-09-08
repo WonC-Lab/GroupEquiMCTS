@@ -1,0 +1,39 @@
+================================================================================
+JAAMAS SUBMISSION METADATA & DECLARATIONS (COPY-PASTE READY FOR EDITORIAL MANAGER)
+================================================================================
+
+TITLE:
+Permutation-Equivariant Decentralized Tree Search and the Limits of Exchangeable Resource Arbitration in Multi-Agent Path Finding
+
+AUTHOR:
+WonChan Cho
+Department of Mathematics, Sungkyunkwan University, Suwon 16419, Republic of Korea
+Email: chln0124@skku.edu
+
+ARTICLE TYPE:
+Regular Research Article
+
+ABSTRACT:
+Decentralized Multi-Agent Path Finding (MAPF) in geometrically constrained environments poses fundamental symmetry-breaking challenges. When decentralized planners resolve symmetric encounters using storage order, fixed identifiers, or index-dependent tie-breaking, arbitrary priority biases induce oscillatory livelocks and uncoordinated bottleneck contention. We present ESP-DTS (Exchangeable Symmetry-Preserving Decentralized Tree Search), combining finite-budget permutation-equivariant decentralized Monte Carlo tree search (PE-PUCT) with an index-neutral, exchangeable local resource reservation protocol (ELRP). We prove that PE-PUCT is pathwise permutation-equivariant under coupled randomness (Theorem 1) and induces one-step closed-loop action equivariance (Proposition 2). To arbitrate access to shared bottlenecks without label privilege, ELRP coordinates blocker yielding and establishes a conditional finite-horizon clearance bound for preparation-admissible closed contention queues (Theorem 2). Across an audited campaign of 24,200 valid real method executions across 1,100 unique physical instances, we delineate the empirical behavior and operational boundaries of the architecture. In 4-agent bottlenecks (N_physical = 200), reservation provides primary feasibility, achieving a 30.0% success rate for ESP-DTS versus 0.0% for canonical PIBT and MATS-style decentralized MCTS (+30.0 percentage points gain). Under permutation stress testing across 24 relabellings, PE-PUCT exhibited zero violating physical orbits (0/200, 95% CI [0.00%, 1.83%]). Conversely, an open-grid causal diagnostic (N_physical = 100) reveals that disabling reservation increases success from 30.0% to 76.0% (+46.0 pp), identifying a strong reservation-induced over-coordination effect in unconstrained topologies. At M >= 32, all evaluated decentralized methods collapse to 0% success due to combined finite-horizon limits (34%--47% statically infeasible) and dense stay-at-goal blocking.
+
+KEYWORDS (6):
+Multi-Agent Path Finding; Decentralized Planning; Monte Carlo Tree Search; Permutation Equivariance; Multi-Agent Coordination; Resource Arbitration
+
+FUNDING:
+The author declares that no funds, grants, or other support were received during the preparation of this manuscript.
+
+COMPETING INTERESTS:
+The author has no competing interests to declare that are relevant to the content of this article.
+
+USE OF GENERATIVE AI:
+Generative AI tools were used for software and editorial assistance. All scientific content, code, results, and conclusions were independently verified by the author.
+
+DATA AND CODE AVAILABILITY:
+All 24,200 valid real method executions are cataloged in FINAL_VALID_REAL_RUN_REGISTRY.csv and verified against FINAL_MANUSCRIPT_CLAIM_LEDGER.csv. Source code, run manifests, and analysis scripts are organized in the companion repository and will be made available upon reasonable request.
+
+ETHICAL APPROVAL:
+Not applicable. This study does not involve human participants, animals, or sensitive personal data.
+
+AUTHORS' CONTRIBUTIONS:
+WonChan Cho is the sole author who conceived the study, developed the mathematical theory and proofs, implemented the algorithms, executed and audited the experimental campaigns, analyzed the data, and wrote the manuscript.
+================================================================================

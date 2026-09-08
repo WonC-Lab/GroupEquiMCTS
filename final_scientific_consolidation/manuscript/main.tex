@@ -1,0 +1,1164 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{graphicx}
+\graphicspath{{../figures/}{figures/}}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{authblk}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+\usepackage{microtype}
+\usepackage{url}
+\setlength{\emergencystretch}{2em}
+
+% Theorem Environments
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\newtheorem{assumption}{Assumption}
+
+\title{\textbf{Permutation-Equivariant Decentralized Tree Search and the Limits of Exchangeable Resource Arbitration in Multi-Agent Path Finding}}
+
+\author{WonChan Cho\thanks{Email: \texttt{chln0124@skku.edu}}}
+\affil{Department of Mathematics, Sungkyunkwan University, Suwon, Republic of Korea}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Decentralized Multi-Agent Path Finding (MAPF) in geometrically constrained environments poses a dual symmetry challenge: homogeneous agents should not receive arbitrary priority from numerical labels, yet physical bottleneck conflicts still require symmetry breaking. We present ESP-DTS (Exchangeable Symmetry-Preserving Decentralized Tree Search), which combines a finite-budget permutation-equivariant decentralized Monte Carlo tree-search operator (PE-PUCT) with an index-neutral Exchangeable Local Resource Reservation Protocol (ELRP). We prove pathwise permutation equivariance of PE-PUCT under coupled randomness and one-step closed-loop action equivariance under deterministic synchronous execution. For bottleneck arbitration, ELRP coordinates blocker yielding and admits a conditional finite-horizon clearance bound for preparation-admissible closed contention queues. An audited campaign comprises 24,200 valid real method executions over 1,100 unique physical instances. On 200 four-agent bottleneck instances, ESP-DTS achieves 30.0\% success, whereas a canonical Priority Inheritance with Backtracking baseline and MATS-style decentralized tree search both achieve 0.0\%. Under 24 agent relabellings, PE-PUCT shows no violating physical orbit among 200 tested orbits (95\% confidence interval [0.00\%, 1.83\%]). In a matched open-grid diagnostic, disabling reservation increases success from 30.0\% to 76.0\%, revealing a strong reservation-induced over-coordination effect. At 32 or more agents, zero-success regimes reflect both finite-horizon infeasibility and dense stay-at-goal blocking. These results separate label-equivariant search from physical arbitration while exposing the operating limits of local reservation.
+\end{abstract}
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} Multi-Agent Path Finding $\cdot$ Decentralized Planning $\cdot$ Monte Carlo Tree Search $\cdot$ Permutation Equivariance $\cdot$ Multi-Agent Coordination $\cdot$ Resource Arbitration
+
+\section{Introduction}
+\label{sec:introduction}
+Multi-Agent Path Finding (MAPF) is the computational problem of routing multiple agents from designated start locations to target goals on a shared spatial graph while avoiding mutual collisions~\cite{stern2019mapf}. Centralized search algorithms, such as Conflict-Based Search (CBS)~\cite{sharon2015cbs}, Enhanced CBS (ECBS)~\cite{barer2014ecbs}, Explicit Estimation CBS (EECBS)~\cite{li2021eecbs}, and Lazy Constraint Search (LaCAM)~\cite{okumura2023lacam}, offer strong completeness properties under centralized control. However, their computational scalability and centralized communication assumptions become fundamentally constrained in large-scale multi-robot systems, automated warehouses, and dense logistics networks where communication is localized and decisions must be computed in real time.
+
+Consequently, decentralized coordination has emerged as an essential paradigm. In decentralized MAPF, agents plan individual trajectories under partial observability of dynamic teammates and bounded local wireless communication. Despite substantial progress in rule-based coordination~\cite{okumura2019pibt,okumura2022pibt}, multi-agent reinforcement learning (MARL) and planning-learning hybrids~\cite{damani2021primal2,wang2023scrimp,ma2021dhc,skrynnik2024learntofollow}, windowed search~\cite{veerapaneni2025winc}, and decentralized tree search~\cite{skrynnik2024matslp}, severe coordination failures remain pervasive in symmetric environments. When homogeneous agents encounter narrow spatial bottlenecks (e.g., single-lane corridors or constrictions), symmetric policy proposals lead to recurrent livelocks, oscillatory entry-exit behavior, and mutual blocking.
+
+\subsection{The Dual Symmetry Problem in Decentralized MAPF}
+Decentralized path planning suffers from a fundamental duality regarding symmetry:
+\begin{enumerate}
+    \item \textbf{Search Representation Symmetry}: Some decentralized implementations can introduce artificial label asymmetry when otherwise symmetric operations depend on storage order, fixed identifiers, or index-dependent tie-breaking ($i \in \{1, \dots, M\}$) during tree search expansion or tie-breaking. This introduces artificial label asymmetry: agents with lower numerical indices receive systematic decision privileges regardless of their spatial context, arrival order, or task urgency. When storage orders are permuted, such algorithms produce divergent search trees and conflicting action recommendations.
+    \item \textbf{Physical Spatial Symmetry Breaking}: Conversely, in symmetric exclusive-resource encounters, identical decentralized proposals can produce mutual blocking unless some physical arbitration or asymmetric coordination mechanism resolves the conflict. In narrow corridors, two opposing agents cannot both advance simultaneously; physical progress requires breaking symmetry at the resource level.
+\end{enumerate}
+These two sources of symmetry motivate treating search representation and physical arbitration separately, avoiding arbitrary priority biases while coordinating physical contention through fixed identity rankings, or maintaining search symmetry but deadlocking physically at geometric chokepoints.
+
+\subsection{Architectural Decoupling in ESP-DTS}
+In this paper, we resolve this foundational challenge by decoupling decentralized MAPF into two mathematically structured layers:
+\begin{enumerate}
+    \item \textbf{Search Representation Layer}: The decentralized search operator is designed to be formally permutation-equivariant with respect to homogeneous teammate relabellings. Under permutation-coupled randomness, the focal agent's tree search visitations, running value estimates, and action probabilities are invariant to internal indexing.
+    \item \textbf{Spatial Arbitration Layer}: Physically necessary symmetry breaking at shared spatial bottlenecks is managed through an index-neutral, exchangeable local reservation protocol (ELRP). Contention is resolved on demand using continuous uniform tokens and dynamic waiting ages, ensuring that winner selection is distributionally exchangeable and almost surely unique, without conferring static numerical privilege.
+\end{enumerate}
+
+\subsection{Authoritative Contribution Hierarchy and Verified Scope}
+The contributions of this work are strictly anchored to audited empirical and theoretical artifacts:
+\begin{enumerate}
+    \item \textbf{Permutation-Equivariant Decentralized PUCT Theory}: We establish the finite-budget pathwise permutation equivariance of decentralized PUCT search under permutation-coupled randomness (Theorem~\ref{thm:search_equivariance}), prove distributional equivariance under exchangeable random measures (Corollary~\ref{cor:distributional_equivariance}), and establish one-step closed-loop action equivariance under deterministic synchronous transitions (Proposition~\ref{prop:closed_loop_equivariance}), formalizing multi-yielder yield-assignment operator covariance.
+    \item \textbf{Exchangeable Constructive ELRP with Conditional Clearance Bound}: We formalize the Exchangeable Local Resource Reservation Protocol (ELRP) governed by an active, constructive finite-state machine (PREPARE FSM). We prove a conditional finite-sum clearance-time bound for preparation-admissible closed contention queues under explicit preparation-time limits $L_{\mathrm{prepare}}^{(k)} = \mathrm{local\_capacity} \times \max(1, |\mathrm{blockers}|^{(k)})$ (Theorem~\ref{thm:resource_clearance}) and derive the corresponding uniform bound corollary (Corollary~\ref{cor:uniform_clearance}).
+    \item \textbf{Matched Mechanism Experiments and Permutation Implementation Stress Test}: Through a factorial ablation on 4-agent bottlenecks ($N_{\mathrm{physical}}=200$, 1,200 real runs), we show that reservation is the primary determinant of bottleneck feasibility (+29.00 pp, cluster-adjusted 95\% CI [+22.78, +35.22] pp). Under permutation stress testing across 24 relabellings ($N=19,200$ runs), PE-PUCT achieved zero violating physical orbits (0/200, 95\% CI [0.00\%, 1.83\%]). Multi-step commitment $K=2$ achieves a 7.06\% relative reduction in replanning frequency per active agent-step ($0.7677 \to 0.7135$), while matched aging regularization yields a limited-exposure null result on waiting latencies ($\Delta = 0.00$ steps).
+    \item \textbf{Supported-Domain Comparison and Causally Diagnosed Failure Frontier}: In the supported $M=4$ bottleneck regime ($N_{\mathrm{physical}}=200$), ESP-DTS achieves 30.0\% success versus 0.0\% for canonical PIBT and MATS-style decentralized MCTS (budget-matched $B=8$ and higher-budget $B=32$). Conversely, matched Reservation ON/OFF diagnostics on open grids ($N_{\mathrm{physical}}=100$) show that disabling the implemented reservation mechanism recovers 46.0 percentage points of success (30.0\% to 76.0\%), with lease-timeout failures disappearing. The failure traces implicate static-resource-triggered over-coordination as the dominant observed mechanism.
+\end{enumerate}
+
+\section{Related Work}
+\label{sec:related_work}
+
+\subsection{Centralized and Search-Based MAPF}
+Multi-Agent Path Finding on shared graphs has been extensively investigated in centralized settings with complete state information. Classical optimal algorithms such as Conflict-Based Search (CBS)~\cite{sharon2015cbs} resolve spatio-temporal conflicts by branching on individual agent constraints within a two-level search tree. To scale to larger problem instances, bounded-suboptimal extensions including Enhanced CBS (ECBS)~\cite{barer2014ecbs} and Explicit Estimation CBS (EECBS)~\cite{li2021eecbs} introduce focal searches using inadmissible heuristic distance estimators. For dense agent configurations, Lazy Constraint Search (LaCAM)~\cite{okumura2023lacam} accelerates joint configuration space exploration by lazily accumulating constraints and utilizing a low-level priority inheritance mechanism to propose candidate transitions. Recently, LaGAT~\cite{jain2026lagat} integrated graph attention networks into the LaCAM framework to guide centralized search in dense multi-agent domains. Centralized corridor reasoning (MACR)~\cite{ni2026corridor} formalizes geometric corridor conflict resolution within CBS constraint trees. Furthermore, Windowed MAPF with completeness guarantees (WinC-MAPF)~\cite{veerapaneni2025winc} addresses lifelong pathfinding by interleaving bounded-window centralized search with global completeness invariants. Token-passing frameworks~\cite{ma2017tp} maintain centralized reservation tables for continuous pickup-and-delivery routing. While effective when a centralized coordinator with instantaneous global observability is available, these approaches cannot be deployed directly on decentralized multi-robot platforms subject to localized wireless communication horizons.
+
+\paragraph{Search-Space Path Symmetry vs. Agent-Label Permutation Equivariance.}
+We highlight an essential formal distinction between two disparate notions of ``symmetry'' in the MAPF literature. In centralized search (e.g., CBS symmetry reasoning~\cite{li2021eecbs} and corridor reasoning~\cite{ni2026corridor}), symmetry reasoning addresses \emph{geometric and path conflict symmetries} in the joint search space---namely, symmetric pairs of paths that produce identical constraint conflicts across temporal horizons. In contrast, our work addresses \emph{agent-label permutation equivariance} of the decentralized search and decision operators under homogeneous agent relabellings. These concepts are conceptually complementary but mathematically distinct: search-space symmetry resolution prunes symmetric branch paths in centralized constraint trees, whereas agent-label permutation equivariance ensures that decentralized policy and value operators do not introduce artificial numerical priority privileges under agent permutations.
+
+\subsection{Rule-Based and Priority Inheritance Methods}
+Priority Inheritance with Backtracking (PIBT)~\cite{okumura2019pibt,okumura2022pibt} serves as an established rule-based algorithm for reactive coordination. PIBT assigns agents unique dynamic priorities at each timestep and uses priority inheritance with recursive backtracking to resolve local conflicts; higher-priority agents iteratively reserve candidate cells and push lower-priority agents along valid directions, backtracking if cycles or unresolved conflicts arise. PIBT is a computationally lightweight reactive method that constructs one-step collision-free joint moves through dynamic priority inheritance and recursive backtracking. However, PIBT is a purely reactive one-step scheme lacking lookahead tree search. When symmetric opposing traffic meets in narrow single-lane bottlenecks without forward simulation, priority oscillations and cyclic pushing frequently induce livelocks. In our empirical evaluations, we benchmark against verified canonical PIBT reimplementations.
+
+\subsection{Decentralized Tree Search, Learning, and Hybrid Methods}
+To introduce forward simulation into decentralized execution, decentralized Monte Carlo Tree Search (MCTS) has emerged as an effective paradigm. MATS-LP~\cite{skrynnik2024matslp} combined decentralized MCTS with learned policy guidance in the POGEMA benchmark environment~\cite{skrynnik2022pogema}, exchanging message proposals to align simulated rollouts among neighboring agents. Multi-agent reinforcement learning (MARL) methods, including PRIMAL2~\cite{damani2021primal2}, DHC~\cite{ma2021dhc}, and SCRIMP~\cite{wang2023scrimp}, train neural networks using local field-of-view observations and graph or transformer communication. In addition, planning-learning hybrids such as Learn to Follow~\cite{skrynnik2024learntofollow} combine multi-agent path planning with learned follow-guidance to navigate complex layouts. While attention-based MARL policies frequently use permutation-invariant pooling over neighbor features, they lack formal finite-budget tree search equivariance guarantees and frequently suffer out-of-distribution deadlocks in dense geometric bottlenecks. In our comparative evaluations, we benchmark against verified canonical PIBT alongside a MATS-style decentralized MCTS comparator (evaluating both budget-matched $B=8$ and higher-budget $B=32$ configurations), while documenting why neural baselines without matched training checkpoints and centralized references that failed our final validation gate are methodologically omitted (see Section~\ref{sec:baseline_comparison} and Appendix~\ref{app:baseline_implementations}).
+
+\subsection{Spatial Reservation and Distributed Mutual Exclusion}
+Spatial reservation tables and mutual exclusion primitives date back to classical distributed computing and cooperative robotics~\cite{ricart1981optimal,silver2005cooperative}. Classical distributed mutual-exclusion schemes generally incur explicit message-exchange protocols and assume communication semantics that differ from the resource-local MAPF execution model considered here. In contrast, ESP-DTS formalizes a fully localized 1-hop reservation protocol that operates in an index-neutral manner, preserving closed-loop permutation equivariance under the deterministic, synchronous conditions of Proposition~\ref{prop:closed_loop_equivariance}.
+
+\section{Problem Formulation and Information Structure}
+\label{sec:formulation}
+
+\subsection{Physical MAPF State}
+Let $\mathcal{G} = (\mathcal{V}_{\mathrm{free}}, \mathcal{E})$ denote an undirected, 4-connected 2D grid graph, where $\mathcal{V}_{\mathrm{free}} \subset \mathbb{Z}^2$ is the set of traversable cells and $\mathcal{E}$ represents valid cardinal edges. A set of $M$ homogeneous agents is indexed by $\mathcal{I} = \{1, \dots, M\}$. At discrete time $t \in \mathbb{N}_0$, each agent $i \in \mathcal{I}$ occupies a distinct vertex $x_i(t) \in \mathcal{V}_{\mathrm{free}}$ and has a static destination goal $g_i \in \mathcal{V}_{\mathrm{free}}$. The joint physical state is denoted by $\mathbf{x}(t) = (x_1(t), \dots, x_M(t)) \in \mathcal{V}_{\mathrm{free}}^M$, where $x_i(t) \ne x_j(t)$ for all $i \ne j$.
+
+At each timestep, agent $i$ selects a discrete action $a_i(t)$ from the spatial action space:
+\begin{equation}
+\mathcal{A} = \{\mathrm{WAIT}, \mathrm{NORTH}, \mathrm{SOUTH}, \mathrm{EAST}, \mathrm{WEST}\},
+\end{equation}
+corresponding to geometric displacement vectors $\Delta(a) \in \{(0,0), (0,1), (0,-1), (1,0), (-1,0)\}$. A joint action $\mathbf{a}(t) = (a_1(t), \dots, a_M(t)) \in \mathcal{A}^M$ is valid if and only if:
+\begin{enumerate}
+    \item \textbf{Vertex Collision Freedom}: $x_i(t) + \Delta(a_i(t)) \ne x_j(t) + \Delta(a_j(t))$ for all $i \ne j$.
+    \item \textbf{Edge Collision Freedom}: No swapping occurs: if $x_i(t) + \Delta(a_i(t)) = x_j(t)$, then $x_j(t) + \Delta(a_j(t)) \ne x_i(t)$ for all $i \ne j$.
+    \item \textbf{Map Boundary Compliance}: $x_i(t) + \Delta(a_i(t)) \in \mathcal{V}_{\mathrm{free}}$ for all $i \in \mathcal{I}$.
+\end{enumerate}
+
+\paragraph{Collision-at-Target Semantics.} We adopt stay-at-goal collision semantics: after reaching its destination $g_i$, an agent remains stationary at $g_i$ ($a_i(t) = \mathrm{WAIT}$) and continues to act as a physical obstacle to other agents until all $M$ agents have reached their respective goals or maximum horizon $H$ is exhausted.
+
+\subsection{Information Structure and Decentralized Constraints}
+Execution is coordinator-free and policies are computed independently by each agent. Dynamic teammate information is radius-restricted by $R_{\mathrm{obs}}$ and $R_{\mathrm{comm}}$:
+\begin{enumerate}
+    \item \textbf{Static Map Knowledge}: The static obstacle graph $\mathcal{G}$ is globally known offline. Agents compute static backward breadth-first search (BFS) heuristic tables $d_{\mathcal{G}}(x, g_i)$ offline.
+    \item \textbf{Local Dynamic Observation}: At time $t$, agent $i$ observes the positions, goals, and protocol states of other agents strictly within a Chebyshev observation radius $R_{\mathrm{obs}}$.
+    \item \textbf{Self-Excluding Wireless Communication}: Agents broadcast coordination messages to peers within communication radius $R_{\mathrm{comm}}$. The self-excluding dynamic communication neighborhood is:
+    \begin{equation}
+    \mathcal{N}_i(t) = \{j \in \mathcal{I} \setminus \{i\} \mid \|x_i(t) - x_j(t)\|_\infty \le R_{\mathrm{comm}}\}.
+    \end{equation}
+    The geometric communication graph is $\mathcal{G}_{\mathrm{comm}}(t) = (\mathcal{I}, \mathcal{E}_{\mathrm{comm}}(t))$ with $(i, j) \in \mathcal{E}_{\mathrm{comm}}(t) \iff j \in \mathcal{N}_i(t)$.
+\end{enumerate}
+
+\paragraph{Observation and Communication Coverage in Phase-I Benchmark.}
+In our Phase-I experimental campaign on the $9 \times 9$ grid (spatial coordinates in $[0, 8] \times [0, 8]$), setting $R_{\mathrm{obs}} = R_{\mathrm{comm}} = 8$ implies that the Chebyshev distance between any two grid cells satisfies $\|x - y\|_\infty \le 8$. Consequently, the dynamic communication neighborhood encompasses all agents ($\mathcal{N}_i(t) = \mathcal{I} \setminus \{i\}$), meaning the geometric communication graph $\mathcal{G}_{\mathrm{comm}}(t)$ is a complete graph (clique). Under this parameterization, decentralized agents operate with global communication coverage and full map visibility across the $9 \times 9$ grid. While algorithmic execution, state tracking, and MCTS tree policies remain agent-wise decentralized in computation (each agent computes its own policy independently without a centralized coordinator), this parameterization induces complete communication coverage on the $9 \times 9$ grid and does not test multi-hop partitioned wireless topologies. The effects of localized, non-clique communication are evaluated on larger grid layouts ($21 \times 21$ and $32 \times 32$) in Section~\ref{sec:baseline_comparison}.
+
+\subsection{Geometric Bottleneck Resource Abstraction}
+\label{sec:resource_abstraction}
+A bottleneck spatial resource $r \in \mathcal{R}(\mathcal{G})$ is an offline-extracted geometric structure representing a narrow chokepoint (e.g., a single-lane corridor or constriction). Formally, each resource is defined as a 5-tuple:
+\begin{equation}
+r = (\mathcal{C}(r), B_{0,r}, B_{1,r}, E_{0,r}, E_{1,r}),
+\end{equation}
+where:
+\begin{itemize}
+    \item $\mathcal{C}(r) \subset \mathcal{V}_{\mathrm{free}}$ is the set of critical core corridor cells.
+    \item $B_{0,r}, B_{1,r} \subset \mathcal{V}_{\mathrm{free}}$ are the entry boundary cells at opposing ends (side 0 and side 1).
+    \item $E_{0,r}, E_{1,r} \subset \mathcal{V}_{\mathrm{free}}$ are the exterior staging and exit clearance cells adjacent to $B_{0,r}$ and $B_{1,r}$, respectively.
+\end{itemize}
+A resource is active for agent $i$ if agent $i$ resides within distance $R_{\mathrm{res}}$ of boundary $B_{s,r}$ and its static shortest path traverses core $\mathcal{C}(r)$.
+
+\section{Theoretical Foundations: Symmetries and Exchangeable Arbitration}
+\label{sec:theoretical_foundations}
+
+\subsection{Mathematical Types and Symmetric Group Action}
+Let $\mathcal{S}_M$ denote the symmetric group of all bijections $\sigma: \mathcal{I} \to \mathcal{I}$. To establish formal equivariance, we define the typed group action $P_\sigma$ acting on system objects.
+
+\begin{definition}[Typed Group Action $P_\sigma$]
+\label{def:group_action}
+For any permutation $\sigma \in \mathcal{S}_M$:
+\begin{enumerate}
+    \item \textbf{Agent-Indexed Tuples}: For any joint state vector $\mathbf{v} = (v_1, \dots, v_M)$, the permuted vector $P_\sigma \mathbf{v}$ satisfies:
+    \begin{equation}
+    (P_\sigma \mathbf{v})_{\sigma(i)} = v_i \quad \iff \quad (P_\sigma \mathbf{v})_i = v_{\sigma^{-1}(i)}.
+    \end{equation}
+    \item \textbf{Local Spatial Actions}: A local action $a \in \mathcal{A}$ denotes a physical displacement vector $\Delta(a) \in \mathbb{Z}^2$ in the world coordinate frame. Spatial action symbols are invariants under agent relabelling:
+    \begin{equation}
+    P_\sigma a = a.
+    \end{equation}
+    \item \textbf{Static Spatial Features}: The static grid $\mathcal{G}$, obstacle set $\mathcal{V}_{\mathrm{obs}}$, and offline extracted spatial resources $\mathcal{R}(\mathcal{G})$ are physical invariants:
+    \begin{equation}
+    P_\sigma \mathcal{G} = \mathcal{G}, \quad P_\sigma \mathcal{R}(\mathcal{G}) = \mathcal{R}(\mathcal{G}).
+    \end{equation}
+    \item \textbf{Permutation-Coupled Random Tape}: A joint random tape $\boldsymbol{\omega} = (\omega_1, \dots, \omega_M)$ assigns random draws to agent slots, transforming as:
+    \begin{equation}
+    (P_\sigma \boldsymbol{\omega})_{\sigma(i)} = \omega_i.
+    \end{equation}
+\end{enumerate}
+\end{definition}
+
+\subsection{Structural Equivariance Lemmas}
+Let $z_t = (\mathbf{x}(t), \mathbf{g}, \mathbf{c}_{t-1}, \mathbf{w}(t), \boldsymbol{\xi}^{\mathrm{active}}(t))$ denote the full pre-search system state at timestep $t$, containing physical positions, goals, previous-step commitments $\mathbf{c}_{t-1}$, waiting ages $\mathbf{w}(t)$, and active contention tokens $\boldsymbol{\xi}^{\mathrm{active}}(t)$.
+
+\begin{lemma}[Observation and Communication Graph Equivariance]
+\label{lem:observation_equivariance}
+Under Definition~\ref{def:group_action}:
+\begin{enumerate}
+    \item The communication graph satisfies $(\sigma(i), \sigma(j)) \in \mathcal{E}_{\mathrm{comm}}(P_\sigma z_t) \iff (i, j) \in \mathcal{E}_{\mathrm{comm}}(z_t)$.
+    \item The local observation operator $O_i^{\mathrm{pre}}(z_t)$ satisfies:
+    \begin{equation}
+    O_{\sigma(i)}^{\mathrm{pre}}(P_\sigma z_t) = \mathrm{Relabel}_\sigma\big( O_i^{\mathrm{pre}}(z_t) \big),
+    \end{equation}
+    where $\mathrm{Relabel}_\sigma$ permutes neighbor identity slots while preserving relative spatial displacements and scalar protocol attributes.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Under permutation $P_\sigma$, agent $\sigma(i)$ has coordinate $(P_\sigma \mathbf{x})_{\sigma(i)} = x_i$. The pairwise metric $\|(P_\sigma \mathbf{x})_{\sigma(i)} - (P_\sigma \mathbf{x})_{\sigma(j)}\|_\infty = \|x_i - x_j\|_\infty$ is invariant, preserving edge existence. Since $O_i^{\mathrm{pre}}$ gathers coordinates and scalar states within radius $R_{\mathrm{obs}}$, permuting indices reindexes neighbor records without altering physical offsets.
+\end{proof}
+
+\begin{lemma}[Guidance Prior and Teammate Predictor Equivariance]
+\label{lem:guidance_equivariance}
+The BFS heuristic policy prior $P_i(a \mid z_t)$, heuristic value estimate $V_i(z_t)$, and teammate intention predictor $q_j(a \mid O_i^{\mathrm{pre}}(z_t))$ satisfy:
+\begin{align}
+P_{\sigma(i)}\big(a \mid P_\sigma z_t\big) &= P_i(a \mid z_t), \\
+V_{\sigma(i)}(P_\sigma z_t) &= V_i(z_t), \\
+q_{\sigma(j)}\big(a \mid O_{\sigma(i)}^{\mathrm{pre}}(P_\sigma z_t)\big) &= q_j\big(a \mid O_i^{\mathrm{pre}}(z_t)\big).
+\end{align}
+\end{lemma}
+\begin{proof}
+The BFS shortest-path distance $d_{\mathcal{G}}(x_i, g_i)$ depends strictly on coordinate pair $(x_i, g_i)$ on static grid $\mathcal{G}$. For agent $\sigma(i)$ under $P_\sigma z_t$, position is $x_i$ and goal is $g_i$, yielding identical distance and identical optimal action set $\mathcal{A}_i^*$. The teammate predictor $q_j$ evaluates neighbor shortest paths or reads previous commitments $c_{j, t-1}$, both of which transform equivariantly under Lemma~\ref{lem:observation_equivariance}.
+\end{proof}
+
+\subsection{Exchangeable Priority, Contender Sets, and Transport Addressing}
+Let $\Gamma_r(t) \subset \mathcal{I}$ denote the contender set of agents actively claiming resource $r$ at timestep $t$. To break physical spatial symmetries without assigning privileged status to fixed numerical labels, agents evaluate contention using dynamic waiting ages $w_i(t) \in \mathbb{N}_0$ and contention tokens $\xi_i(t)$.
+
+\begin{proposition}[Almost-Sure Unique Priority under Continuous Tokens]
+\label{prop:unique_priority}
+Let contention tokens $\xi_i(t) \sim \mathrm{Uniform}(0, 1)$ be drawn independently from a continuous uniform probability measure for all $i \in \mathcal{I}$. For any finite contender set $\Gamma_r(t) \subset \mathcal{I}$, the probability of a priority collision satisfies:
+\begin{equation}
+\mathbb{P}\left( \exists i \ne j \in \Gamma_r(t) \;:\; \big(w_i(t),\, \xi_i(t)\big) = \big(w_j(t),\, \xi_j(t)\big) \right) = 0.
+\end{equation}
+Furthermore, the local winner selection function $\mathrm{Winner}(\Gamma) = \arg\max_{i \in \Gamma} (w_i, \xi_i)$ is permutation-equivariant:
+\begin{equation}
+\mathrm{Winner}(P_\sigma \Gamma) = \sigma\big( \mathrm{Winner}(\Gamma) \big).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Because $\xi_i(t)$ are i.i.d. continuous random variables, for any pair $i \ne j$, the event $\xi_i(t) = \xi_j(t)$ has Lebesgue measure zero. Since $\Gamma_r(t)$ is finite, by the union bound over $\binom{|\Gamma_r(t)|}{2}$ pairs, the collision probability is strictly zero. Under permutation $\sigma$, $(P_\sigma w)_{\sigma(i)} = w_i$ and $(P_\sigma \xi)_{\sigma(i)} = \xi_i$, so the maximal key tuple belongs to $\sigma(i^*)$, where $i^* = \mathrm{Winner}(\Gamma)$.
+\end{proof}
+
+\paragraph{Implementation Realization and Discrete Redraw.} In physical implementation, tokens are represented in memory and on the wire as IEEE 754 single-precision floats (\texttt{float32}, 4 bytes, with 24-bit significand, yielding $\approx 1.67 \times 10^7$ discrete values). To handle the non-zero probability of discrete collision, \texttt{\_unique\_tokens()} executes an exchangeable redraw: if priority keys tie, contenders increment a redraw counter and re-sample $\xi_i$ using a BLAKE2b hash keyed by physical coordinates and request epoch. Numerical agent IDs are \textbf{strictly excluded} from fallback tie-breaking.
+
+\paragraph{Sender ID as Transport Addressing Only.} The 2-byte \texttt{source} field in packet headers is used strictly for peer-to-peer message routing and receiver buffer indexing. It is explicitly excluded from PUCT scores, priority comparisons, winner selection, safe target assignment, and tie-breaking. Under permutation $P_\sigma$, the transport address field relabels covariantly with the agent.
+
+\begin{lemma}[Distributed Winner Consensus under Contender Agreement]
+\label{lem:winner_consensus}
+If the Contender Agreement condition holds (i.e., all contenders $j \in \Gamma_r(t)$ observe the identical contender set $\Gamma_r(t)$ and identical priority keys $(w_j, \xi_j)$), then every active contender $i \in \Gamma_r(t)$ independently computes the identical winner:
+\begin{equation}
+\forall i \in \Gamma_r(t), \quad \mathrm{Winner}_r^{(i)}(t) = i^*.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Under contender agreement, every contender evaluates $\arg\max_{j \in \Gamma_r(t)} (w_j(t), \xi_j(t))$ over the identical snapshot set $\Gamma_r(t)$ and identical key values. By Proposition~\ref{prop:unique_priority}, the argmax is almost surely unique and deterministic, so all contenders compute the identical index $i^*$.
+\end{proof}
+
+\section{ESP-DTS Architecture}
+\label{sec:architecture}
+The ESP-DTS execution cycle coordinates decentralized agents through a synchronous sequence: (1) Receive messages from $t-1$, (2) Propose action from commitment queue or PE-PUCT search, (3) Resolve resource arbitration via ELRP, (4) Execute physical transition, (5) Advance commitments and FSM states, and (6) Broadcast serialized messages. The decoupled two-layer architecture and synchronous execution timeline are illustrated in Figure~\ref{fig:architecture}. The algorithmic flow is detailed in Algorithm~\ref{alg:esp_dts_loop} and Algorithm~\ref{alg:pe_puct}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1_architecture.png}
+\caption{ESP-DTS system architecture and execution timeline. (a) Decoupled two-layer structure: the search representation layer achieves finite-budget pathwise permutation equivariance (Theorem~\ref{thm:search_equivariance}), while the spatial arbitration layer provides index-neutral constructive local reservation (Theorem~\ref{thm:resource_clearance}). (b) Synchronous execution timeline at timestep $t$, requiring an audited transmission payload of exactly $17+|\mathbf{Q}_{\mathrm{serialized}}|$ bytes/agent/step.}
+\label{fig:architecture}
+\end{figure}
+
+\begin{algorithm}[t]
+\caption{ESP-DTS Execution Cycle (Agent $i$ at Timestep $t$)}
+\label{alg:esp_dts_loop}
+\begin{algorithmic}[1]
+\State \textbf{Input:} State $(x_i(t), g_i, s_i(t-1))$, queue $\mathcal{Q}_i$, received messages $\mathcal{M}_i(t)$
+\State Construct observation $O_i^{\mathrm{pre}}(z_t)$ from sensory field-of-view and messages $\mathcal{M}_i(t)$
+\State \textbf{Action Proposal Phase:}
+\If{$x_i(t) == g_i$}
+    \State $a_i^{\mathrm{prop}} \gets \mathrm{WAIT}$
+\ElsIf{$\mathcal{Q}_i$ is not empty}
+    \State $a_i^{\mathrm{prop}} \gets \mathrm{PeekFront}(\mathcal{Q}_i)$ \Comment{Propose next committed action}
+\Else
+    \State $\pi_i^B, \mathbf{pv} \gets \mathrm{PE\_PUCT\_Search}(O_i^{\mathrm{pre}}(z_t), B, c_{\mathrm{puct}})$
+    \State $a_i^{\mathrm{prop}} \gets \mathbf{pv}[0]$ \Comment{Root action}
+    \State $\mathcal{Q}_i \gets \mathbf{pv}[:K]$ \Comment{Length-$K$ queue}
+\EndIf
+\State \textbf{ELRP Arbitration Phase:}
+\State Evaluate active resources $r \in \mathcal{R}(\mathcal{G})$ and contender set $\Gamma_r(t)$
+\State $(a_i(t), s_i(t), \mathcal{Q}_i) \gets \mathrm{ELRP\_Resolve}(x_i(t), a_i^{\mathrm{prop}}, s_i(t-1), \mathcal{Q}_i)$
+\State \textbf{Environment Transition:}
+\State Execute verified cardinal action $a_i(t)$; observe new position $x_i(t+1)$
+\State \textbf{Commitment and State Advancement:}
+\If{$a_i(t) \ne \mathrm{WAIT}$ and $x_i(t+1) == x_i(t)$} \Comment{Blockage occurred}
+    \State $\mathcal{Q}_i \gets ()$ \Comment{Clear queue on blockage}
+\ElsIf{$\mathcal{Q}_i$ is not empty}
+    \State $\mathrm{PopFront}(\mathcal{Q}_i)$ \Comment{Advance queue by 1 step}
+\EndIf
+\State Advance FSM timer and release checks via $\mathrm{AdvanceAfterTransition}()$
+\State \textbf{Broadcast Phase:}
+\State Broadcast packet $m_i(t) \gets \langle x_i, g_i, a_i, \mathcal{Q}_i, s_i, w_i, \xi_i \rangle$ ($17+|\mathbf{Q}|$ bytes)
+\State \textbf{Return:} Executed action $a_i(t)$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Permutation-Equivariant Tree Search (PE-PUCT)}
+Each agent runs an independent MCTS instance over action space $\mathcal{A}$ with a finite simulation budget $B$.
+\begin{enumerate}
+    \item \textbf{Index-Invariant Neighbor Representation}: Neighbor states are aggregated without sorting by numerical identity.
+    \item \textbf{PUCT Tree Policy}: During selection, the tree policy evaluates:
+    \begin{equation}
+    \label{eq:puct_formula}
+    \mathrm{Score}_i(a) = Q_i(a) + c_{\mathrm{puct}} P_i(a) \frac{\sqrt{\sum_{a' \in \mathcal{A}} N_i(a')}}{1 + N_i(a)},
+    \end{equation}
+    where $c_{\mathrm{puct}} = 1.414$, $P_i(a)$ is the BFS shortest-path heuristic prior, and $N_i(a)$ is the visit count.
+    \item \textbf{Geometric Action Tie-Breaking}: If multiple actions yield identical PUCT scores within tolerance $\epsilon = 10^{-12}$, ties are broken by fixed spatial action symbol order ($a \in \{0, 1, 2, 3, 4\}$). Because spatial action symbols are physical invariants ($P_\sigma a = a$, Definition~\ref{def:group_action}), tie-breaking is strictly label-independent.
+    \item \textbf{Decentralized Opponent Modeling}: Rollout simulations advance dynamic teammates using local intention predictors $q_j(a \mid O_i^{\mathrm{pre}})$ sampled via \texttt{CoupledRandomness.uniform()}, which keys pseudorandom draws by teammate coordination tokens $\omega_j$, simulation index $b$, and tree depth $d$.
+    \item \textbf{Discounted Backpropagation}: Returns are accumulated via $G_d = R_{i,d} + \gamma G_{d+1}$, with transition reward $R_i = -\Delta d_{\mathcal{G}}(x_i, g_i) - \lambda_{\mathrm{coll}} \mathbb{I}(\mathrm{collision})$ and leaf values evaluated by the BFS heuristic evaluator.
+\end{enumerate}
+
+\begin{algorithm}[t]
+\caption{PE-PUCT Search Operator ($\mathrm{PE\_PUCT\_Search}$)}
+\label{alg:pe_puct}
+\begin{algorithmic}[1]
+\State \textbf{Input:} Observation $O_i^{\mathrm{pre}}(z_t)$, budget $B$, constant $c_{\mathrm{puct}}$, discount $\gamma$
+\State Initialize root $\tau_0$ with $N(a) = 0$, $Q(a) = 0$, prior $P(a) = P_i(a \mid O_i^{\mathrm{pre}})$
+\For{simulation $b = 1$ \textbf{to} $B$}
+    \State \textbf{Selection:} Traverse tree via PUCT (Eq.~\ref{eq:puct_formula}); break ties by action index
+    \State \textbf{Expansion:} Expand unexpanded leaf for all valid actions $a \in \mathcal{A}$
+    \State \textbf{Simulation (Rollout):} Simulate local trajectory to depth $d_{\max}$:
+    \State \quad Sample teammate actions $a_j \sim q_j(a_j \mid O_i^{\mathrm{pre}})$ using coupled token $\omega_j$
+    \State \quad Evaluate reward $R_i = -\Delta d_{\mathcal{G}}(x_i, g_i) - \lambda_{\mathrm{coll}} \mathbb{I}(\mathrm{collision})$
+    \State \textbf{Backpropagation:} Back up return $G = R_i + \gamma V_{\mathrm{leaf}}$ along traversed path:
+    \State \quad $N(a) \gets N(a) + 1, \quad Q(a) \gets Q(a) + \frac{G - Q(a)}{N(a)}$
+\EndFor
+\State \textbf{Output:} Policy $\pi_i^B(a) = N(a)/B$ and principal variation sequence $\mathbf{pv}$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Constructive ELRP Finite-State Machine}
+The ELRP mechanism coordinates access to geometric bottleneck resources $r = (\mathcal{C}(r), B_{0,r}, B_{1,r}, E_{0,r}, E_{1,r})$. The protocol operates as a 5-persistent-state machine with a transient clearing state (\texttt{RELEASE}) and a failure transition event (\texttt{PREPARATION\_FAILED}), as implemented in \texttt{src/esp\_dts/elrp.py} and illustrated in Figure~\ref{fig:prepare_geometry}. The resolution logic is detailed in Algorithm~\ref{alg:elrp_fsm}:
+\begin{itemize}
+    \item $\mathrm{IDLE}$: Agent is outside the resource activation zone or does not require core $\mathcal{C}(r)$.
+    \item $\mathrm{REQUEST}$: Agent reaches entry boundary $B_{s,r}$ and broadcasts an exchangeable reservation claim with dynamic priority key $(w_i(t), \xi_i(t))$.
+    \item $\mathrm{PREPARE}$: Active, constructive coordination state. The tentative winner remains staged at entry boundary $B_{s,r}$ executing $\mathrm{WAIT}$, while $\mathrm{plan\_local\_clearance}()$ commands non-owner blockers occupying $\mathcal{C}(r) \cup B_{1-s,r} \cup E_{1-s,r}$ to execute $\mathrm{YIELD\_ACTION}$ steps into designated safe staging cells. Preparation duration is strictly bounded by:
+    \begin{equation}
+    \mathrm{prepare\_limit} = \mathrm{local\_capacity} \times \max(1, |\mathrm{blockers}|),
+    \end{equation}
+    where $\mathrm{local\_capacity} = |B_{1-s,r}| + |E_{1-s,r}| + |\mathrm{safe\_cells}|$. If clearance succeeds, it transitions to $\mathrm{HOLD}$. If clearance is unfeasible or times out, it emits event $\mathrm{PREPARATION\_FAILED}$, aborts the contention round, clears contender claims, and permits immediate replanning next step (does \textbf{not} enter $\mathrm{TIMEOUT\_HALT}$).
+    \item $\mathrm{HOLD}$: Exclusive physical traversal state. Granted only after verified complete vacancy of $\mathcal{C}(r) \cup B_{1-s,r} \cup E_{1-s,r}$ ($\mathrm{PREPARATION\_SUCCEEDED}$). Active holders strictly exclude non-owners from entering the clearance envelope.
+    \item $\mathrm{RELEASE}$: Transient one-step clearing state entered upon verified physical exit transition $B_{1-s,r} \to E_{1-s,r}$. Emits $\mathrm{RELEASE\_TO\_IDLE}$ and resets to $\mathrm{IDLE}$ at the subsequent step.
+    \item $\mathrm{TIMEOUT\_HALT}$: Fail-safe defensive lock entered if traversal time exceeds lease limit $T_{\mathrm{lease}}$, maintaining a stationary halt until external safety is restored. Because $\mathrm{PREPARATION\_FAILED}$ occurs prior to $\mathrm{HOLD}$, $\mathrm{PREPARATION\_FAILED} \ne \mathrm{TIMEOUT\_HALT}$. No second agent may be granted $\mathrm{HOLD}$ while an owner remains in $\mathrm{HOLD}$ or $\mathrm{TIMEOUT\_HALT}$. Under the bounded service assumptions of Theorem~\ref{thm:resource_clearance}, timeout does not occur.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2_prepare_geometry.png}
+\caption{Bottleneck spatial resource abstraction and constructive PREPARE sequence. (a) Geometric 5-tuple decomposition $r = (\mathcal{C}(r), B_{0,r}, B_{1,r}, E_{0,r}, E_{1,r})$ separating critical core corridor cells $\mathcal{C}(r)$ from entry boundaries $B_{s,r}$ and exterior staging zones $E_{s,r}$. (b) Active yielding sequence: the tentative winner stages at entry boundary $B_s$, while non-owner blockers occupying the envelope are commanded to yield into verified safe cells before HOLD ownership is granted.}
+\label{fig:prepare_geometry}
+\end{figure}
+
+\begin{algorithm}[t]
+\caption{Constructive ELRP Finite-State Machine Resolution}
+\label{alg:elrp_fsm}
+\begin{algorithmic}[1]
+\State \textbf{Input:} $x_i, a_i^{\mathrm{prop}}, s_i(t-1), \mathcal{Q}_i$, resource $r$, contenders $\Gamma_r(t)$
+\If{an active holder exists on resource $r$ in state $\mathrm{HOLD}$ or $\mathrm{TIMEOUT\_HALT}$}
+    \If{target $x_i + \Delta(a_i^{\mathrm{prop}})$ enters envelope $\mathcal{C}(r) \cup B_{1-s} \cup E_{1-s}$}
+        \State \textbf{return} $(\mathrm{WAIT}, s_i(t-1), ())$ \Comment{Envelope exclusion}
+    \EndIf
+\EndIf
+\If{$s_i(t-1) == \mathrm{IDLE}$}
+    \If{$x_i + \Delta(a_i^{\mathrm{prop}})$ enters resource $r$ on entry side $s$}
+        \State Draw $\xi_i$; \textbf{return} $(a_i^{\mathrm{prop}}, \mathrm{REQUEST}, \mathcal{Q}_i)$
+    \EndIf
+\ElsIf{$s_i(t-1) == \mathrm{REQUEST}$}
+    \If{$i == \arg\max_{j \in \Gamma_r(t)} (w_j, \xi_j)$}
+        \State Compute local clearance plan via $\mathrm{plan\_local\_clearance}()$
+        \State $\mathrm{prepare\_limit} \gets \mathrm{capacity} \times |\mathrm{blockers}|$
+        \If{no blockers exist and entry is immediately safe}
+            \State \textbf{return} $(a_i^{\mathrm{prop}}, \mathrm{HOLD}, \mathcal{Q}_i)$ \Comment{Direct entry grant}
+        \ElsIf{clearance plan is feasible}
+            \State \textbf{return} $(\mathrm{WAIT}, \mathrm{PREPARE}, ())$ \Comment{Enter PREPARE}
+        \Else
+            \State Emit $\mathrm{PREPARATION\_FAILED}$; \textbf{return} $(\mathrm{WAIT}, \mathrm{IDLE}, ())$
+        \EndIf
+    \Else
+        \State $w_i \gets w_i + 1$; \textbf{return} $(\mathrm{WAIT}, \mathrm{REQUEST}, ())$ \Comment{Wait outside}
+    \EndIf
+\ElsIf{$s_i(t-1) == \mathrm{PREPARE}$}
+    \If{envelope $\mathcal{C}(r) \cup B_{1-s} \cup E_{1-s}$ is verified vacant}
+        \State \textbf{return} ($a_{\mathrm{entry}}, \mathrm{HOLD}, \mathcal{Q}_i$) \Comment{Grant HOLD}
+    \ElsIf{timer $\ge \mathrm{prepare\_limit}$ or clearance unfeasible}
+        \State Emit $\mathrm{PREPARATION\_FAILED}$; \textbf{return} $(\mathrm{WAIT}, \mathrm{IDLE}, ())$
+    \Else
+        \State Blockers execute $\mathrm{YIELD\_ACTION}$; candidate executes $\mathrm{WAIT}$
+    \EndIf
+\ElsIf{$s_i(t-1) == \mathrm{HOLD}$}
+    \If{observed transition $B_{1-s} \to E_{1-s}$ verified}
+        \State \textbf{return} ($a_i^{\mathrm{prop}}, \mathrm{RELEASE}, \mathcal{Q}_i$)
+    \ElsIf{timer $\ge T_{\mathrm{lease}}$}
+        \State \textbf{return} $(\mathrm{WAIT}, \mathrm{TIMEOUT\_HALT}, ())$ \Comment{Defensive halt}
+    \EndIf
+\EndIf
+\State \textbf{return} ($a_i^{\mathrm{prop}}, s_i(t-1), \mathcal{Q}_i$)
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Commitment Semantics and Measured Wire Format}
+\paragraph{Multi-Step Commitment Horizons ($K$).}
+In \texttt{src/esp\_dts/real\_episode.py}, when tree search completes, the commitment queue is initialized as $\mathcal{Q}_i \gets \mathbf{pv}[:K]$, where $\mathbf{pv}$ is the principal variation sequence:
+\begin{itemize}
+    \item \textbf{$K=0$}: The queue is empty $\mathcal{Q}_i = ()$. The agent executes immediate root action $a_i^{\mathrm{prop}} = \mathbf{pv}[0]$ and replans at every normal step.
+    \item \textbf{$K=1$}: The queue is initialized as $(\mathbf{pv}[0],)$. The agent executes immediate action $\mathbf{pv}[0]$. At step completion, \texttt{advance()} removes the executed action, leaving an empty queue. Consequently, under uninterrupted motion, $K=1$ replans at every step exactly like $K=0$.
+    \item \textbf{$K=2$}: The queue is initialized as $(\mathbf{pv}[0], \mathbf{pv}[1])$. The agent executes $\mathbf{pv}[0]$ immediately, leaving $(\mathbf{pv}[1],)$ in queue. At step $t+1$, the agent executes $\mathbf{pv}[1]$ directly without tree search, reducing replanning calls during uninterrupted transit.
+    \item \textbf{Interruption Rule}: If an agent is physically blocked (\texttt{not moved and action != WAIT}) or receives an ELRP protocol yield/exclusion override, the queue enters interrupted mode and is immediately cleared ($\mathcal{Q}_i \gets ()$), triggering a fresh tree search at the next step.
+\end{itemize}
+
+\begin{lemma}[Commitment Generation Equivariance]
+\label{lem:commitment_equivariance}
+The commitment extraction operator $\mathrm{CommitmentGenerate}_i(O_i^{\mathrm{pre}}(z_t); \omega_{i,t})$ satisfies:
+\begin{equation}
+\begin{split}
+\mathrm{CommitmentGenerate}_{\sigma(i)}&\big( P_\sigma O_i^{\mathrm{pre}}(z_t);\, P_\sigma \omega_{i,t} \big) \\
+&= \mathrm{CommitmentGenerate}_i\big( O_i^{\mathrm{pre}}(z_t);\, \omega_{i,t} \big).
+\end{split}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Follows from Theorem~\ref{thm:search_equivariance}: child visit counts $N(s, a)$ are identical on all local action paths under $P_\sigma$. Since equal-visit principal variation ties are broken by invariant action indices, selecting the most-visited branch of depth $K$ yields the identical invariant action sequence $(\mathbf{pv}[0], \dots, \mathbf{pv}[K-1])$.
+\end{proof}
+
+\paragraph{Bit-Level Wire Format Ground Truth.}
+Every agent broadcasts a binary packet serialized by \texttt{serialize\_message()}. As audited in \texttt{FINAL\_SERIALIZER\_GROUND\_TRUTH.md}, the measured payload length is \textbf{exactly $17 + |\mathbf{Q}_{\mathrm{serialized}}|$ bytes/agent/step} without sentinel padding:
+\begin{itemize}
+    \item 2B Source ID (\texttt{uint16}, transport addressing only)
+    \item 4B Position and Goal coordinates ($4 \times \texttt{uint8}$, row and column offsets)
+    \item 2B Waiting age (\texttt{uint16})
+    \item 4B Contention token (\texttt{float32}, IEEE 754 single-precision float)
+    \item 1B Protocol state (\texttt{uint8}, \texttt{WireState} enum: $0=\mathrm{IDLE}, 1=\mathrm{REQUEST}, 2=\mathrm{HOLD}, 3=\mathrm{RELEASE}, 4=\mathrm{TIMEOUT\_HALT}, 5=\mathrm{PREPARE}$)
+    \item 2B Active resource ID (\texttt{uint16}, \texttt{0xFFFF} indicates no active resource)
+    \item 1B Protocol timer (\texttt{uint8})
+    \item 1B Immediate proposed action (\texttt{uint8}, $0=\mathrm{WAIT}, 1=\mathrm{NORTH}, 2=\mathrm{SOUTH}, 3=\mathrm{EAST}, 4=\mathrm{WEST}$)
+    \item Dynamic Commitment Suffix: $|\mathbf{Q}_{\mathrm{serialized}}| \times \texttt{uint8}$ (0 to 2 bytes). Note that under $K=1$, the single committed action is consumed upon execution at step start, leaving an empty queue at step end, so broadcast packets contain 0 suffix bytes (17 bytes total). Under $K=2$, 1 action remains in queue during transit (18 bytes total). At search steps, newly generated commitments contain $K$ actions ($17+|\mathbf{Q}|$ bytes).
+\end{itemize}
+
+\section{Theoretical Analysis and Formal Proofs}
+\label{sec:theoretical_analysis}
+
+\subsection{Pathwise Permutation Equivariance of PE-PUCT}
+We now prove that finite-budget decentralized PUCT search is pathwise permutation-equivariant.
+
+\begin{theorem}[Pathwise Permutation Equivariance of Decentralized Tree Search]
+\label{thm:search_equivariance}
+Let $\mathcal{T}_B$ denote the decentralized PUCT search operator with simulation budget $B$, executed under permutation-coupled random tape $\boldsymbol{\omega}$ with $(P_\sigma \boldsymbol{\omega})_{\sigma(i)} = \omega_i$. Under Lemmas~\ref{lem:observation_equivariance}--\ref{lem:guidance_equivariance}, for any focal agent $i \in \mathcal{I}$, action history $h$, candidate action $a \in \mathcal{A}$, and simulation step $b \in \{0, \dots, B\}$, there exists an explicit tree isomorphism $\Psi_\sigma: \tau_i(h) \mapsto \tau_{\sigma(i)}(h)$ such that:
+\begin{align}
+N_{\sigma(i)}^b\big(\Psi_\sigma(\tau), a;\, P_\sigma \boldsymbol{\omega}\big) &= N_i^b\big(\tau, a;\, \boldsymbol{\omega}\big), \label{eq:equiv_n} \\
+Q_{\sigma(i)}^b\big(\Psi_\sigma(\tau), a;\, P_\sigma \boldsymbol{\omega}\big) &= Q_i^b\big(\tau, a;\, \boldsymbol{\omega}\big), \label{eq:equiv_q} \\
+\pi_{\sigma(i)}^B\big(a \mid P_\sigma z_t;\, P_\sigma \boldsymbol{\omega}\big) &= \pi_i^B\big(a \mid z_t;\, \boldsymbol{\omega}\big). \label{eq:equiv_pi}
+\end{align}
+Furthermore, the joint policy vector $\boldsymbol{\Pi}^B(z_t; \boldsymbol{\omega}) = (\pi_1^B, \dots, \pi_M^B)$ satisfies:
+\begin{equation}
+\boldsymbol{\Pi}^B(P_\sigma z_t;\, P_\sigma \boldsymbol{\omega}) = P_\sigma \boldsymbol{\Pi}^B(z_t;\, \boldsymbol{\omega}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We proceed by mathematical induction on simulation step $b \in \{0, \dots, B\}$.
+Index search nodes by local action history $h \in \mathcal{A}^*$. Define node isomorphism $\Psi_\sigma(\tau_i(h)) = \tau_{\sigma(i)}(h)$.
+
+\paragraph{Base Case ($b = 0$).} At tree initialization, $N_i^0(h, a) = 0$ for all $h, a$. By Lemma~\ref{lem:guidance_equivariance}, heuristic priors and root values satisfy $P_{\sigma(i)}(a \mid P_\sigma z_t) = P_i(a \mid z_t)$ and $V_{\sigma(i)}(P_\sigma z_t) = V_i(z_t)$ because BFS shortest-path distances on static invariant grid $\mathcal{G}$ depend strictly on physical coordinates $(x_i, g_i)$. Equations~\eqref{eq:equiv_n}--\eqref{eq:equiv_q} hold at $b = 0$.
+
+\paragraph{Induction Step ($b \to b + 1$).} Assume Equations~\eqref{eq:equiv_n}--\eqref{eq:equiv_q} hold for all nodes $\tau$ and iterations $b' \le b$.
+\begin{enumerate}
+    \item \textbf{Selection}: The PUCT formula evaluates:
+    \begin{equation}
+    \begin{split}
+    \mathrm{Score}_{\sigma(i)}(a) = Q_{\sigma(i)}^b(\Psi_\sigma(\tau), a) &+ c_{\mathrm{puct}} P_{\sigma(i)}(a) \\
+    &\times \frac{\sqrt{\sum_{a'} N_{\sigma(i)}^b(\Psi_\sigma(\tau), a')}}{1 + N_{\sigma(i)}^b(\Psi_\sigma(\tau), a)}.
+    \end{split}
+    \end{equation}
+    By the induction hypothesis, every term is identical to agent $i$'s evaluation at node $\tau$. If multiple actions maximize the score within $\epsilon = 10^{-12}$, ties are broken by invariant action index $a \in \{0, 1, 2, 3, 4\}$. Because $P_\sigma a = a$, the selected action branch is identical: $a_{\sigma(i)}^{*,b} = a_i^{*,b}$.
+    \item \textbf{Expansion}: Candidate child actions $\mathcal{A}$ depend only on physical grid geometry, which is invariant.
+    \item \textbf{Simulation (Rollout)}: Teammate actions $a_j$ are sampled from predictor $q_j$ via \texttt{CoupledRandomness.uniform()}, keyed by teammate token $\omega_j$, simulation $b$, and depth $d$. Under permutation $P_\sigma$, agent $\sigma(j)$ possesses token $(P_\sigma \boldsymbol{\omega})_{\sigma(j)} = \omega_j$, yielding identical sampled teammate moves. Transition displacements and collision evaluations commute with relabelling, giving identical rollout reward $R_{\sigma(i)} = R_i$.
+    \item \textbf{Backpropagation}: Discounted return $G = R_i + \gamma V_{\mathrm{leaf}}$ is identical. Counts and value sums update along identical action paths:
+    \begin{align}
+    N_{\sigma(i)}^{b+1}(\Psi_\sigma(\tau), a^*) &= N_i^{b+1}(\tau, a^*), \\
+    Q_{\sigma(i)}^{b+1}(\Psi_\sigma(\tau), a^*) &= Q_i^{b+1}(\tau, a^*).
+    \end{align}
+\end{enumerate}
+Normalizing at $b = B$ yields:
+\begin{equation}
+\pi_{\sigma(i)}^B\big(a \mid P_\sigma z_t;\, P_\sigma \boldsymbol{\omega}\big) = \pi_i^B\big(a \mid z_t;\, \boldsymbol{\omega}\big).
+\end{equation}
+Assembling joint policies gives $\boldsymbol{\Pi}^B(P_\sigma z_t;\, P_\sigma \boldsymbol{\omega}) = P_\sigma \boldsymbol{\Pi}^B(z_t;\, \boldsymbol{\omega})$.
+\end{proof}
+
+\begin{corollary}[Distributional Equivariance under Exchangeable Random Measures]
+\label{cor:distributional_equivariance}
+If random tape $\boldsymbol{\omega}$ is distributed according to an exchangeable measure $\mathcal{P}_\Omega$ such that $\mathcal{P}_\Omega(P_\sigma A) = \mathcal{P}_\Omega(A)$ for all Borel sets $A$ and $\sigma \in \mathcal{S}_M$, then:
+\begin{equation}
+\mathrm{Law}\big( \boldsymbol{\Pi}^B(P_\sigma z_t;\, \boldsymbol{\Omega}) \big) = (P_\sigma)_\# \mathrm{Law}\big( \boldsymbol{\Pi}^B(z_t;\, \boldsymbol{\Omega}) \big).
+\end{equation}
+\end{corollary}
+
+\begin{proposition}[One-Step Closed-Loop Permutation Equivariance]
+\label{prop:closed_loop_equivariance}
+Let $\mathbf{a}^{\mathrm{prop}}(t) = (a_1^{\mathrm{prop}}(t), \dots, a_M^{\mathrm{prop}}(t))$ denote the joint action proposals generated by PE-PUCT search (Theorem~\ref{thm:search_equivariance}) or active commitment queues (Lemma~\ref{lem:commitment_equivariance}), and let $\mathbf{a}(t) = \mathrm{ELRP\_Resolve}(\mathbf{x}(t), \mathbf{a}^{\mathrm{prop}}(t), \mathbf{s}(t-1), \boldsymbol{\mathcal{Q}}(t))$ denote the joint actions executed after index-neutral ELRP arbitration (Proposition~\ref{prop:unique_priority}). Under deterministic environment transitions and synchronous message exchange:
+\begin{enumerate}
+    \item \textbf{One-Step Equivariance}: For any permutation $\sigma \in \mathcal{S}_M$, the joint executed action vector $\mathbf{a}(t) \in \mathcal{A}^M$ satisfies:
+    \begin{equation}
+    \label{eq:closed_loop_one_step}
+    \mathbf{a}_{\sigma(i)}\big(P_\sigma z_t;\, P_\sigma \boldsymbol{\omega}_t\big) = \mathbf{a}_i\big(z_t;\, \boldsymbol{\omega}_t\big), \quad \iff \quad \mathbf{a}\big(P_\sigma z_t;\, P_\sigma \boldsymbol{\omega}_t\big) = P_\sigma \mathbf{a}\big(z_t;\, \boldsymbol{\omega}_t\big).
+    \end{equation}
+    \item \textbf{Closed-Loop Induction and Boundary Conditions}: If physical transitions are deterministic ($x_i(t+1) = x_i(t) + \Delta(a_i(t))$) and message arrival is synchronous, closed-loop trajectory states remain permutation-equivariant for all discrete timesteps $t \in \{0, \dots, H\}$. If non-deterministic environmental disturbances, asynchronous message packet losses, or asymmetric network latencies occur, the permutation coupling of the joint state $z_t$ breaks, delineating the operational boundary between algorithmic one-step equivariance and physical multi-step trajectory invariance.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Constructive Resource Clearance and Liveness Analysis}
+We now analyze the liveness and clearance properties of the constructive ELRP protocol.
+
+\begin{theorem}[Conditional Finite Resource Clearance for a Preparation-Admissible Closed Queue]
+\label{thm:resource_clearance}
+Consider a bidirectional bottleneck resource $r = (\mathcal{C}(r), B_{0,r}, B_{1,r}, E_{0,r}, E_{1,r})$ and an initial finite closed contention queue $\Gamma_r(t_0) = \{j_1, \dots, j_m\}$ of $m = |\Gamma_r(t_0)|$ active contenders formed at timestep $t_0$. Assume that for every service round $k \in \{1, \dots, m\}$:
+\begin{enumerate}
+    \item \textbf{Contender Agreement}: All contenders in $\Gamma_r(t)$ observe the identical contender set and identical priority keys $(w_j(t), \xi_j(t))$.
+    \item \textbf{Unique Tentative Winner}: Priority evaluation yields an almost-surely unique winner $i^* = \arg\max_{j \in \Gamma_r(t)} (w_j, \xi_j)$.
+    \item \textbf{Preparation Admissibility}: The local clearance plan computed by $\mathrm{plan\_local\_clearance}()$ is physically feasible, with sufficient safe staging capacity for all detected blockers $|\mathrm{blockers}|^{(k)}$.
+    \item \textbf{Bounded Preparation Timeout}: Blocker yielding completes within bounded preparation time $T_{\mathrm{prepare}}^{(k)} \le L_{\mathrm{prepare}}^{(k)}$, where the implementation preparation limit is:
+    \begin{equation}
+    \label{eq:prepare_limit_def}
+    L_{\mathrm{prepare}}^{(k)} = \mathrm{local\_capacity} \times \max\big(1, |\mathrm{blockers}|^{(k)}\big),
+    \end{equation}
+    with $\mathrm{local\_capacity} = |B_{1-s,r}| + |E_{1-s,r}| + |\mathrm{safe\_cells}|$.
+    \item \textbf{Non-Owner Yielding and Envelope Compliance}: While a tentative candidate is in state $\mathrm{PREPARE}$, designated non-owner blockers occupying envelope $\mathcal{C}(r) \cup B_{1-s,r} \cup E_{1-s,r}$ execute prescribed outward $\mathrm{YIELD\_ACTION}$ steps into safe exterior staging cells, and no unrelated non-owner may newly enter the clearance envelope.
+    \item \textbf{Exclusive HOLD Ownership}: At most one agent occupies state $\mathrm{HOLD}$ on resource $r$ at any timestep. While an owner holds the resource, non-owners remain excluded from the envelope.
+    \item \textbf{Bounded Owner Service Traversal}: Upon transition to $\mathrm{HOLD}$, the granted owner traverses core $\mathcal{C}(r)$ from entry $B_{s,r}$ into exit exterior $E_{1-s,r}$ within bounded service time $T_{\mathrm{service}}^{(k)} < T_{\mathrm{lease}}$.
+    \item \textbf{Verified Physical Release}: Transition from $\mathrm{HOLD}$ to $\mathrm{RELEASE}$ occurs if and only if an observed physical transition $B_{1-s,r} \to E_{1-s,r}$ is verified.
+    \item \textbf{Non-Preemption}: Ownership persists until verified release. The fail-safe lease timeout $T_{\mathrm{lease}}$ is not triggered since $T_{\mathrm{service}}^{(k)} < T_{\mathrm{lease}}$.
+    \item \textbf{Closed Queue}: No new contenders join $\Gamma_r$ during the clearance sequence ($\Gamma_r(t_0)$ is closed).
+\end{enumerate}
+Then each contention round $k$ clears one contender in duration $T_{\mathrm{round}}^{(k)} = T_{\mathrm{prepare}}^{(k)} + T_{\mathrm{service}}^{(k)}$, and the total time to clear all $m$ contenders is bounded by the finite sum:
+\begin{equation}
+\label{eq:finite_sum_clearance}
+T_{\mathrm{clear}} \le \sum_{k=1}^m \left[ T_{\mathrm{prepare}}^{(k)} + T_{\mathrm{service}}^{(k)} \right] \le \sum_{k=1}^m \left[ L_{\mathrm{prepare}}^{(k)} + T_{\mathrm{service}}^{(k)} \right].
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Uniform Bound on Queue Clearance]
+\label{cor:uniform_clearance}
+If preparation and service times are uniformly bounded such that $T_{\mathrm{prepare}}^{(k)} \le \bar{T}_{\mathrm{prepare}}$ and $T_{\mathrm{service}}^{(k)} \le \bar{T}_{\mathrm{service}}$ for all $k \in \{1, \dots, m\}$, then:
+\begin{equation}
+\label{eq:uniform_clearance_bound}
+T_{\mathrm{clear}} \le m \left( \bar{T}_{\mathrm{prepare}} + \bar{T}_{\mathrm{service}} \right).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Under Assumptions 1 and 2, contenders reach consensus on unique tentative winner $i^*$.
+Under Assumptions 3, 4, and 5, agent $i^*$ enters $\mathrm{PREPARE}$ and non-owner blockers execute yielding actions into safe exterior cells, completing within $T_{\mathrm{prepare}}^{(k)} \le L_{\mathrm{prepare}}^{(k)}$ steps. This verifies complete vacancy of $\mathcal{C}(r) \cup B_{1-s,r} \cup E_{1-s,r}$ ($\mathrm{PREPARATION\_SUCCEEDED}$).
+Agent $i^*$ transitions to $\mathrm{HOLD}$. By Assumptions 5 and 6, no non-owner enters the resource corridor, preventing conflicts along the critical path.
+By Assumption 7, agent $i^*$ advances through $\mathcal{C}(r)$ and executes verified transition $B_{1-s,r} \to E_{1-s,r}$ in $T_{\mathrm{service}}^{(k)} < T_{\mathrm{lease}}$ steps.
+By Assumption 8, upon arriving at $E_{1-s,r}$, agent $i^*$ transitions to $\mathrm{RELEASE}$, releases ownership, and is removed from $\Gamma_r$:
+\begin{equation}
+|\Gamma_r(t + T_{\mathrm{round}}^{(k)})| = |\Gamma_r(t)| - 1, \quad \text{where } T_{\mathrm{round}}^{(k)} = T_{\mathrm{prepare}}^{(k)} + T_{\mathrm{service}}^{(k)}.
+\end{equation}
+Summing this decrement over all $m$ initial contenders in closed queue $\Gamma_r(t_0)$ yields Equation~\eqref{eq:finite_sum_clearance}. Under uniform bounds $\bar{T}_{\mathrm{prepare}}$ and $\bar{T}_{\mathrm{service}}$, Equation~\eqref{eq:uniform_clearance_bound} directly follows.
+\end{proof}
+
+\begin{remark}[Scope of Theorem~\ref{thm:resource_clearance} and Staging Deadlocks]
+Theorem~\ref{thm:resource_clearance} establishes conditional clearance for localized chokepoints; it does \textbf{not} claim generic global deadlock freedom. If exit staging cells are obstructed by stationary agents whose goals reside in the exit path, or if multi-resource circular dependencies form outside the communication radius, Assumption 3 fails, the FSM emits \texttt{PREPARATION\_FAILED}, and local arbitration safely aborts rather than granting access.
+\end{remark}
+
+\section{Experimental Protocol and Run Accounting}
+\label{sec:experimental_protocol}
+To ensure complete scientific transparency, all evaluations were executed on frozen implementation code and audited against immutable run manifests. Table~\ref{tab:run_hierarchy} summarizes the complete run hierarchy, comprising exactly \textbf{24,200 valid real method executions} across 1,100 unique physical problem configurations (with 1,100 unvalidated centralized LaCAM reference rows quarantined in our audit ledger after failing our canonicality sanity gate).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Authoritative Method Execution Hierarchy across Evaluated Studies ($N_{\mathrm{total}} = 24,200$ Valid Real Executions across 1,100 Unique Physical Instances). Reused physical instances across matched studies are explicitly tracked to prevent pseudo-replication.}
+\label{tab:run_hierarchy}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccr}
+\toprule
+Study & Map Family & Grid & $M$ & $N_{\mathrm{physical}}$ & Nested Conditions / Factorization & Valid Real Executions \\
+\midrule
+Factorial $2 \times 3$ & Bottleneck & $9 \times 9$ & 4 & 200 & 2 Res $\times$ 3 Commitments ($K \in \{0, 1, 2\}$) & 1,200 \\
+Matched Aging & Bottleneck & $9 \times 9$ & 4 & (Reused) & 2 Aging Modes (ON vs. OFF, matched seeds) & 400 \\
+Permutation Stress & Bottleneck & $9 \times 9$ & 4 & (Reused) & 24 Permutations ($S_4$) $\times$ 4 Factorial Variants & 19,200 \\
+Supported Baselines ($M=4$) & Bottleneck & $9 \times 9$ & 4 & (Reused) & 3 Valid Comparators (PIBT, MATS-style $B=8/32$) & 600 \\
+Main Baselines ($M=16$) & 4 Families & $21 \times 21$ & 16 & 400 & 4 Map Families $\times$ 3 Methods & 1,200 \\
+Density Scaling & Random Grid & $32 \times 32$ & 4--64 & 500 & 5 Densities ($M \in \{4, 8, 16, 32, 64\}$) $\times$ 3 Methods & 1,500 \\
+Open-Grid Diagnostic ($M=4$) & Random Grid & $32 \times 32$ & 4 & (Reused) & 1 Ablation Condition (Reservation OFF) & 100 \\
+\midrule
+\textbf{Master Campaign Total} & & & & \textbf{1,100}\textsuperscript{*} & & \textbf{24,200} \\
+\bottomrule
+\multicolumn{7}{l}{\footnotesize \textsuperscript{*}Factorial, aging, permutation, supported-regime baseline, and open-grid diagnostic studies reuse frozen physical-instance sets;} \\
+\multicolumn{7}{l}{\footnotesize therefore, per-study $N_{\mathrm{physical}}$ values cannot be summed to obtain total unique physical problem instances.}
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Execution Host Environment and Hardware Provenance.}
+Execution-host metadata were not uniformly preserved in legacy execution logs. The dedicated reproducibility verification platform is Windows 11 (build 10.0.26200) equipped with an AMD64 Family 25 Model 68 Stepping 1 processor (8 physical cores / 16 logical threads) and 15.19 GB of available system memory, running Python 3.13.9 and NumPy 2.3.5 under deterministic CPU execution per episode instance with no GPU acceleration.
+
+\section{Core Empirical Validation (Phase I Campaign)}
+\label{sec:core_empirical_validation}
+
+\subsection{Factorial $2 \times 3$ Study: Reservation Feasibility and Commitment Replan Analysis}
+\label{sec:factorial_study}
+We evaluated $N_{\mathrm{physical}} = 200$ physical bottleneck instances ($M = 4$, 1,200 real runs total) under a full $2 \times 3$ factorial design crossing two reservation modes ($\mathrm{Res} \in \{\mathrm{OFF}, \mathrm{ON}\}$) with three commitment horizons ($K \in \{0, 1, 2\}$). Table~\ref{tab:factorial_results} summarizes performance metrics.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Factorial $2 \times 3$ Study on $N_{\mathrm{physical}}=200$ Physical Bottleneck Instances ($M=4$, 1,200 Real Runs Total). Replan rates represent mean search calls per active agent-step. Subtotals pool across the 3 commitment conditions ($K \in \{0, 1, 2\}$) on 200 physical clusters ($N_{\mathrm{clust}}=200$), representing repeated measures; independent binomial Wilson CIs are omitted from subtotals to prevent pseudo-replication, and the marginal reservation effect is evaluated via cluster bootstrap across physical instances.}
+\label{tab:factorial_results}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Configuration & Solved ($k/N$) & Success Rate (95\% CI) & Replan Rate / Agent-Step & Makespan Solved & SoC Solved \\
+\midrule
+\multicolumn{6}{l}{\textbf{Reservation OFF (Ablated)}} \\
+$K = 0$, Res OFF & 0/200 & 0.0\% [0.0\%, 1.9\%] & $1.0000 \pm 0.0000$ & --- & --- \\
+$K = 1$, Res OFF & 0/200 & 0.0\% [0.0\%, 1.9\%] & $1.0000 \pm 0.0000$ & --- & --- \\
+$K = 2$, Res OFF & 0/200 & 0.0\% [0.0\%, 1.9\%] & $0.8835 \pm 0.1022$ & --- & --- \\
+\textit{Subtotal Res OFF} & \textit{0/600} & \textit{0.0\% (Repeated Measures)} & --- & --- & --- \\
+\midrule
+\multicolumn{6}{l}{\textbf{Reservation ON (ESP-DTS)}} \\
+$K = 0$, Res ON  & 57/200 & 28.5\% [22.7\%, 35.1\%] & $0.7677 \pm 0.1296$ & $31.6 \pm 2.1$ & $95.8 \pm 7.8$ \\
+$K = 1$, Res ON  & 57/200 & 28.5\% [22.7\%, 35.1\%] & $0.7677 \pm 0.1296$ & $31.6 \pm 2.1$ & $95.8 \pm 7.8$ \\
+$K = 2$, Res ON  & 60/200 & 30.0\% [24.1\%, 36.7\%] & $0.7135 \pm 0.1565$ & $31.8 \pm 2.0$ & $95.7 \pm 7.6$ \\
+\textit{Subtotal Res ON} & \textbf{174/600} & \textbf{29.0\% (Repeated Measures)} & --- & $31.7 \pm 1.2$ & $95.8 \pm 4.5$ \\
+\midrule
+\textbf{Marginal Reservation Effect} & \multicolumn{5}{c}{\textbf{+29.00 pp} (Cluster-Adjusted 95\% Bootstrap CI [+22.78, +35.22] pp across 200 physical clusters)} \\
+$K_0 \to K_1$ Replan Contrast & \multicolumn{5}{c}{Diff = 0.0000 replans/step (0.00\% reduction, 95\% CI [0.0000, 0.0000])} \\
+$K_0 \to K_2$ Replan Contrast & \multicolumn{5}{c}{Diff = 0.0542 replans/step (\textbf{7.06\% reduction}, 95\% CI [0.0461, 0.0623], paired $p < 10^{-15}$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Reservation as the Feasibility Anchor.} Without local reservation ($\mathrm{Res} = \mathrm{OFF}$), decentralized agents suffer complete mutual blocking at bottleneck entries, resulting in exactly \textbf{0/600 (0.0\%) success}. Enabling local reservation unlocks navigation, achieving an aggregate success rate of \textbf{29.0\% (174/600 across repeated conditions on 200 physical instances)}, representing a marginal increase of \textbf{+29.00 percentage points} (cluster-adjusted 95\% bootstrap CI [+22.78, +35.22] pp across $N_{\mathrm{clust}}=200$ clusters). Evaluated at each commitment condition ($N = 200$ each):
+\begin{itemize}
+    \item $K=0$: Res ON 57/200 (28.5\%) vs. Res OFF 0/200 (0.0\%), $\Delta = +28.50\text{ pp}$ (95\% CI [+22.3, +34.7] pp).
+    \item $K=1$: Res ON 57/200 (28.5\%) vs. Res OFF 0/200 (0.0\%), $\Delta = +28.50\text{ pp}$ (95\% CI [+22.3, +34.7] pp).
+    \item $K=2$: Res ON 60/200 (30.0\%) vs. Res OFF 0/200 (0.0\%), $\Delta = +30.00\text{ pp}$ (95\% CI [+23.7, +36.3] pp).
+\end{itemize}
+
+\paragraph{Audited Commitment Replan Effects.} As established by our architectural audit:
+\begin{enumerate}
+    \item \textbf{$K=0 \to K=1$}: Because $K=1$ consumes its only action immediately, the remaining queue is empty at step end. As confirmed by execution logs, replan rates are identical between $K=0$ and $K=1$ ($0.7677 \pm 0.1296$ replans/step under Res ON), yielding an exact \textbf{0.00\% reduction} (95\% CI [0.0000, 0.0000]).
+    \item \textbf{$K=0 \to K=2$}: In contrast, $K=2$ locks one future action, reducing replanning frequency from 0.7677 to $0.7135 \pm 0.1565$ replans/step under Res ON. This corresponds to an absolute reduction of \textbf{0.0542 replans/step} (a \textbf{7.06\% relative reduction per active agent-step}, paired 95\% CI [0.0461, 0.0623], paired $p < 10^{-15}$). Evaluated per episode, search calls drop from 85.3 to 56.3 (a 34.0\% reduction during uninterrupted transit). Under Res OFF, the per-step reduction is 11.65\% (from 1.0000 to 0.8835 replans/step, paired 95\% CI [0.1024, 0.1311]).
+    \item \textbf{Entry Oscillations}: Measured entry oscillations are 0.00 across all audited conditions in this benchmark geometry.
+\end{enumerate}
+
+\subsection{Matched Aging Study: Limited-Exposure Null Result}
+\label{sec:aging_study}
+To evaluate whether prioritizing agents by waiting age reduces tail waiting latencies, we evaluated $N_{\mathrm{physical}} = 200$ physical instances comparing Aging ON vs. Aging OFF under fixed $K=2$ and $\mathrm{Res}=\mathrm{ON}$ (400 real runs total).
+
+The empirical outcome is uniform across all instances: the per-instance 95th-percentile waiting time is 5.00 steps under both conditions, yielding a paired difference of \textbf{$\Delta = 0.00$ steps} (paired 95\% CI [0.00, 0.00] steps). Detailed event-log analysis reveals that this is a \textbf{limited-exposure null result}: in single-lane bottlenecks, contenders rarely arrive with unequal waiting ages simultaneously. In sampled arbitration rounds, waiting age never inverted winner selection relative to continuous contention tokens. When an agent wins arbitration, the loser waits while the winner traverses; upon release, the loser is the sole contender and wins immediately. Consequently, we report this as an empirical negative finding rather than an effective regularizer.
+
+\subsection{Permutation Robustness Stress Test}
+\label{sec:permutation_study}
+To test the implementation fidelity of Theorem~\ref{thm:search_equivariance}, we evaluated $N_{\mathrm{physical}} = 200$ physical bottleneck instances across all 24 permutations of the symmetric group $S_4$ and four search architecture variants ($200 \times 24 \times 4 = 19,200$ real executions total). An analysis orbit $\mathcal{O}(p, v) = \{ \mathrm{Run}(p, \sigma, v) \mid \sigma \in S_4 \}$ comprises all 24 executions for a given physical instance $p$ and variant $v$, yielding 200 independent orbits per variant (800 orbits total across the study).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Permutation Robustness Stress Test ($N_{\mathrm{physical}}=200$ Orbits per Variant, 24 Permutations in $S_4$, 19,200 Real Executions Total). Finite-sample intervals report two-sided exact 95\% Clopper-Pearson confidence intervals.}
+\label{tab:permutation_results}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Architecture Variant & Executions & Physical Orbits & Violating Orbits & Violation Rate & Two-Sided Exact 95\% CI \\
+\midrule
+\textbf{PE-PUCT (Ours)} & \textbf{4,800} & \textbf{200} & \textbf{0} & \textbf{0.0\%} & \textbf{[0.00\%, 1.83\%]} \\
+Fixed-ID Tie-Break (Control 1) & 4,800 & 200 & 59 & 29.5\% & [23.3\%, 36.3\%] \\
+Row-Order Control (Control 2) & 4,800 & 200 & 17 & 8.5\% & [5.0\%, 13.3\%] \\
+ID-Perturbed Prior (Control 3) & 4,800 & 200 & 67 & 33.5\% & [27.0\%, 40.5\%] \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig3_permutation_factorial.png}
+\caption{Empirical verification of permutation equivariance and reservation feasibility. (a) Permutation orbit violation rates across $N_{\mathrm{physical}}=200$ independent physical orbits (4,800 executions per variant across all 24 permutations in $S_4$). PE-PUCT achieved zero violating orbits (two-sided exact 95\% Clopper-Pearson CI [0.00\%, 1.83\%]), whereas ID-sensitive controls exhibited high violation rates (8.5\%--33.5\%). (b) Matched factorial reservation feasibility across $N_{\mathrm{physical}}=200$ physical bottleneck instances, demonstrating that reservation unlocks navigation from 0.0\% to 29.0\% (+29.00 pp marginal difference, cluster-adjusted 95\% CI [+22.78, +35.22] pp).}
+\label{fig:permutation_factorial}
+\end{figure}
+
+Table~\ref{tab:permutation_results} and Figure~\ref{fig:permutation_factorial}(a) report the results. Across all 200 independent physical orbits (4,800 executions), PE-PUCT exhibited \textbf{zero violating orbits} (0/200, two-sided exact 95\% Clopper-Pearson CI [0.00\%, 1.83\%]; one-sided 95\% upper confidence bound 1.49\%). In contrast, controls relying on fixed numerical IDs or spatial coordinate ordering exhibited frequent violations (8.5\%--33.5\%).
+
+\paragraph{Epistemic Demarcation: Proof vs. Experiment.}
+We explicitly separate the theoretical and empirical claims. Mathematical pathwise permutation equivariance is established by Theorem~\ref{thm:search_equivariance}. The 19,200 empirical runs do not ``prove'' invariance; rather, they validate that the compiled physical implementation conforms to theoretical specifications without numerical label leakage, unmodeled container sorting, or unintended tie-breaking biases.
+
+\section{External Baseline Comparisons, Failure Frontiers, and Causal Diagnostics}
+\label{sec:baseline_comparison}
+
+\subsection{Supported-Regime External Baseline Comparison ($M=4$ Bottleneck Benchmark)}
+\label{sec:supported_baselines}
+To evaluate how ESP-DTS compares with external decentralized methods in the specific bottleneck regime where ELRP is operationally designed to function, we conducted a matched baseline study across the exact same $N_{\mathrm{physical}} = 200$ bottleneck instances (Seeds 5001--5200) from Phase I. We evaluated:
+\begin{enumerate}
+    \item \textbf{ESP-DTS (Focal Method)}: Active ELRP reservation ($K=2, B=8$ simulations/step).
+    \item \textbf{Canonical PIBT}~\cite{okumura2019pibt,okumura2022pibt}: Verified canonical reimplementation with dynamic priority inheritance and recursive backtracking.
+    \item \textbf{MATS-style Heuristic MCTS ($B=8$)}~\cite{skrynnik2024matslp}: Search-budget matched comparator ($B_{\mathrm{MATS}} = B_{\mathrm{ESP}} = 8$).
+    \item \textbf{MATS-style Heuristic MCTS ($B=32$)}~\cite{skrynnik2024matslp}: Higher-search-budget comparator ($4\times$ search compute).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Supported-Regime External Baseline Comparison on Identical $N_{\mathrm{physical}}=200$ Bottleneck Instances ($M=4$, Horizon $H=48$, 800 Analyzed Method-Instance Rows Total, comprising 200 reused ESP-DTS rows from Phase I and 600 newly executed comparator runs). Paired contrasts report differences $\Delta = p_{\mathrm{ESP}} - p_{\mathrm{comp}}$ with 95\% paired bootstrap CIs and exact binomial tests on discordant pairs.}
+\label{tab:supported_baselines}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+Method & Architecture / Provenance & Budget ($B$) & Solved ($k/200$) & Success Rate (95\% CI) & Paired Diff vs. ESP-DTS (pp) & Exact $p$-value \\
+\midrule
+\textbf{ESP-DTS (Ours)} & Decentralized (PE-PUCT + ELRP) & 8 & \textbf{60/200} & \textbf{30.0\% [24.1\%, 36.7\%]} & --- & --- \\
+PIBT & Decentralized (Canonical Reimpl.) & 0 (Reactive) & 0/200 & 0.0\% [0.0\%, 1.9\%] & \textbf{+30.0 pp [+24.0, +36.5]} & $p = 1.73 \times 10^{-18}$ \\
+MATS-style MCTS & Decentralized (Heuristic MCTS) & 8 (Matched) & 0/200 & 0.0\% [0.0\%, 1.9\%] & \textbf{+30.0 pp [+24.0, +36.5]} & $p = 1.73 \times 10^{-18}$ \\
+MATS-style MCTS & Decentralized (Heuristic MCTS) & 32 (High) & 0/200 & 0.0\% [0.0\%, 1.9\%] & \textbf{+30.0 pp [+24.0, +36.5]} & $p = 1.73 \times 10^{-18}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+As reported in Table~\ref{tab:supported_baselines}, in the single-door bottleneck room-crossing regime under finite horizon ($H=48$), both external decentralized comparators achieve \textbf{0/200 (0.0\%) success}. Trace inspection reveals method-specific failure causes: PIBT suffers from priority inheritance cycles and recursive push oscillations at the doorway, while MATS-style heuristic MCTS suffers from proposal alignment failure during opposing entry simulations. In contrast, ESP-DTS achieves \textbf{30.0\% (60/200)}, demonstrating an absolute paired advantage of \textbf{+30.0 percentage points} ($p = 1.73 \times 10^{-18}$, 60 vs 0 discordant pairs). Because external comparators solve 0 instances on this hard single-door benchmark, the common-solved subset is empty ($n = 0$), and comparative path-quality metrics (makespan/SoC) are explicitly declared **undefined**.
+
+\subsection{Hard-Stress Comparative Evaluation at $M=16$ Across Four Map Families}
+\label{sec:m16_baselines}
+To investigate congestion collapse under high agent density, we evaluated $N_{\mathrm{physical}} = 400$ instances across four map families ($N = 100$ per family, 1,200 valid real runs total) with $M = 16$ agents in a $21 \times 21$ grid. Table~\ref{tab:m16_baselines} reports results.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Hard-Stress Comparative Baseline Results at $M=16$ Across 4 Map Families ($N_{\mathrm{physical}}=100$ Seeds Per Family, 1,200 Valid Real Runs Total). This study serves as a failure-frontier analysis. Common-solved instances with ESP-DTS yield $n=0$.}
+\label{tab:m16_baselines}
+\resizebox{0.85\linewidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+Map Family & Method & Provenance Class & Solved & Success Rate (95\% CI) \\
+\midrule
+\multirow{3}{*}{Bottleneck} 
+& \textbf{ESP-DTS} & Author Code & 0/100 & 0.0\% [0.0\%, 3.7\%] \\
+& PIBT & Verified Reimpl. & 0/100 & 0.0\% [0.0\%, 3.7\%] \\
+& MATS-style MCTS & Heuristic Comp. & 0/100 & 0.0\% [0.0\%, 3.7\%] \\
+\midrule
+\multirow{3}{*}{Warehouse} 
+& \textbf{ESP-DTS} & Author Code & 0/100 & 0.0\% [0.0\%, 3.7\%] \\
+& PIBT & Verified Reimpl. & 5/100 & 5.0\% [2.2\%, 11.2\%] \\
+& MATS-style MCTS & Heuristic Comp. & 8/100 & 8.0\% [4.1\%, 15.0\%] \\
+\midrule
+\multirow{3}{*}{Maze} 
+& \textbf{ESP-DTS} & Author Code & 0/100 & 0.0\% [0.0\%, 3.7\%] \\
+& PIBT & Verified Reimpl. & 2/100 & 2.0\% [0.6\%, 7.0\%] \\
+& MATS-style MCTS & Heuristic Comp. & 2/100 & 2.0\% [0.6\%, 7.0\%] \\
+\midrule
+\multirow{3}{*}{Random Grid} 
+& \textbf{ESP-DTS} & Author Code & 0/100 & 0.0\% [0.0\%, 3.7\%] \\
+& PIBT & Verified Reimpl. & 4/100 & 4.0\% [1.6\%, 9.8\%] \\
+& MATS-style MCTS & Heuristic Comp. & 5/100 & 5.0\% [2.2\%, 11.2\%] \\
+\midrule
+\multirow{3}{*}{\textbf{Overall}} 
+& \textbf{ESP-DTS} & Author Code & \textbf{0/400} & \textbf{0.00\% [0.0\%, 1.0\%]} \\
+& PIBT & Verified Reimpl. & 11/400 & 2.75\% [1.5\%, 4.9\%] \\
+& MATS-style MCTS & Heuristic Comp. & 15/400 & 3.75\% [2.3\%, 6.1\%] \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Analysis of the $M=16$ Hard-Stress Regime.} In this dense regime:
+\begin{enumerate}
+    \item \textbf{Bottleneck Floor Effect}: In the bottleneck layout, all evaluated algorithms solved exactly 0/100 instances due to severe staging saturation along boundary entrances.
+    \item \textbf{Low Overall Success Rates}: Across all maps, external baselines solved between 2.75\% and 3.75\% of instances, while ESP-DTS solved 0/400.
+    \item \textbf{Absence of Common-Solved Pairs ($n=0$)}: Because ESP-DTS solved 0 instances, pairwise common-solved instances between ESP-DTS and any baseline is exactly $n = 0$. Consequently, comparative makespan and sum-of-costs statistics against ESP-DTS are undefined.
+\end{enumerate}
+
+\subsection{Density Scaling, Population Collapse, and Finite-Horizon Feasibility}
+\label{sec:scaling_study}
+To delineate the operational envelope of decentralized planning, we evaluated five agent densities ($M \in \{4, 8, 16, 32, 64\}$) on $32 \times 32$ random obstacle grids ($N = 100$ seeds per density, 1,500 valid real runs total). Table~\ref{tab:scaling_statistics} details the results.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Density Scaling Campaign Across Agent Densities $M \in \{4, 8, 16, 32, 64\}$ ($N_{\mathrm{physical}}=100$ Seeds Each, 1,500 Valid Real Runs Total). Success rates with 95\% Wilson score CIs are reported.}
+\label{tab:scaling_statistics}
+\resizebox{0.85\linewidth}{!}{%
+\begin{tabular}{clccc}
+\toprule
+$M$ & Method & Provenance Class & Solved & Success Rate (95\% CI) \\
+\midrule
+\multirow{3}{*}{4} 
+& \textbf{ESP-DTS} & Author Code & 30/100 & \textbf{30.0\% [21.9\%, 39.6\%]} \\
+& PIBT & Verified Reimpl. & 82/100 & 82.0\% [73.3\%, 88.3\%] \\
+& MATS-style MCTS & Heuristic Comp. & 83/100 & 83.0\% [74.5\%, 89.1\%] \\
+\midrule
+\multirow{3}{*}{8} 
+& \textbf{ESP-DTS} & Author Code & 1/100 & \textbf{1.0\% [0.2\%, 5.4\%]} \\
+& PIBT & Verified Reimpl. & 43/100 & 43.0\% [33.7\%, 52.8\%] \\
+& MATS-style MCTS & Heuristic Comp. & 46/100 & 46.0\% [36.6\%, 55.7\%] \\
+\midrule
+\multirow{3}{*}{16} 
+& \textbf{ESP-DTS} & Author Code & 0/100 & \textbf{0.0\% [0.0\%, 3.7\%]} \\
+& PIBT & Verified Reimpl. & 3/100 & 3.0\% [1.0\%, 8.5\%] \\
+& MATS-style MCTS & Heuristic Comp. & 4/100 & 4.0\% [1.6\%, 9.8\%] \\
+\midrule
+\multirow{3}{*}{32} 
+& \textbf{ESP-DTS} & Author Code & 0/100 & \textbf{0.0\% [0.0\%, 3.7\%]} \\
+& PIBT & Verified Reimpl. & 0/100 & 0.0\% [0.0\%, 3.7\%] \\
+& MATS-style MCTS & Heuristic Comp. & 0/100 & 0.0\% [0.0\%, 3.7\%] \\
+\midrule
+\multirow{3}{*}{64} 
+& \textbf{ESP-DTS} & Author Code & 0/100 & \textbf{0.0\% [0.0\%, 3.7\%]} \\
+& PIBT & Verified Reimpl. & 0/100 & 0.0\% [0.0\%, 3.7\%] \\
+& MATS-style MCTS & Heuristic Comp. & 0/100 & 0.0\% [0.0\%, 3.7\%] \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{fig4_scaling_frontier.png}
+\caption{Density scaling performance curve across agent populations $M \in \{4, 8, 16, 32, 64\}$ on $32 \times 32$ random obstacle grids ($N_{\mathrm{physical}}=500$, 1,500 valid real runs total). At $M \ge 32$, all evaluated decentralized methods collapse to 0.0\% success due to a combination of static finite-horizon limits (34\%--47\% statically infeasible within $H=48$) and dense stay-at-goal blocking.}
+\label{fig:scaling_frontier}
+\end{figure}
+
+\paragraph{Horizon Confound and Density Collapse Decomposition.}
+Static shortest-path analysis across all 500 scaling instances reveals that at $M=32$, 34 out of 100 instances (34.0\%) contain at least one agent whose static BFS distance to goal exceeds $H=48$ ($\max_i d_i > 48$). At $M=64$, this static horizon infeasibility reaches 47.0\% (47/100). Therefore, the 0\% success rate at $M \ge 32$ is not solely an algorithmic congestion failure; it reflects a composite failure mode comprising (i) static horizon infeasibility under $H=48$, and (ii) physical stay-at-goal obstacle blocking and cyclic deadlocks among remaining horizon-feasible agents.
+
+\subsection{Open-Grid Reservation Causal Diagnostic ($32 \times 32$ Random Grid, $M=4$)}
+\label{sec:open_grid_diagnostic}
+In Table~\ref{tab:scaling_statistics}, at $M=4$ on open $32 \times 32$ random grids, standard ESP-DTS achieved 30.0\% success, whereas external decentralized baselines achieved 82.0\%--83.0\%. To causally evaluate the impact of the implemented ELRP spatial reservation mechanism, we executed a matched causal diagnostic across the exact same $N_{\mathrm{physical}} = 100$ instances (Seeds 7001--7100), toggling strictly $\mathrm{Reservation} = \mathrm{OFF}$ with all other parameters ($K=2, B=8, R_{\mathrm{comm}}=8$) held identical.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Open-Grid Reservation Causal Diagnostic on Identical $N_{\mathrm{physical}}=100$ Random-Grid Instances ($32 \times 32, M=4, H=48$).}
+\label{tab:open_grid_diagnostic}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Configuration & Solved & Success Rate (95\% CI) & Paired Diff (OFF $-$ ON) & 95\% Bootstrap CI & Exact $p$-value & Lease Timeouts \\
+\midrule
+ESP-DTS (Reservation ON) & 30/100 & 30.0\% [21.9\%, 39.6\%] & --- & --- & --- & 62 \\
+\textbf{ESP-DTS (Reservation OFF)} & \textbf{76/100} & \textbf{76.0\% [66.8\%, 83.3\%]} & \textbf{+46.0 pp} & \textbf{[+36.0, +56.0]} & $\mathbf{p = 2.84 \times 10^{-14}}$ & \textbf{0} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+As detailed in Table~\ref{tab:open_grid_diagnostic}:
+\begin{enumerate}
+    \item \textbf{Substantial Feasibility Restoration}: Disabling reservation increases success from **30.0\% to 76.0\%** (+46.0 pp paired gain, paired 95\% CI [+36.0, +56.0] pp, $p = 2.84 \times 10^{-14}$, 46 vs 0 discordant pairs).
+    \item \textbf{Dominant Mechanism}: Under Reservation ON, 62 out of 100 episodes failed due to $\mathrm{BOUNDED\_SERVICE\_ASSUMPTION\_FAILURE}$ (lease timeouts in unconstrained regions where agents stage unnecessarily). Disabling reservation reduces lease timeouts to exactly 0.
+    \item \textbf{Defensible Causal Interpretation}: Disabling reservation recovers 46 percentage points of success on the matched open-grid instances. The elimination of lease timeouts indicates that static-resource-triggered over-coordination is the dominant observed failure mechanism in this regime. A residual gap of approximately 6--7 pp remains relative to the strongest unconstrained comparator (76.0\% vs. 82.0\%--83.0\%).
+\end{enumerate}
+
+\subsection{Local Communication Network Diagnostics}
+\label{sec:comm_diagnostics}
+To characterize the empirical communication topology across grid scales, we profiled trajectory message interactions across evaluated benchmark regimes. Table~\ref{tab:comm_diagnostics} summarizes the post-hoc network topology metrics.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Empirical Communication Network Diagnostics ($R_{\mathrm{comm}}=8$).}
+\label{tab:comm_diagnostics}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Campaign Regime & Map Family & Grid & $M$ & Mean Neighbors & Median (P95) Neighbors & Full Graph Timesteps (\%) \\
+\midrule
+Phase I Factorial & Bottleneck & $9 \times 9$ & 4 & 3.00 & 3.0 (3.0) & 100.0\% \\
+Density Scaling & Random Grid & $32 \times 32$ & 4 & 0.86 & 1.0 (2.0) & 0.8\% \\
+Density Scaling & Random Grid & $32 \times 32$ & 8 & 2.00 & 2.0 (5.0) & 0.0\% \\
+Density Scaling & Random Grid & $32 \times 32$ & 16 & 4.44 & 4.0 (9.0) & 0.0\% \\
+Density Scaling & Random Grid & $32 \times 32$ & 32 & 9.13 & 9.0 (16.0) & 0.0\% \\
+Density Scaling & Random Grid & $32 \times 32$ & 64 & 18.23 & 18.0 (30.0) & 0.0\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Runtime Diagnostics and Execution Scope Demarcation}
+\label{sec:runtime_diagnostics}
+Direct comparisons of per-step wall-clock latency across MAPF planners must be interpreted with caution due to disparate computational paradigms:
+\begin{enumerate}
+    \item \textbf{Reactive Coordination (PIBT)}: Instantaneous one-step priority inheritance, averaging $0.00002$\,s ($M=4$) to $0.00034$\,s ($M=64$) per step without forward tree search.
+    \item \textbf{Decentralized MCTS (MATS-style Comparator)}: Single-agent MCTS averaging $0.00158$\,s ($M=4, B=8$) to $0.03289$\,s ($M=64, B=32$) per step.
+    \item \textbf{Decentralized Search with Reservation (ESP-DTS)}: Integrates PE-PUCT search ($B = 8$) with active ELRP arbitration, averaging $0.02450$\,s per active agent-step under Python execution.
+\end{enumerate}
+
+\section{Discussion, Limitations, and Conclusion}
+\label{sec:discussion}
+
+\subsection{Scientific Synthesis}
+This work provides an exact characterization of permutation-equivariant decentralized search and physical spatial arbitration:
+\begin{enumerate}
+    \item \textbf{Search Representation Equivariance}: PE-PUCT formally guarantees pathwise permutation equivariance (Theorem~\ref{thm:search_equivariance}), with zero violating orbits across 19,200 empirical runs under coupled randomness.
+    \item \textbf{Supported-Regime Efficacy}: In narrow physical bottlenecks ($M=4$), constructive ELRP reservation restores feasibility (+30.0 pp paired gain over PIBT and MATS-style MCTS, both of which solve 0/200).
+    \item \textbf{Causally Identified Failure Frontier}: On matched open-grid instances, disabling reservation recovered 46.0 pp of success (30.0\% to 76.0\%) and eliminated lease-timeout failures (from 62 to 0), indicating that reservation-induced over-coordination is the dominant observed failure mechanism in this regime.
+    \item \textbf{Commitment Dynamics}: Multi-step commitment $K=2$ achieves a 7.06\% relative reduction in replanning frequency per active agent-step ($0.7677 \to 0.7135$), while $K=1$ yields no replan advantage over $K=0$.
+    \item \textbf{Negative Findings}: Waiting-age regularization yields a limited-exposure null result ($\Delta = 0.00$ steps) in single-lane bottlenecks.
+\end{enumerate}
+
+\subsection{Limitations}
+\label{sec:limitations}
+The theoretical and empirical scope is bounded by explicit limitations:
+\begin{enumerate}
+    \item \textbf{Phase-I Clique Topology}: Phase-I $9 \times 9$ experiments induce 100.0\% communication coverage, isolating algorithmic mechanics rather than sparse multi-hop routing.
+    \item \textbf{Static Geometric Extraction}: ELRP relies on offline-extracted static resources; dynamic chokepoints formed transiently by moving agent clusters are unarbitrated.
+    \item \textbf{Open-Grid Over-Coordination Overhead}: On open topologies, static spatial reservations trigger spurious lease timeouts (62\% under Res ON), requiring topology-aware reservation filtering.
+    \item \textbf{Conditional Clearance Guarantee}: Theorem~\ref{thm:resource_clearance} is strictly conditional on preparation admissibility; permanent stay-at-goal blockers safely abort via $\mathrm{PREPARATION\_FAILED}$ outside the liveness bound.
+    \item \textbf{Finite Horizon and Dense Collapse}: At $M \ge 32$, all evaluated decentralized methods collapse to 0.0\% success, driven jointly by static finite-horizon limits (34\%--47\% infeasible within $H=48$) and stay-at-goal blocking.
+\end{enumerate}
+
+\subsection{Conclusion}
+ESP-DTS establishes that decentralized tree search representation can be decoupled from physical spatial arbitration. We prove that finite-budget decentralized PUCT is pathwise permutation-equivariant under coupled randomness, and we formalize an exchangeable local reservation protocol with a conditional finite-clearance guarantee.
+
+Empirically, our audited campaign of 24,200 valid real method executions confirms that spatial reservation provides primary navigation feasibility in narrow bottlenecks, achieving a 30.0\% success rate where reactive and proposal-based decentralized baselines completely lock up (0.0\%). Furthermore, 19,200 relabelling stress runs validate zero permutation orbit violations.
+
+However, our causal diagnostic on open grids demonstrates that static spatial arbitration incurs an over-coordination penalty when geometric bottlenecks are absent, where disabling reservation recovers 46.0 percentage points of success. In the evaluated settings, spatial reservation was beneficial in the single-door bottleneck regime but detrimental in the matched open-grid regime. These results motivate topology-aware activation of resource arbitration rather than indiscriminate use across map geometries.
+
+\newpage
+\section*{Declarations}
+
+\paragraph{Funding.} The author declares that no funds, grants, or other support were received during the preparation of this manuscript.
+
+\paragraph{Competing Interests.} The author has no competing interests to declare that are relevant to the content of this article.
+
+\paragraph{Use of Generative AI.} Generative AI tools were used for software and editorial assistance. All scientific content, code, results, and conclusions were independently verified by the author.
+
+\paragraph{Data and Code Availability.} All 24,200 valid real method executions are cataloged in \texttt{FINAL\_VALID\_REAL\_RUN\_REGISTRY.csv} and verified against \texttt{FINAL\_MANUSCRIPT\_CLAIM\_LEDGER.csv}. Source code, run manifests, and analysis scripts are organized in the companion repository.
+
+\bibliographystyle{plain}
+\bibliography{literature_bibliography_verified}
+
+\newpage
+\appendix
+
+\section{Detailed Proof of Theorem~\ref{thm:search_equivariance} (Pathwise Permutation Equivariance)}
+\label{app:proof_theorem_1}
+We expand the inductive proof of Theorem~\ref{thm:search_equivariance} using explicit node correspondence over local action histories.
+
+Let $\mathcal{G} = (\mathcal{V}_{\mathrm{free}}, \mathcal{E})$ be the static grid graph and $\mathcal{I} = \{1, \dots, M\}$ be the set of agents. Let $\sigma \in \mathcal{S}_M$ be an arbitrary permutation. Let $z_t = (\mathbf{x}_t, \mathbf{g}, \mathbf{c}_{t-1}, \mathbf{w}_t, \boldsymbol{\xi}_t^{\mathrm{active}})$ be the pre-search state. Under Definition~\ref{def:group_action}, the permuted state satisfies $(P_\sigma \mathbf{x}_t)_{\sigma(i)} = x_{i,t}$, $(P_\sigma \mathbf{g})_{\sigma(i)} = g_i$, $(P_\sigma \mathbf{c}_{t-1})_{\sigma(i)} = c_{i, t-1}$, $(P_\sigma \mathbf{w}_t)_{\sigma(i)} = w_{i,t}$, and $(P_\sigma \boldsymbol{\xi}_t^{\mathrm{active}})_{\sigma(i)} = \xi_{i,t}^{\mathrm{active}}$. The coupled random tape satisfies $(P_\sigma \boldsymbol{\omega})_{\sigma(i)} = \omega_i$.
+
+Index search tree nodes by local action history $h \in \mathcal{A}^*$. Define explicit node bijection:
+\begin{equation}
+\Psi_\sigma: \tau_i(h) \mapsto \tau_{\sigma(i)}(h).
+\end{equation}
+
+\paragraph{Initialization ($b = 0$).}
+At root $\tau_0$, visit counts $N_i^0(h, a) = 0$ for all $h, a$. Heuristic distance $d_{\mathcal{G}}(x_i, g_i)$ depends strictly on coordinate pair $(x_i, g_i)$ on static invariant graph $\mathcal{G}$. For agent $\sigma(i)$ under $P_\sigma z_t$:
+\begin{equation}
+d_{\mathcal{G}}\big( (P_\sigma \mathbf{x})_{\sigma(i)},\, (P_\sigma \mathbf{g})_{\sigma(i)} \big) = d_{\mathcal{G}}(x_i, g_i).
+\end{equation}
+Since spatial displacement $\Delta(a)$ is an invariant symbol ($P_\sigma a = a$), heuristic priors and values satisfy $P_{\sigma(i)}(a \mid P_\sigma z_t) = P_i(a \mid z_t)$ and $V_{\sigma(i)}(P_\sigma z_t) = V_i(z_t)$. Equations~\eqref{eq:equiv_n}--\eqref{eq:equiv_q} hold at $b = 0$.
+
+\paragraph{Induction Step ($b \to b+1$).}
+Assume $N_{\sigma(i)}^b(\Psi_\sigma(\tau), a) = N_i^b(\tau, a)$ and $Q_{\sigma(i)}^b(\Psi_\sigma(\tau), a) = Q_i^b(\tau, a)$ for all nodes $\tau$ and candidate actions $a \in \mathcal{A}$.
+\begin{enumerate}
+    \item \textbf{Selection}: The PUCT formula evaluates:
+    \begin{equation}
+    \begin{split}
+    \mathrm{Score}_{\sigma(i)}^b(a) = Q_{\sigma(i)}^b(\Psi_\sigma(\tau), a) &+ c_{\mathrm{puct}} P_{\sigma(i)}(a) \\
+    &\times \frac{\sqrt{\sum_{a'} N_{\sigma(i)}^b(\Psi_\sigma(\tau), a')}}{1 + N_{\sigma(i)}^b(\Psi_\sigma(\tau), a)}.
+    \end{split}
+    \end{equation}
+    By the induction hypothesis, every constituent term matches agent $i$'s evaluation at node $\tau$. If multiple actions maximize the score within tolerance $\epsilon = 10^{-12}$, ties are broken by invariant action index $a \in \{0, 1, 2, 3, 4\}$. Because $P_\sigma a = a$, the selected action is identical: $a_{\sigma(i)}^{*,b} = a_i^{*,b}$.
+    \item \textbf{Expansion}: Valid spatial actions depend only on physical obstacle geometry, which is invariant.
+    \item \textbf{Simulation}: At simulation step $d$, agent $\sigma(i)$ samples predicted teammate moves $a_{\sigma(j)} \sim q_{\sigma(j)}$ using coupled random stream $\omega_{\sigma(j)}$. By Lemma~\ref{lem:observation_equivariance}, relative spatial offsets are invariant:
+    \begin{equation}
+    (P_\sigma \mathbf{x})_{\sigma(j)} - (P_\sigma \mathbf{x})_{\sigma(i)} = x_j - x_i.
+    \end{equation}
+    Because token $(P_\sigma \boldsymbol{\omega})_{\sigma(j)} = \omega_j$, sampled teammate actions satisfy $(P_\sigma \mathbf{a}^{\mathrm{sim}})_{\sigma(j)} = a_j^{\mathrm{sim}}$. Displacements and collisions commute with relabelling, giving identical rollout reward $R_{\sigma(i)} = R_i$.
+    \item \textbf{Backpropagation}: Discounted return $G = R_i + \gamma V_{\mathrm{leaf}}$ is identical. Counts and value sums update along identical action paths:
+    \begin{align}
+    N_{\sigma(i)}^{b+1}(\Psi_\sigma(\tau), a^{*,b}) &= N_i^b(\tau, a^{*,b}) + 1, \\
+    Q_{\sigma(i)}^{b+1}(\Psi_\sigma(\tau), a^{*,b}) &= Q_i^b(\tau, a^{*,b}) + \frac{G - Q_i^b(\tau, a^{*,b})}{N_i^b(\tau, a^{*,b}) + 1}.
+    \end{align}
+\end{enumerate}
+Normalizing at $b = B$ yields:
+\begin{equation}
+\pi_{\sigma(i)}^B\big(a \mid P_\sigma z_t;\, P_\sigma \boldsymbol{\omega}\big) = \pi_i^B\big(a \mid z_t;\, \boldsymbol{\omega}\big),
+\end{equation}
+completing the proof. \qed
+
+\section{Proof of Corollary~\ref{cor:distributional_equivariance} (Distributional Equivariance)}
+\label{app:proof_corollary_1}
+Let $(\Omega, \mathcal{F}, \mathcal{P}_\Omega)$ denote the probability space of coupled random tapes $\boldsymbol{\omega} = (\omega_1, \dots, \omega_M) \in \Omega$. The measure $\mathcal{P}_\Omega$ is exchangeable if for every permutation $\sigma \in \mathcal{S}_M$ and every Borel set $A \in \mathcal{F}$, $\mathcal{P}_\Omega(P_\sigma A) = \mathcal{P}_\Omega(A)$.
+
+For any Borel subset $E \subset \mathcal{P}(\mathcal{A})^M$:
+\begin{align}
+\mathrm{Law}\big( \boldsymbol{\Pi}^B(P_\sigma z_t;\, \boldsymbol{\Omega}) \big)(E) 
+&= \mathcal{P}_\Omega\left( \big\{ \boldsymbol{\omega} \in \Omega \mid \boldsymbol{\Pi}^B(P_\sigma z_t;\, \boldsymbol{\omega}) \in E \big\} \right).
+\end{align}
+By Theorem~\ref{thm:search_equivariance}, $\boldsymbol{\Pi}^B(P_\sigma z_t; \boldsymbol{\omega}) = P_\sigma \boldsymbol{\Pi}^B(z_t; P_\sigma^{-1} \boldsymbol{\omega})$. Thus:
+\begin{align}
+\big\{ \boldsymbol{\omega} \in \Omega &\mid \boldsymbol{\Pi}^B(P_\sigma z_t;\, \boldsymbol{\omega}) \in E \big\} \nonumber \\
+&= P_\sigma \left( \big\{ \boldsymbol{\omega}' \in \Omega \mid \boldsymbol{\Pi}^B(z_t;\, \boldsymbol{\omega}') \in P_\sigma^{-1} E \big\} \right),
+\end{align}
+where $\boldsymbol{\omega}' = P_\sigma^{-1} \boldsymbol{\omega}$. By the exchangeability of $\mathcal{P}_\Omega$, the measure of this set equals:
+\begin{equation}
+\mathcal{P}_\Omega\big(\{ \boldsymbol{\omega}' \in \Omega \mid \boldsymbol{\Pi}^B(z_t;\, \boldsymbol{\omega}') \in P_\sigma^{-1} E \}\big) = (P_\sigma)_\# \mathrm{Law}\big(\boldsymbol{\Pi}^B(z_t; \boldsymbol{\Omega})\big)(E),
+\end{equation}
+completing the proof. \qed
+
+\section{Proof of Proposition~\ref{prop:closed_loop_equivariance} (One-Step Closed-Loop Equivariance)}
+\label{app:proof_proposition_2}
+Let $\sigma \in \mathcal{S}_M$ be an arbitrary agent permutation. We establish the permutation equivariance of the complete decentralized decision-making cycle by analyzing each constituent operator:
+
+\paragraph{1. Action Proposal and Commitment Generation.}
+By Theorem~\ref{thm:search_equivariance}, the decentralized PE-PUCT search policy satisfies $\pi_{\sigma(i)}^B(a \mid P_\sigma z_t; P_\sigma \boldsymbol{\omega}_t) = \pi_i^B(a \mid z_t; \boldsymbol{\omega}_t)$. When extracting the root proposed action $a_i^{\mathrm{prop}} = \arg\max_a N_i(a)$, any equal-visit ties are broken by invariant action symbols ($P_\sigma a = a$). Similarly, active commitment queues generated via Lemma~\ref{lem:commitment_equivariance} satisfy $(P_\sigma \boldsymbol{\mathcal{Q}})_{\sigma(i)} = \mathcal{Q}_i$, so action proposals from queues satisfy $a_{\sigma(i)}^{\mathrm{prop}} = a_i^{\mathrm{prop}}$.
+
+\paragraph{2. Contender Formation and Request Generation.}
+Resource activation zones and entry boundaries $B_{s,r}$ depend strictly on invariant grid coordinates and static resource geometry ($P_\sigma \mathcal{R} = \mathcal{R}$). Thus, the active contender set transforms covariantly: $\Gamma_r(P_\sigma z_t) = \sigma(\Gamma_r(z_t))$.
+
+\paragraph{3. Priority Evaluation and Finite-Token Redraw Covariance.}
+Under the continuous token idealization (Proposition~\ref{prop:unique_priority}), contention tokens $\xi_i \sim \mathrm{Uniform}(0, 1)$ yield almost surely unique priority keys $(w_i, \xi_i)$. In the compiled physical implementation, tokens are represented on the wire and in memory as IEEE 754 single-precision floats (\texttt{float32}, 4 bytes), where priority ties have nonzero probability. When multiple contenders share a maximal key $(w_i, \xi_i)$, the implementation applies a deterministic redraw operator $\mathcal{R}$. 
+
+Crucially, finite-token collisions do not introduce numerical label privilege. The redraw operator $\mathcal{R}$ samples new tokens via \texttt{ExchangeableTokenSource.sample()}, which computes a BLAKE2b hash keyed strictly by the 5-tuple:
+\begin{equation}
+\label{eq:redraw_hash_material}
+\mathrm{key\_material} = (\mathrm{seed},\, \mathcal{C}(r),\, x_i(t),\, \mathrm{request\_epoch},\, \mathrm{redraw\_count}),
+\end{equation}
+with personalization tag \texttt{b"elrp-token"}. Numerical agent identifiers and internal container storage indices are \textbf{strictly excluded} from this key material. Because the static seed, core cells $\mathcal{C}(r)$, request epoch, and redraw count are invariants, and spatial coordinate $x_i(t)$ transforms covariantly under relabelling ($(P_\sigma \mathbf{x})_{\sigma(i)} = x_i$), the redraw operator commutes with permutation:
+\begin{equation}
+\label{eq:redraw_commutation}
+\mathcal{R}\big(P_\sigma \Gamma_r(t),\, P_\sigma z_t\big) = P_\sigma \mathcal{R}\big(\Gamma_r(t),\, z_t\big).
+\end{equation}
+Consequently, the finite-precision collision resolution preserves the covariance of tentative winner selection: $\mathrm{Winner}(P_\sigma \Gamma_r(t)) = \sigma(\mathrm{Winner}(\Gamma_r(t)))$.
+
+\paragraph{4. Constructive PREPARE, Blocker Detection, and Safe Yielding.}
+The clearance planning operator $\mathrm{plan\_local\_clearance}()$ detects physical blockers occupying clearance envelope $\mathcal{C}(r) \cup B_{1-s,r} \cup E_{1-s,r}$ strictly by evaluating coordinate occupancy. Blocker yielding assignments to designated safe cells depend exclusively on relative graph distances $d_{\mathcal{G}}(x, \mathrm{safe\_cell})$ and spatial adjacency, without referencing numerical agent IDs. For any coordinate configuration of $k \ge 1$ blockers $X_{\mathrm{block}} = (x_{i_1}, \dots, x_{i_k})$ and safe target set $S_{\mathrm{safe}}$, the yield-assignment operator $A_{\mathrm{yield}}$ maps each blocker to a unique exterior staging target using coordinate-sorted distance matching, satisfying exact permutation covariance:
+\begin{equation}
+\label{eq:yield_assignment_covariance}
+A_{\mathrm{yield}}\big(P_\sigma X_{\mathrm{block}},\, S_{\mathrm{safe}},\, \mathcal{G}\big) = P_\sigma A_{\mathrm{yield}}\big(X_{\mathrm{block}},\, S_{\mathrm{safe}},\, \mathcal{G}\big).
+\end{equation}
+In state $\mathrm{PREPARE}$, non-owner blockers execute $\mathrm{YIELD\_ACTION}$ steps into safe exterior cells, while the tentative winner executes $\mathrm{WAIT}$ at boundary $B_{s,r}$. Any non-owner attempting to enter the envelope receives an override to $\mathrm{WAIT}$.
+
+\paragraph{5. Exclusive HOLD, Timeout Lock, and Action Resolution.}
+Upon verified vacancy, the winner transitions to $\mathrm{HOLD}$ and traverses core $\mathcal{C}(r)$. All non-owners remain excluded from the envelope until verified release. If traversal exceeds $T_{\mathrm{lease}}$, the defensive lock $\mathrm{TIMEOUT\_HALT}$ halts the agent stationarily. In all branches, the transport sender ID is used solely for peer-to-peer network addressing and is excluded from arbitration logic. As a result, the resolved action vector satisfies:
+\begin{equation}
+\mathbf{a}_{\sigma(i)}\big(P_\sigma z_t;\, P_\sigma \boldsymbol{\omega}_t\big) = \mathbf{a}_i\big(z_t;\, \boldsymbol{\omega}_t\big), \quad \iff \quad \mathbf{a}\big(P_\sigma z_t;\, P_\sigma \boldsymbol{\omega}_t\big) = P_\sigma \mathbf{a}\big(z_t;\, \boldsymbol{\omega}_t\big),
+\end{equation}
+establishing Equation~\eqref{eq:closed_loop_one_step}.
+
+\paragraph{6. Commitment Advancement and Closed-Loop Trajectory Induction.}
+Following execution of action $\mathbf{a}(t)$, commitment queues advance: if physically blocked ($x_i(t+1) = x_i(t)$ with $a_i \ne \mathrm{WAIT}$) or overridden by protocol yielding, the queue is cleared ($\mathcal{Q}_i \gets ()$); otherwise, the front action is popped. Under deterministic physical environment transitions ($x_i(t+1) = x_i(t) + \Delta(a_i(t))$) and synchronous message delivery:
+\begin{equation}
+(P_\sigma \mathbf{x}(t+1))_{\sigma(i)} = x_i(t) + \Delta(a_i(t)) = x_i(t+1).
+\end{equation}
+By mathematical induction, $P_\sigma z_t$ remains permutation-coupled for all timesteps $t \in \{0, \dots, H\}$. If non-deterministic environment transitions or stochastic packet drops occur, the physical trajectory realization may diverge across permutations, delineating the exact mathematical boundary between algorithmic one-step closed-loop equivariance and physical multi-step trajectory invariance. \qed
+
+\section{Detailed Proof of Theorem~\ref{thm:resource_clearance} (Constructive PREPARE Clearance)}
+\label{app:proof_theorem_2}
+\subsection{Safety: Mutual Exclusion on Resource Core $\mathcal{C}(r)$}
+Let $\mathcal{H}_r(t) = \{i \in \mathcal{I} \mid s_i(t) = \mathrm{HOLD}\}$ denote active owners of resource $r$. We show $|\mathcal{H}_r(t)| \le 1$ for all $t$:
+\begin{enumerate}
+    \item By Algorithm~\ref{alg:elrp_fsm}, an agent $i$ transitions from $\mathrm{PREPARE}$ to $\mathrm{HOLD}$ only if core $\mathcal{C}(r)$ and exit envelope $B_{1-s,r} \cup E_{1-s,r}$ are verified vacant ($\mathrm{PREPARATION\_SUCCEEDED}$).
+    \item By Assumption 1 (Contender Agreement) and Proposition~\ref{prop:unique_priority}, only unique winner $i^* = \arg\max_{j \in \Gamma_r(t)} (w_j, \xi_j)$ enters $\mathrm{PREPARE}$. Other contenders $j \ne i^*$ remain in $\mathrm{REQUEST}$.
+    \item While agent $i^*$ is in $\mathrm{PREPARE}$ or $\mathrm{HOLD}$, Assumption 5 and Algorithm~\ref{alg:elrp_fsm} enforce envelope exclusion: non-owners attempting to enter $\mathcal{C}(r) \cup B_{1-s,r} \cup E_{1-s,r}$ receive an override to $\mathrm{WAIT}$.
+    \item If agent $i^*$ enters $\mathrm{HOLD}$, core $\mathcal{C}(r)$ is occupied ($x_{i^*}(t) \in \mathcal{C}(r)$). Any other agent attempting clearance evaluation observes occupancy, preventing a second $\mathrm{HOLD}$ grant. Thus, $|\mathcal{H}_r(t)| \le 1$ for all $t$.
+\end{enumerate}
+
+\subsection{Liveness: Finite-Sum Clearance Bound}
+Let $t_k$ denote the timestep at which the $k$-th contender $i_k^* \in \Gamma_r(t_0)$ is granted $\mathrm{PREPARE}$:
+\begin{enumerate}
+    \item By Assumptions 3, 4, and 5, blocker yielding completes within $T_{\mathrm{prepare}}^{(k)} \le L_{\mathrm{prepare}}^{(k)}$ steps, where $L_{\mathrm{prepare}}^{(k)} = \mathrm{local\_capacity} \times \max(1, |\mathrm{blockers}|^{(k)})$. Non-owners yield to safe exterior cells without entering the clearance envelope.
+    \item Upon verified vacancy, agent $i_k^*$ transitions to $\mathrm{HOLD}$ and advances through $\mathcal{C}(r)$. By Assumptions 5 and 6, no other agents enter $\mathcal{C}(r)$.
+    \item By Assumption 7, agent $i_k^*$ traverses from $B_{s,r}$ to $E_{1-s,r}$ in $T_{\mathrm{service}}^{(k)} < T_{\mathrm{lease}}$ steps.
+    \item Upon executing verified transition $B_{1-s,r} \to E_{1-s,r}$, agent $i_k^*$ transitions to $\mathrm{RELEASE}$, releases ownership, and resets waiting age $w_{i_k^*} \gets 0$.
+    \item Contender $i_k^*$ is removed from contender queue $\Gamma_r$, decrementing the queue:
+    \begin{equation}
+    |\Gamma_r(t_k + T_{\mathrm{round}}^{(k)})| = |\Gamma_r(t_k)| - 1, \quad \text{where } T_{\mathrm{round}}^{(k)} = T_{\mathrm{prepare}}^{(k)} + T_{\mathrm{service}}^{(k)}.
+    \end{equation}
+    \item Summing this round duration across all $m = |\Gamma_r(t_0)|$ contenders in the closed queue establishes the finite-sum bound:
+    \begin{equation}
+    T_{\mathrm{clear}} = \sum_{k=1}^m T_{\mathrm{round}}^{(k)} \le \sum_{k=1}^m \left[ L_{\mathrm{prepare}}^{(k)} + T_{\mathrm{service}}^{(k)} \right].
+    \end{equation}
+    Under uniform upper bounds $T_{\mathrm{prepare}}^{(k)} \le \bar{T}_{\mathrm{prepare}}$ and $T_{\mathrm{service}}^{(k)} \le \bar{T}_{\mathrm{service}}$, total clearance time is bounded by $m(\bar{T}_{\mathrm{prepare}} + \bar{T}_{\mathrm{service}})$. \qed
+\end{enumerate}
+
+\section{Algorithmic Details and Hyperparameters}
+\label{app:algorithmic_details}
+Table~\ref{tab:hyperparameters} summarizes algorithmic hyperparameters across all evaluated studies.
+
+\begin{table}[h]
+\centering
+\small
+\caption{System Hyperparameters and Operational Constraints.}
+\label{tab:hyperparameters}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llc}
+\toprule
+Component & Parameter & Value \\
+\midrule
+\multirow{4}{*}{Grid Environment} 
+& Action Space $|\mathcal{A}|$ & 5 actions (WAIT, N, S, E, W) \\
+& Collision Semantics & Collision-at-target \\
+& Maximum Episode Horizon $H$ & 48 steps \\
+& Grid Shapes Evaluated & $9 \times 9$, $21 \times 21$, $32 \times 32$ \\
+\midrule
+\multirow{3}{*}{Observation \& Communication} 
+& Observation Radius $R_{\mathrm{obs}}$ & 8 cells (Chebyshev) \\
+& Communication Radius $R_{\mathrm{comm}}$ & 8 cells (Chebyshev, self-excluding) \\
+& Resource Activation Radius $R_{\mathrm{res}}$ & 2 cells from boundary $B_s$ \\
+\midrule
+\multirow{4}{*}{PE-PUCT Search} 
+& Simulation Budget $B$ & 8 simulations/step (ESP-DTS), 8/32 (MATS-style MCTS) \\
+& Exploration Constant $c_{\mathrm{puct}}$ & 1.414 ($\sqrt{2}$) \\
+& Rollout Depth $d_{\max}$ & 8 steps \\
+& Collision Penalty $\lambda_{\mathrm{coll}}$ & 5.0 \\
+\midrule
+\multirow{3}{*}{ELRP Arbitration} 
+& Contention Token Datatype & IEEE 754 float32 (\texttt{float32}, 4 bytes) \\
+& Lease Timeout $T_{\mathrm{lease}}$ & 8 steps \\
+& Commitment Horizons Evaluated & $K \in \{0, 1, 2\}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Hardware Environment, Simulation Stack, and Software Verification}
+\label{app:hardware_environment}
+All 24,200 valid experimental method executions were tracked against immutable run manifests. Per-episode host hardware metadata were not preserved in legacy logs. The dedicated reproducibility verification platform is Windows 11 (build 10.0.26200) equipped with an AMD64 Family 25 Model 68 Stepping 1 processor (8 physical cores / 16 logical threads) and 15.19 GB of available system memory. The software stack was executed in Python 3.13.9 with NumPy 2.3.5. All core ESP-DTS source code was frozen prior to the campaign. Automated property and regression test suites verified mathematical invariants and protocol state transitions with zero regressions.
+
+\section{Factorial $2 \times 3$ Study Protocol and Recomputed Metrics}
+\label{app:factorial_details}
+The factorial campaign evaluated $N_{\mathrm{physical}} = 200$ independent physical instances (seeds 5001--5200) on a $9 \times 9$ grid containing a central $1 \times 4$ corridor core. The 6 experimental conditions ($K \in \{0, 1, 2\} \times \mathrm{Res} \in \{\mathrm{OFF}, \mathrm{ON}\}$) were executed across identical physical instances. Replan rates represent mean search calls per active agent-step. Paired differences were evaluated using bootstrap resampling with 10,000 iterations clustered on physical instances.
+
+\section{Matched Aging Experiment Protocol and Negative Result Analysis}
+\label{app:aging_details}
+The matched aging experiment evaluated $N_{\mathrm{physical}} = 200$ physical instances under $K=2$ and $\mathrm{Res}=\mathrm{ON}$. In Aging OFF, priority keys evaluate as $(0, \xi_i(t))$. In Aging ON, priority keys evaluate as $(w_i(t), \xi_i(t))$. Across all 200 instances, the empirical distribution of 95th-percentile waiting times was identical between Aging ON and Aging OFF ($\Delta = 0.00$ steps, CI [0.00, 0.00] steps). This negative result is consistent with limited treatment exposure in single-lane bottlenecks.
+
+\section{19,200-Run Permutation Stress Test Clustering Methodology}
+\label{app:permutation_details}
+The permutation campaign evaluated $N_{\mathrm{physical}} = 200$ physical instances under all 24 permutations of $S_4$ across four search variants ($200 \times 24 \times 4 = 19,200$ real executions). Runs were partitioned into 200 independent physical orbits $\mathcal{O}(p, v)$ of 24 runs each per variant. PE-PUCT produced zero violating orbits (0/200, two-sided exact 95\% Clopper-Pearson CI [0.00\%, 1.83\%]).
+
+\section{External Baseline Implementations and Omission Rationales}
+\label{app:baseline_implementations}
+\paragraph{Canonical PIBT Implementation.} Our PIBT baseline is a verified algorithmic reimplementation (\texttt{VERIFIED\_REIMPLEMENTATION}, module \texttt{src/esp\_dts/baselines/pibt.py}) following canonical literature~\cite{okumura2019pibt,okumura2022pibt} (upstream repository \url{https://github.com/Kei18/pibt}, authoritative commit \texttt{8bf76bc}). Agents maintain persistent waiting-time priority counters and sort candidate moves by backward BFS distance to goal. In case of conflict, higher-priority agents recursively push lower-priority occupants with cycle detection and backtracking, strictly harmonized to 4-connected grid kinematics under synchronous simultaneous movement.
+
+\paragraph{MATS-style Heuristic MCTS Comparator Implementation.} Our decentralized MCTS comparator (\texttt{HEURISTIC\_MCTS\_COMPARATOR}, module \texttt{src/esp\_dts/baselines/mats\_lp.py}) adapts the decentralized tree search and 1-hop proposal-exchange architecture of Skrynnik et al.~\cite{skrynnik2024matslp} (upstream repository \url{https://github.com/Cognitive-AI-Systems/mats-lp}, release commit \texttt{556e107}). To isolate the architectural contribution of spatial reservation from learned neural priors, and because no pre-trained CostTracer weights matching the observation encoding of this benchmark were available without retraining, the comparator employs backward BFS heuristic prior guidance ($P(a) \propto \exp(-(h(a) - \min h))$) and heuristic rollout returns under both a budget-matched configuration ($B = 8$) and a higher-budget configuration ($B = 32$ simulations per agent), alongside 1-hop proposal coordination for simulated joint transitions.
+
+\paragraph{Omission Rationale for Centralized Reference (LaCAM).} Although LaCAM~\cite{okumura2023lacam} was initially explored as a centralized joint-configuration search reference, our pre-submission canonicality sanity suite revealed that the available local Python reimplementation contained overly restrictive collision-pruning invariants in following transitions, causing it to fail simple known-solvable sanity cases (0/6 passed). To maintain strict scientific integrity and prevent presenting an unverified comparator, all 1,100 preliminary LaCAM runs were formally invalidated, quarantined in \texttt{INVALIDATED\_RUNS\_LEDGER.csv}, and excluded from quantitative performance rankings.
+
+\paragraph{Omission Rationale for PRIMAL2 and SCRIMP.} PRIMAL2~\cite{damani2021primal2} and SCRIMP~\cite{wang2023scrimp} were not included in the quantitative comparison because no validated checkpoint-and-adapter pipeline matching the observation encoding and task semantics of the present benchmark was available without retraining. Preliminary direct application would therefore constitute an uncontrolled out-of-distribution comparison.
+
+\section{Density Scaling Campaign and Causal Failure Mode Diagnostics}
+\label{app:scaling_details}
+The density scaling campaign evaluated $M \in \{4, 8, 16, 32, 64\}$ agents on $32 \times 32$ random obstacle grids (obstacle density $0.15$, seeds 7001--7100, 100 seeds per density, 1,500 valid real runs total across 3 methods). In the open $32 \times 32$ random-grid regime at $M = 4$, ESP-DTS (Reservation ON) achieved 30.0\% success, whereas external decentralized baselines achieved 82.0\%--83.0\%. The matched Reservation ON/OFF diagnostic on the exact same 100 physical instances ($N_{\mathrm{physical}}=100$) demonstrates a strong reservation-treatment effect (disabling reservation recovers 46.0 percentage points of success, from 30.0\% to 76.0\%, $p = 2.84 \times 10^{-14}$). The simultaneous disappearance of lease timeouts (from 62 to 0) supports static-resource-triggered over-coordination as the dominant observed mechanism, leaving a 6.0--7.0 pp residual gap to the best external comparator (76.0\% vs. 82.0\%--83.0\%). At $M \ge 32$, all evaluated decentralized algorithms collapsed to 0.0\% success (0/100 solved), where static shortest-path analysis proved that 34.0\% ($M=32$) and 47.0\% ($M=64$) of instances were statically infeasible within $H=48$, while remaining instances failed due to stay-at-goal blocking obstacles and multi-agent cyclic deadlocks around obstacle perimeters.
+
+\section{Bit-Level Communication Protocol Encoding}
+\label{app:communication_wire_format}
+Table~\ref{tab:wire_format} shows the exact byte layout of the ESP-DTS network packet ($17+|\mathbf{Q}|$ bytes).
+
+\begin{table}[h]
+\centering
+\small
+\caption{Binary Wire Format Specification ($17 + |\mathbf{Q}_{\mathrm{serialized}}|$ Bytes/Packet Measured from Serializer).}
+\label{tab:wire_format}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{ccll}
+\toprule
+Byte Offset & Length & Field Name & Data Type / Description \\
+\midrule
+0--1 & 2 bytes & Sender Agent ID & \texttt{uint16} (!H) (transport addressing only; excluded from arbitration) \\
+2--3 & 2 bytes & Current Coordinate $x_i(t)$ & $2 \times \texttt{uint8}$ (!BB) (row, column coordinates) \\
+4--5 & 2 bytes & Destination Goal $g_i$ & $2 \times \texttt{uint8}$ (!BB) (row, column coordinates) \\
+6--7 & 2 bytes & Waiting Age $w_i(t)$ & \texttt{uint16} (!H) (dynamic steps waited in contention) \\
+8--11 & 4 bytes & Contention Token $\xi_i(t)$ & \texttt{float32} (!f) (IEEE 754 single-precision uniform token) \\
+12 & 1 byte & Protocol State $s_i(t)$ & \texttt{uint8} (!B) (\texttt{WireState}: $0=\mathrm{IDLE}, 1=\mathrm{REQUEST}, 2=\mathrm{HOLD}, 3=\mathrm{RELEASE}, 4=\mathrm{TIMEOUT\_HALT}, 5=\mathrm{PREPARE}$) \\
+13--14 & 2 bytes & Active Resource ID & \texttt{uint16} (!H) (\texttt{0xFFFF} indicates no active resource) \\
+15 & 1 byte & Protocol Timer & \texttt{uint8} (!B) (traversal/lease step countdown timer) \\
+16 & 1 byte & Immediate Proposal $a_i(t)$ & \texttt{uint8} (!B) ($0=\mathrm{WAIT}, 1=\mathrm{NORTH}, 2=\mathrm{SOUTH}, 3=\mathrm{EAST}, 4=\mathrm{WEST}$) \\
+$17 \dots (16+|\mathbf{Q}|)$ & $|\mathbf{Q}|$ bytes & Commitment Suffix & $|\mathbf{Q}_{\mathrm{serialized}}| \times \texttt{uint8}$ (committed action queue suffix, 0 to 2 bytes) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\end{document}

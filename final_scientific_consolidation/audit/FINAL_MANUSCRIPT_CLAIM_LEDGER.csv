@@ -1,0 +1,13 @@
+claim_id,section,claim_text,verdict,evidence_source
+CLM-01,Abstract,"24,200 audited real method executions across 1,100 unique physical instances",VERIFIED,FINAL_VALID_REAL_RUN_REGISTRY.csv
+CLM-02,Abstract,"PE-PUCT is pathwise permutation-equivariant under coupled randomness (Theorem 1)",VERIFIED,Theorem 1 & 100/100 pytest suite
+CLM-03,Abstract,"ELRP establishes conditional finite-horizon clearance bound under explicit preparation limit (Theorem 2)",VERIFIED,Theorem 2 proof
+CLM-04,Abstract,"Supported-regime M=4 bottleneck: ESP-DTS 30.0% vs PIBT 0.0% and MATS-style MCTS 0.0%",VERIFIED,FINAL_VALID_REAL_RUN_REGISTRY.csv (Table 2)
+CLM-05,Abstract,"PE-PUCT achieved zero violating physical orbits (0/200, 95% CI [0.00%, 1.83%]) under 24 relabellings",VERIFIED,Table 3 permutation stress
+CLM-06,Abstract,"Open-grid diagnostic: Disabling reservation increases success from 30.0% to 76.0% (+46.0 pp paired gain)",VERIFIED,Table 5 open-grid diagnostic
+CLM-07,Section 5,"Reservation provides primary feasibility (+29.00 pp marginal difference on 200 physical bottleneck clusters)",VERIFIED,Table 2 factorial 2x3
+CLM-08,Section 5,"Multi-step commitment K=2 reduces replanning by 7.06% per active agent-step (0.7677 to 0.7135)",VERIFIED,Table 2 replan rate
+CLM-09,Section 5,"Matched aging regularization yields a limited-exposure null result (0.00 steps p95 wait difference)",VERIFIED,Section 5.2 aging study
+CLM-10,Section 7,"M>=32 collapse involves static horizon infeasibility (34-47%) alongside in-horizon coordination failure",NARROWED,FINAL_HORIZON_FEASIBILITY_AUDIT.csv
+CLM-11,Section 7,"Open-grid performance deficit is causally driven by the implemented reservation mechanism over-coordinating in open topologies",VERIFIED,Table 5 & Appendix H
+CLM-12,Section 7,"LaCAM centralized reference omitted from quantitative evaluation after failing canonicality sanity gate",REMOVED,INVALIDATED_RUNS_LEDGER.csv & Appendix F

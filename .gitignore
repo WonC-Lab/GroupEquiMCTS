@@ -1,13 +1,4 @@
-# Exclude LaTeX paper source files
-*.tex
-*.pdf
-*.aux
-*.log
-*.toc
-*.out
-*.synctex.gz
-
-# Python cache & temporary files
+﻿# Python cache & temporary files
 __pycache__/
 *.pyc
 *.pyo
@@ -22,4 +13,20 @@ __pycache__/
 .vscode/
 .idea/
 
-*.tex
+# Intermediate exploration and pre-consolidation iteration directories
+copy_evidence_first.py
+fast_copy.py
+init_evidence_final.py
+init_scientific_reset.py
+espdts_evidence_final/
+revision_evidence_first/
+revision_topjournal/
+revision_topjournal_v2/
+scientific_reset/
+
+# Allow TeX and PDF in final consolidation
+!final_scientific_consolidation/**/*.tex
+!final_scientific_consolidation/**/*.pdf
+
+GroupEquiMCTS/
+SO3-EquiIK/

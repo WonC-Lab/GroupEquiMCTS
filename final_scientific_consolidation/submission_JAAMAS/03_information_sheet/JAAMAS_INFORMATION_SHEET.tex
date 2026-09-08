@@ -1,0 +1,99 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.65in, top=0.65in, bottom=0.65in]{geometry}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\title{\vspace{-2.0em}\textbf{\large JAAMAS Information Sheet: Editorial Summary}\vspace{-1.0em}}
+\author{\normalsize \textbf{Manuscript Title:} Permutation-Equivariant Decentralized Tree Search and the Limits of Exchangeable Resource Arbitration in Multi-Agent Path Finding\\[0.3em]
+\normalsize \textbf{Author:} WonChan Cho (Department of Mathematics, Sungkyunkwan University, Suwon 16419, Republic of Korea)\\[0.2em]
+\normalsize \textbf{Target Journal:} \textit{Autonomous Agents and Multi-Agent Systems} (JAAMAS) --- Regular Research Article}
+\date{\vspace{-1em}}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\noindent This Information Sheet addresses the four mandatory editorial questions for regular paper submissions to \textit{Autonomous Agents and Multi-Agent Systems} (JAAMAS).
+
+\vspace{0.3em}
+\section*{Question 1: What is the main claim of the paper? Why is this an important contribution to the autonomous agents and multi-agent systems literature?}
+
+\paragraph{Main Claim.}
+Decentralized Multi-Agent Path Finding (MAPF) among homogeneous agents requires two conceptually distinct forms of symmetry management:
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.02em, parsep=0pt]
+    \item \textbf{Search Representation Symmetry}: Arbitrary numerical indexing, storage orders, and tie-breaking biases must be formally excluded from the decentralized tree search representation to prevent artificial priority privileges and oscillatory livelocks.
+    \item \textbf{Physical Symmetry Breaking}: Genuine physical conflicts at exclusive geometric bottlenecks must be arbitrated through an index-neutral, exchangeable local reservation protocol (ELRP) featuring active, constructive blocker yielding (\texttt{PREPARE} FSM).
+\end{enumerate}
+ESP-DTS establishes that representation equivariance and physical symmetry breaking can and should be decoupled. Furthermore, we delineate explicit operational boundaries: spatial resource arbitration provides primary feasibility in narrow bottlenecks but incurs severe over-coordination overhead on unconstrained open grids.
+
+\paragraph{Importance to Autonomous Agents and MAS.}
+In multi-robot logistics, automated warehousing, and swarm systems, homogeneous agents frequently encounter symmetric contention. Existing decentralized planners often rely on arbitrary identifier rankings or lack lookahead, causing deadlocks in narrow constrictions. This work provides the first mathematically grounded decoupling of search-label equivariance from physical spatial arbitration, providing finite-budget group-theoretic guarantees alongside audited failure-frontier characterization without claiming universal superiority.
+
+\vspace{0.3em}
+\section*{Question 2: What is the evidence you provide to support your claim? Be precise.}
+
+The claims are supported by mathematical proofs, implementation verifications, and an audited real experimental campaign of \textbf{24,200 valid method executions} across \textbf{1,100 unique physical problem configurations} (clustered by physical instances):
+
+\paragraph{1. Theoretical Evidence.}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.02em, parsep=0pt]
+    \item \textbf{Pathwise Search Equivariance (Theorem 1)}: Finite-budget decentralized PUCT visitations and value estimates are pathwise permutation-equivariant under permutation-coupled randomness $\boldsymbol{\omega}$.
+    \item \textbf{Distributional \& Action Equivariance (Corollary 1, Proposition 2)}: Distributional equivariance holds under exchangeable random measures, inducing one-step closed-loop action equivariance and multi-yielder yield-assignment covariance.
+    \item \textbf{Constructive Clearance Bound (Theorem 2, Corollary 2)}: Establishes a conditional finite-horizon clearance bound $T_{\mathrm{clear}} \le \sum_{k=1}^m [L_{\mathrm{prepare}}^{(k)} + T_{\mathrm{service}}^{(k)}]$ for preparation-admissible closed contention queues under the active \texttt{PREPARE} FSM.
+\end{itemize}
+
+\paragraph{2. Implementation \& Protocol Evidence.}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.02em, parsep=0pt]
+    \item Formally verified \texttt{PREPARE}/\texttt{HOLD}/\texttt{RELEASE} FSM, label-neutral multi-yielder yielding, finite-precision continuous token redraws ($\xi_i \sim \mathcal{U}(0,1)$), zero numerical-ID fallbacks, and exact binary wire serializer validation ($17+|\mathbf{Q}|$ bytes).
+\end{itemize}
+
+\paragraph{3. Empirical Evidence (Audited 24,200 Real Executions across 1,100 Physical Instances).}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.02em, parsep=0pt]
+    \item \textbf{Bottleneck Factorial Study ($N_{\mathrm{physical}}=200$, 1,200 runs)}: Reservation is the primary feasibility determinant: Res ON succeeds in 174/600 executions vs.\ 0/600 for Res OFF (marginal effect $+29.00$\,pp, cluster-adjusted 95\% CI [+22.78, +35.22]\,pp).
+    \item \textbf{Supported-Domain Comparison ($M=4$ Bottleneck, $N_{\mathrm{physical}}=200$)}: ESP-DTS achieves \textbf{30.0\% success} (60/200) vs.\ \textbf{0.0\%} (0/200) for canonical PIBT, budget-matched MATS-style MCTS ($B=8$), and higher-budget MATS-style MCTS ($B=32$).
+    \item \textbf{Permutation Stress Invariance ($N=19,200$ runs)}: Across all 24 permutations of $\mathcal{S}_4$ over 200 physical instances, PE-PUCT produced \textbf{0 violating physical orbits} (0/200, exact 95\% CI [0.00\%, 1.83\%]), while index-dependent controls showed nonzero violations.
+    \item \textbf{Open-Grid Causal Diagnostic ($N_{\mathrm{physical}}=100$)}: Disabling reservation on matched open grids increases success from 30.0\% to 76.0\% (+46.0\,pp) and eliminates lease timeouts (62 $\to$ 0), proving reservation-induced over-coordination in unconstrained topologies.
+    \item \textbf{Commitment \& Aging}: Commitment $K=2$ achieves a 7.06\% relative reduction in replanning per active step ($0.7677 \to 0.7135$), while aging priority yields a limited-exposure null result ($\Delta = 0.00$ steps).
+    \item \textbf{Dense Failure Frontier ($M \ge 32$)}: Explicitly reports finite-horizon infeasibility (34\% at $M=32$, 47\% at $M=64$) alongside stay-at-goal blocking obstacles.
+\end{itemize}
+
+% \newpage
+
+\section*{Question 3: What papers by other authors make the most closely related contributions, and how is your paper related to them?}
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.15em, parsep=0pt]
+    \item \textbf{Priority Inheritance with Backtracking (PIBT)} (\textit{Okumura et al., 2019, 2022}):
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.1em]
+        \item \textit{Relationship}: PIBT is a lightweight reactive scheme with dynamic priority inheritance and recursive push mechanics.
+        \item \textit{Distinction}: PIBT is a purely 1-step reactive scheme without forward tree search. In narrow single-lane bottlenecks, symmetric encounters induce cyclic pushing and priority oscillations, causing 0.0\% success. ESP-DTS combines lookahead PE-PUCT tree search with multi-step exchangeable arbitration to achieve 30.0\% success on identical bottlenecks.
+    \end{itemize}
+
+    \item \textbf{MATS-LP Decentralized MCTS} (\textit{Skrynnik et al., 2024}):
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.1em]
+        \item \textit{Relationship}: MATS-LP introduces decentralized MCTS with 1-hop proposal exchanges and learned CostTracer priors.
+        \item \textit{Distinction}: MATS-LP lacks formal permutation-equivariance guarantees and physical resource reservation primitives. In our evaluations, heuristic decentralized MCTS (at both $B=8$ and $B=32$) locks up in single-door bottlenecks (0.0\% success). ESP-DTS proves finite-budget search equivariance and establishes constructive ELRP reservation.
+    \end{itemize}
+
+    \item \textbf{Centralized MAPF \& Symmetry Reasoning} (\textit{Li et al., 2021; Ni et al., 2026; Okumura, 2023}):
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.1em]
+        \item \textit{Relationship}: CBS/EECBS symmetry reasoning, corridor reasoning, and LaCAM centralized search.
+        \item \textit{Distinction}: Centralized symmetry reasoning prunes symmetric pairs of paths in joint constraint trees under global coordination. In contrast, ESP-DTS establishes agent-label permutation equivariance for decentralized, radius-restricted search operators.
+    \end{itemize}
+
+    \item \textbf{Distributed Mutual Exclusion \& Cooperative Pathfinding} (\textit{Ricart \& Agrawala, 1981; Silver, 2005}):
+    \begin{itemize}[leftmargin=1.2em, itemsep=0.1em]
+        \item \textit{Relationship}: Classical distributed mutual exclusion algorithms and space-time reservation tables.
+        \item \textit{Distinction}: Classical mutual exclusion assumes static global node identifiers or centralized tokens. ELRP formalizes an exchangeable, localized 1-hop reservation protocol using continuous tokens and dynamic waiting ages that provably preserves closed-loop action equivariance.
+    \end{itemize}
+\end{enumerate}
+
+\vspace{0.3em}
+\section*{Question 4: Have you published parts of your paper before, for instance in a conference?}
+
+\paragraph{Publication History.}
+\textbf{No part of this manuscript has previously been published as an archival conference or journal paper.} The manuscript represents an entirely original, archival submission presenting new mathematical theory, formal decentralized algorithms, and an audited 24,200-run experimental campaign. It is not currently under consideration for publication elsewhere.
+
+\end{document}

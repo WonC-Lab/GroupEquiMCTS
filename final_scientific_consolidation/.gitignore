@@ -1,0 +1,54 @@
+# Ignore all directories by default
+/*
+!.gitignore
+
+# Deliverables and Manuscript
+!submission_JAAMAS/
+!submission_JAAMAS/**
+!manuscript/
+!manuscript/**
+!figures/
+!figures/**
+
+# Source Code, Tests, and Configurations
+!src/
+!src/**
+!tests/
+!tests/**
+!configs/
+!configs/**
+
+# Audits and Registries
+!audit/
+audit/*
+!audit/FINAL_MANUSCRIPT_CLAIM_LEDGER.csv
+
+!scripts/
+scripts/*
+!scripts/generate_all_figures.py
+
+!FINAL_VALID_REAL_RUN_REGISTRY.csv
+!FINAL_HORIZON_FEASIBILITY_AUDIT.csv
+!INVALIDATED_RUNS_LEDGER.csv
+!FINAL_EXECUTION_ENVIRONMENT_PROVENANCE.md
+!FINAL_LACAM_VALIDITY_AUDIT.md
+!FINAL_SOURCE_PDF_CONSISTENCY_AUDIT.md
+!JAAMAS_FINAL_ABSTRACT_FREEZE_DIFF.md
+!conftest.py
+
+# Strictly exclude caches, bytecode, and temp files everywhere
+__pycache__/
+*.py[cod]
+*.pytest_cache
+*.pytest_bytecode
+.pytest_cache/
+.pytest_bytecode/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk

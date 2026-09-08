@@ -1,0 +1,11 @@
+Funding:
+The author declares that no funds, grants, or other support were received during the preparation of this manuscript.
+
+Competing Interests:
+The author has no competing interests to declare that are relevant to the content of this article.
+
+Use of Generative AI:
+Generative AI tools were used for software and editorial assistance. All scientific content, code, results, and conclusions were independently verified by the author.
+
+Data and Code Availability:
+All 24,200 valid real method executions are cataloged in FINAL_VALID_REAL_RUN_REGISTRY.csv and verified against FINAL_MANUSCRIPT_CLAIM_LEDGER.csv. Source code, run manifests, and analysis scripts are organized in the companion repository.

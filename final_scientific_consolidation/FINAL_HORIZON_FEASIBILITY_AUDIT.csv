@@ -1,0 +1,1101 @@
+study,physical_instance_id,M,grid,H,max_static_distance,mean_static_distance,agents_over_H,static_unreachable,horizon_feasible
+Phase-I Bottleneck / Supported Baselines,7baa0adb65f4cf0b,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,455fa9a6d3fcdc00,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,cb317e96af1c2776,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,3bd48bb962613bd6,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,566a8f3f942c90e9,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,f0be3567985fe8cd,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,4625bfbbd04b5a95,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,4f6061011e625961,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,bd0dfa1ea0eb2bf3,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,295f655ac7858dbc,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,0a2015381fc0785b,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,762c802c51ceeacf,4,9x9,48,12,12.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,ba88e11981957507,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,417864207b17b436,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,9a6d54947aefd226,4,9x9,48,8,8.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,a87d04622238ce8f,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,5f002a881d5d4684,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,325e27a967c34f86,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,961bdca75101813a,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,bf26773483a483cb,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,34e005cdae4ab8c4,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,8a6de03e699cf512,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,57577966bf422f95,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,ad644a6687bce600,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,a2779b3209fb9d11,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,a9bea995de960ced,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,33e478be9d916b85,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,520e7c9ab7173355,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,9932073064fb3cfc,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,af8aa7e9e25e2ac3,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,fe2f5083ef781fe5,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,2871ad948062ebd8,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,dadd44fbee4fc51c,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,704de92443750a11,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,9967418bdb09b4c9,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,32432c094585fdc7,4,9x9,48,12,12.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,abe861653e087a15,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,b8a42031196f3aa5,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,66491b6d41fce7fe,4,9x9,48,12,12.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,d026aad00861ea56,4,9x9,48,12,12.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,e8c46ec0bf69998a,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,b1d53b49387171af,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,3dd8e77efdd777af,4,9x9,48,8,8.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,b01d8b29e4b9fe71,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,7163cb57235f2763,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,16742b29ebb7d304,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,f60d39fcae907773,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,07e5134cb6109ba3,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,b6c571ce5bdbdde7,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,b078f2a18a3a780c,4,9x9,48,12,12.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,e4f6c3ba8f4b7945,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,017e3815240cf153,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,e578677a0eafdf0d,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,711e7acf6a037304,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,7d27ee23e9ce4cc2,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,43d5edda0553f73c,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,cbbf9de1710a075e,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,a3749d37aa749e54,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,145e715677955763,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,58cf82088da0002d,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,2cd6e67a417354ed,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,97af0275d8ae298c,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,97a94e811a8314a2,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,3b9cebfaf0f8e593,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,6b0b225dbba36b08,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,a0e05de083c3f2c9,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,f86c124e9318f9d9,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,e0646a64c5e6f548,4,9x9,48,8,8.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,ff808acd87a77d95,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,fa0912c32f19042e,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,3fb3d0911d83fd61,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,1e448e3334c3eeb1,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,b52ba2b782b60f9b,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,bcd618a8496b6226,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,3619a0edc3b3b053,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,56f7054e5a8fb969,4,9x9,48,8,8.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,4fe1d18fe143bc8a,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,3e0abcb3d54bed3e,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,10a5825a81218f09,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,ed0107392eab72bb,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,9efb47772e3863a5,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,c4dd22baedeb8c09,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,7f99c892c744676c,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,38c152de3b5dc39d,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,f25734e580ff85ad,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,574aac07ab4d5011,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,86a26c61d16a1e8a,4,9x9,48,8,8.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,10cac4f17746a6f5,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,7aff4c2a95dd36a0,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,6ffbf590c0f96fda,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,c12f2f0804fc8387,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,8741f4af4d0e67f5,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,da00c68a2d9d76c7,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,959867d4a550f57c,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,bbd01af9309db70c,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,19d174a17bc2011d,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,c4c586861993b8e5,4,9x9,48,8,8.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,f57eda454bcffdca,4,9x9,48,12,12.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,e09c3bf851141b7f,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,fdaaa2cce08fc536,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,6c01ee84a3b60b30,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,7f70b5ab4f954169,4,9x9,48,12,12.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,c30775f9a0ead472,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,9fa1b8608f7f3449,4,9x9,48,8,8.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,56d15420d33d90bc,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,0290067b8ce796fb,4,9x9,48,8,8.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,e13c3db25812d65d,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,8afbb4e4f8f2df15,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,5d0049fa777d0d82,4,9x9,48,8,8.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,3cad4d97099149c3,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,d24d7ac52e216bf5,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,2b44ead4b9e2f9de,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,e6488bf4e12bf70a,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,ba4fc25b6928e5a6,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,aad062673f03dfc8,4,9x9,48,12,12.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,4dacc188814f8203,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,3219b38b2bc35a4f,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,9696efe0b732d9a6,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,d78b9dc1f56eec4d,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,19187b9fdf7f70a2,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,8e69d39dc2cf33db,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,12224e4607d5a9d9,4,9x9,48,8,8.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,d4954a5bf1a7b107,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,844317752c4082bd,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,eb464587d9f112db,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,0df54cf5bcc7a6f0,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,9cbf1e5254da87ca,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,4c751d5b58e3fc72,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,e5b20ed4459b7df0,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,708feccbb1cdd372,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,87b1749e4c161cb6,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,8ef33d9836edac0a,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,c316dd2a011d2dbe,4,9x9,48,8,8.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,3062e886fa1c8ae2,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,e3fc30ea9ba04fc9,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,69596b6568a56d6f,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,66d00ea03b8e34b8,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,307c86e8f36e91e6,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,fbbc1cbad2483757,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,bee2edc9350d7adf,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,7dca13eb04ee126d,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,902e32cfd5125045,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,341596e48482fff2,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,dfa61263bdc13d9a,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,bb4b43eeb0aae310,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,a04a29ef17d98aa8,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,e0947d158649b839,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,42d5c634ad2f57ff,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,8143117d867a4b60,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,d20a86ea190dfb93,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,6efe82b85e058574,4,9x9,48,8,8.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,8c2e7618d1c58d87,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,c60dae0d86a85e7e,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,f5b433524d82dfc4,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,7ed1c9b2962295be,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,fede8839b4cb3d18,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,13e222aa5c02b1ef,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,ec8cb62fdea735cf,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,2fbe739ddb7e0ab8,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,611b67d379c25cff,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,1c1a93a35721bb7d,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,fce58a4915d5b9db,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,4afc85e86cda5d24,4,9x9,48,8,8.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,c2460ee935a48021,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,ab88055fa8eaba7d,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,45cfe99e5f80a8c6,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,6bdbb6cbda5aa4da,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,f9e0a80ca2417a49,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,bda8e8b555bf13a3,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,573dad2134cacd19,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,2cf0caf94b661c64,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,4a03a062f915c5a3,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,85f79cbd8c0f7199,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,16eec37f58410e31,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,0dd90970ff89c2d2,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,16f2a43a780eed84,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,03df186d0acd29e8,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,c795e5f9c186ae4a,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,a401b85d9108279b,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,83e2e3db6a50a1a1,4,9x9,48,12,12.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,d3310cc0326c2ee5,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,04a50073c5ba9c66,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,24fc500d6e524151,4,9x9,48,12,12.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,3bfa2375e854b77f,4,9x9,48,12,12.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,3cde949df7284c0a,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,dd629ebaedf7b0b7,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,3ae5043c5858c220,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,f44f048e146d362a,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,1488bf53fe9957f2,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,119530eb1738ec88,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,9a5728e5fec70385,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,3cc8a99f9602f077,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,8d3bd986be9011db,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,3a237d95aadd7e85,4,9x9,48,10,9.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,469b476cd48cf915,4,9x9,48,12,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,f70cde0351a1d59c,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,0be6a77de237278f,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,c2a3b83635d2ec57,4,9x9,48,10,10.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,7261e973b95320fe,4,9x9,48,12,11.0,0,False,True
+Phase-I Bottleneck / Supported Baselines,7a444e78e2638c7e,4,9x9,48,12,11.0,0,False,True
+Main Baselines (bottleneck),02ea0e7259af0b0b,16,21x21,48,36,27.5,0,False,True
+Main Baselines (bottleneck),64c37c2a58ee3878,16,21x21,48,36,29.25,0,False,True
+Main Baselines (bottleneck),f273d077c0885365,16,21x21,48,36,26.75,0,False,True
+Main Baselines (bottleneck),9d2de3df9c9e48e6,16,21x21,48,34,26.75,0,False,True
+Main Baselines (bottleneck),c42ec1e1e7a67628,16,21x21,48,34,26.5,0,False,True
+Main Baselines (bottleneck),d3c9a55026aa0049,16,21x21,48,36,30.0,0,False,True
+Main Baselines (bottleneck),81baee5faf2beebf,16,21x21,48,34,26.5,0,False,True
+Main Baselines (bottleneck),797695e171028dae,16,21x21,48,32,27.5,0,False,True
+Main Baselines (bottleneck),d10bc6901529833c,16,21x21,48,36,27.5,0,False,True
+Main Baselines (bottleneck),1dfadf37f0243a0c,16,21x21,48,36,30.5,0,False,True
+Main Baselines (bottleneck),c9096933bf93cd83,16,21x21,48,32,24.75,0,False,True
+Main Baselines (bottleneck),1209ad4e1d5af600,16,21x21,48,36,28.5,0,False,True
+Main Baselines (bottleneck),5af8cc29f476fe73,16,21x21,48,32,27.0,0,False,True
+Main Baselines (bottleneck),0ffd292d9ad9ba75,16,21x21,48,36,27.25,0,False,True
+Main Baselines (bottleneck),43c8ff2492bf6961,16,21x21,48,36,28.25,0,False,True
+Main Baselines (bottleneck),ad2983f223ac487d,16,21x21,48,34,25.75,0,False,True
+Main Baselines (bottleneck),95ec64e93718f3dd,16,21x21,48,36,27.25,0,False,True
+Main Baselines (bottleneck),372af9abaf620af6,16,21x21,48,30,26.0,0,False,True
+Main Baselines (bottleneck),ff8d103bdfed9a4a,16,21x21,48,36,28.75,0,False,True
+Main Baselines (bottleneck),e0bb9648888058e5,16,21x21,48,36,30.0,0,False,True
+Main Baselines (bottleneck),2e590ffe38d3e8b6,16,21x21,48,36,29.25,0,False,True
+Main Baselines (bottleneck),93c736c26b054e08,16,21x21,48,36,28.0,0,False,True
+Main Baselines (bottleneck),41f39c6cec6e915d,16,21x21,48,36,29.75,0,False,True
+Main Baselines (bottleneck),d4ca2fb9ccd63cf5,16,21x21,48,36,30.5,0,False,True
+Main Baselines (bottleneck),6cce021b460cb5ff,16,21x21,48,36,29.25,0,False,True
+Main Baselines (bottleneck),a28ad7f011c43157,16,21x21,48,36,28.25,0,False,True
+Main Baselines (bottleneck),76e7a942c1e92767,16,21x21,48,36,29.0,0,False,True
+Main Baselines (bottleneck),c7b7a24a1ef454ab,16,21x21,48,32,25.5,0,False,True
+Main Baselines (bottleneck),3cf605cc8b031b71,16,21x21,48,36,30.0,0,False,True
+Main Baselines (bottleneck),889b94d7ddf7ffdc,16,21x21,48,36,28.75,0,False,True
+Main Baselines (bottleneck),acb16c760771685f,16,21x21,48,36,28.75,0,False,True
+Main Baselines (bottleneck),4157f2f8894dd57f,16,21x21,48,36,29.25,0,False,True
+Main Baselines (bottleneck),58fca31b55a51462,16,21x21,48,36,26.5,0,False,True
+Main Baselines (bottleneck),acd867661d872644,16,21x21,48,36,27.75,0,False,True
+Main Baselines (bottleneck),330a58b56fe865ff,16,21x21,48,36,29.25,0,False,True
+Main Baselines (bottleneck),2e92a0ac28c950c3,16,21x21,48,36,27.75,0,False,True
+Main Baselines (bottleneck),4f19fc109ecd1dbd,16,21x21,48,34,27.5,0,False,True
+Main Baselines (bottleneck),48268d0f62b3ed08,16,21x21,48,36,28.5,0,False,True
+Main Baselines (bottleneck),7c8fbfca1ddf2add,16,21x21,48,36,25.75,0,False,True
+Main Baselines (bottleneck),cc1414b9b8a4995b,16,21x21,48,32,25.25,0,False,True
+Main Baselines (bottleneck),704d701376887aa4,16,21x21,48,36,28.0,0,False,True
+Main Baselines (bottleneck),e3e0c48ebfa486c7,16,21x21,48,36,28.5,0,False,True
+Main Baselines (bottleneck),b7793978294359f3,16,21x21,48,36,32.0,0,False,True
+Main Baselines (bottleneck),0fac01ddb4dfafb1,16,21x21,48,36,28.0,0,False,True
+Main Baselines (bottleneck),af417415391d0063,16,21x21,48,32,27.0,0,False,True
+Main Baselines (bottleneck),11dfb43494c8992f,16,21x21,48,36,28.0,0,False,True
+Main Baselines (bottleneck),ddf46010829404d9,16,21x21,48,36,28.25,0,False,True
+Main Baselines (bottleneck),c2b32972fadfd13a,16,21x21,48,32,26.75,0,False,True
+Main Baselines (bottleneck),88bf7a9507c35ff5,16,21x21,48,36,28.0,0,False,True
+Main Baselines (bottleneck),ad8740ebac9d2f2b,16,21x21,48,36,30.5,0,False,True
+Main Baselines (bottleneck),2c646f9a6ef5bfcb,16,21x21,48,36,29.5,0,False,True
+Main Baselines (bottleneck),55ddc96627697f66,16,21x21,48,36,26.0,0,False,True
+Main Baselines (bottleneck),70734ae731a4935f,16,21x21,48,34,27.5,0,False,True
+Main Baselines (bottleneck),2c38bf5d068df1eb,16,21x21,48,36,29.25,0,False,True
+Main Baselines (bottleneck),1acd9d1244ae52b7,16,21x21,48,34,25.5,0,False,True
+Main Baselines (bottleneck),cd3347c592d72a83,16,21x21,48,36,30.5,0,False,True
+Main Baselines (bottleneck),ffbc224b2c491092,16,21x21,48,34,26.5,0,False,True
+Main Baselines (bottleneck),f152a9eef69c0273,16,21x21,48,36,31.0,0,False,True
+Main Baselines (bottleneck),9a4df4601f220cd6,16,21x21,48,36,26.25,0,False,True
+Main Baselines (bottleneck),8b75f61ccf5ba8af,16,21x21,48,34,27.75,0,False,True
+Main Baselines (bottleneck),ea5ece913a092613,16,21x21,48,36,27.75,0,False,True
+Main Baselines (bottleneck),19a06bff9c22fe69,16,21x21,48,36,26.75,0,False,True
+Main Baselines (bottleneck),054af250b1310faf,16,21x21,48,36,25.75,0,False,True
+Main Baselines (bottleneck),4df65f219b226b09,16,21x21,48,36,29.0,0,False,True
+Main Baselines (bottleneck),0d07ec53919ec1b1,16,21x21,48,36,27.0,0,False,True
+Main Baselines (bottleneck),7d735b9936e8be61,16,21x21,48,36,29.0,0,False,True
+Main Baselines (bottleneck),13f6b2ec8aecdcaa,16,21x21,48,36,28.75,0,False,True
+Main Baselines (bottleneck),b01c76669dcf9901,16,21x21,48,36,28.5,0,False,True
+Main Baselines (bottleneck),7283f01b61c718d5,16,21x21,48,36,28.0,0,False,True
+Main Baselines (bottleneck),48bfce21d7afbb7e,16,21x21,48,34,26.5,0,False,True
+Main Baselines (bottleneck),62c7d1ab27986a12,16,21x21,48,36,28.75,0,False,True
+Main Baselines (bottleneck),1879a42a6c52e2ad,16,21x21,48,36,27.5,0,False,True
+Main Baselines (bottleneck),3e54d73f9e66d907,16,21x21,48,36,29.25,0,False,True
+Main Baselines (bottleneck),798d49f4d6759ca6,16,21x21,48,36,29.25,0,False,True
+Main Baselines (bottleneck),c2d0608d3573aa68,16,21x21,48,34,28.25,0,False,True
+Main Baselines (bottleneck),632c6133e55630b2,16,21x21,48,36,29.5,0,False,True
+Main Baselines (bottleneck),25ff23fecb3a78be,16,21x21,48,34,27.25,0,False,True
+Main Baselines (bottleneck),62a96bb8b17db35c,16,21x21,48,36,30.25,0,False,True
+Main Baselines (bottleneck),7746ac2db8514105,16,21x21,48,32,26.0,0,False,True
+Main Baselines (bottleneck),3e507430fc4381bd,16,21x21,48,36,27.0,0,False,True
+Main Baselines (bottleneck),d01d4d18182a6d63,16,21x21,48,36,27.5,0,False,True
+Main Baselines (bottleneck),cc9d6bf671a3ad65,16,21x21,48,36,29.0,0,False,True
+Main Baselines (bottleneck),08e527e46656ab17,16,21x21,48,34,28.25,0,False,True
+Main Baselines (bottleneck),4afe4356ffaa0118,16,21x21,48,36,28.0,0,False,True
+Main Baselines (bottleneck),8565ffd72ec3ee22,16,21x21,48,34,27.25,0,False,True
+Main Baselines (bottleneck),52ea6227e68994c0,16,21x21,48,34,26.25,0,False,True
+Main Baselines (bottleneck),294a01cd3abe4f66,16,21x21,48,36,29.0,0,False,True
+Main Baselines (bottleneck),cd93c986cb278b32,16,21x21,48,36,28.5,0,False,True
+Main Baselines (bottleneck),b47f0bd2dce9e07c,16,21x21,48,34,26.5,0,False,True
+Main Baselines (bottleneck),3342a57ef081edc1,16,21x21,48,36,27.75,0,False,True
+Main Baselines (bottleneck),07678f318bb706e7,16,21x21,48,36,30.75,0,False,True
+Main Baselines (bottleneck),2297894da74350c2,16,21x21,48,34,26.5,0,False,True
+Main Baselines (bottleneck),b9cd2d6ea366cdac,16,21x21,48,32,27.0,0,False,True
+Main Baselines (bottleneck),d2f021f9ea3f798a,16,21x21,48,32,26.5,0,False,True
+Main Baselines (bottleneck),0932704f788538e3,16,21x21,48,36,29.0,0,False,True
+Main Baselines (bottleneck),ba9e9f70c561bb8e,16,21x21,48,36,28.0,0,False,True
+Main Baselines (bottleneck),ea6d52127bab7d06,16,21x21,48,36,28.25,0,False,True
+Main Baselines (bottleneck),82faec24f7a5f898,16,21x21,48,36,30.75,0,False,True
+Main Baselines (bottleneck),cf50c081ca68a4bf,16,21x21,48,34,25.5,0,False,True
+Main Baselines (bottleneck),cf9b7208eda8eb62,16,21x21,48,36,29.25,0,False,True
+Main Baselines (warehouse),dd297ea62e0a744a,16,32x32,48,37,17.44,0,False,True
+Main Baselines (warehouse),8e5381ed64014f35,16,32x32,48,47,26.69,0,False,True
+Main Baselines (warehouse),c94889346ca29dc8,16,32x32,48,39,22.69,0,False,True
+Main Baselines (warehouse),321e31479a15ac86,16,32x32,48,43,25.5,0,False,True
+Main Baselines (warehouse),1d87196956c91ddb,16,32x32,48,34,22.69,0,False,True
+Main Baselines (warehouse),4a86afb343c99a6c,16,32x32,48,40,26.25,0,False,True
+Main Baselines (warehouse),3db7b939120a77ca,16,32x32,48,46,21.31,0,False,True
+Main Baselines (warehouse),bb17ee52a09b2b61,16,32x32,48,34,18.31,0,False,True
+Main Baselines (warehouse),760ccc08fd2c9b55,16,32x32,48,36,19.88,0,False,True
+Main Baselines (warehouse),4c7e68c5977c0c76,16,32x32,48,41,18.0,0,False,True
+Main Baselines (warehouse),ae944855b0a32b4e,16,32x32,48,41,22.69,0,False,True
+Main Baselines (warehouse),ac16393c9c16619c,16,32x32,48,44,25.12,0,False,True
+Main Baselines (warehouse),07318066c7d39207,16,32x32,48,50,23.88,1,False,False
+Main Baselines (warehouse),d69d509111e6442d,16,32x32,48,39,22.25,0,False,True
+Main Baselines (warehouse),5c53b585ee7c41a8,16,32x32,48,41,22.06,0,False,True
+Main Baselines (warehouse),e8c0d69d93e378b9,16,32x32,48,34,18.94,0,False,True
+Main Baselines (warehouse),f41daa7492cf39a6,16,32x32,48,37,17.81,0,False,True
+Main Baselines (warehouse),5e224f20a32c440d,16,32x32,48,36,19.31,0,False,True
+Main Baselines (warehouse),a8b0abb20d9a46f8,16,32x32,48,43,23.12,0,False,True
+Main Baselines (warehouse),1da832d833968923,16,32x32,48,44,23.88,0,False,True
+Main Baselines (warehouse),2ce5a83db73341ed,16,32x32,48,41,23.12,0,False,True
+Main Baselines (warehouse),d4b5e97ceadfa8c4,16,32x32,48,42,18.94,0,False,True
+Main Baselines (warehouse),09cc7dbd02b4a2eb,16,32x32,48,50,23.31,2,False,False
+Main Baselines (warehouse),578c12a84058bc1f,16,32x32,48,43,21.12,0,False,True
+Main Baselines (warehouse),655bef7702e75280,16,32x32,48,43,22.44,0,False,True
+Main Baselines (warehouse),37f015c842ee07b9,16,32x32,48,44,20.12,0,False,True
+Main Baselines (warehouse),952cc6e3ea2563c3,16,32x32,48,48,19.56,0,False,True
+Main Baselines (warehouse),da46d5b8cb842d1e,16,32x32,48,43,22.56,0,False,True
+Main Baselines (warehouse),4b6bcefd22ac48fe,16,32x32,48,58,26.19,1,False,False
+Main Baselines (warehouse),5c880d50398e4a00,16,32x32,48,44,24.31,0,False,True
+Main Baselines (warehouse),477a5aa2ec88eaf6,16,32x32,48,43,23.31,0,False,True
+Main Baselines (warehouse),ae0e86758d6af1fa,16,32x32,48,43,25.31,0,False,True
+Main Baselines (warehouse),560bbfa396a5646f,16,32x32,48,56,24.19,1,False,False
+Main Baselines (warehouse),1281d8049b036618,16,32x32,48,39,18.56,0,False,True
+Main Baselines (warehouse),12f6608b39944030,16,32x32,48,37,16.81,0,False,True
+Main Baselines (warehouse),05a29cd9b2140bdd,16,32x32,48,45,20.5,0,False,True
+Main Baselines (warehouse),f86c80eb9aa18eb2,16,32x32,48,37,23.56,0,False,True
+Main Baselines (warehouse),0c418038ee4b0db1,16,32x32,48,30,18.75,0,False,True
+Main Baselines (warehouse),185d2af4fc2bfbf3,16,32x32,48,45,25.31,0,False,True
+Main Baselines (warehouse),fbd7da4593ee66ef,16,32x32,48,50,21.62,1,False,False
+Main Baselines (warehouse),bacbcb2d209e7675,16,32x32,48,45,23.44,0,False,True
+Main Baselines (warehouse),02ca6d37cf13d5aa,16,32x32,48,46,25.0,0,False,True
+Main Baselines (warehouse),59d20eda673cd799,16,32x32,48,47,23.25,0,False,True
+Main Baselines (warehouse),148c66cdc0e7009b,16,32x32,48,36,19.25,0,False,True
+Main Baselines (warehouse),d7c19ca2f921edb8,16,32x32,48,43,19.94,0,False,True
+Main Baselines (warehouse),076827645f3cf18d,16,32x32,48,59,27.62,2,False,False
+Main Baselines (warehouse),f68356c6adfa5a17,16,32x32,48,42,18.69,0,False,True
+Main Baselines (warehouse),bf50962feb797acc,16,32x32,48,42,18.88,0,False,True
+Main Baselines (warehouse),f411947c8f7e0111,16,32x32,48,48,22.0,0,False,True
+Main Baselines (warehouse),69c24235bb91a0e0,16,32x32,48,40,17.19,0,False,True
+Main Baselines (warehouse),829c7b1d6d8eae18,16,32x32,48,51,21.81,1,False,False
+Main Baselines (warehouse),06886e6e74d2d099,16,32x32,48,45,16.88,0,False,True
+Main Baselines (warehouse),fc5a7478c0fed107,16,32x32,48,30,17.12,0,False,True
+Main Baselines (warehouse),56e94c99aa8ff40c,16,32x32,48,44,23.12,0,False,True
+Main Baselines (warehouse),e861cde8a256f5b7,16,32x32,48,34,19.62,0,False,True
+Main Baselines (warehouse),488dba735ca30450,16,32x32,48,41,23.75,0,False,True
+Main Baselines (warehouse),94dac5dd5479ca42,16,32x32,48,59,24.69,1,False,False
+Main Baselines (warehouse),e5d930ec9fa20f9b,16,32x32,48,46,23.62,0,False,True
+Main Baselines (warehouse),a679d5f82e18a6cd,16,32x32,48,28,17.12,0,False,True
+Main Baselines (warehouse),4d7f2775dd5d5e0b,16,32x32,48,36,21.88,0,False,True
+Main Baselines (warehouse),c7e9e6ed804c434b,16,32x32,48,43,21.25,0,False,True
+Main Baselines (warehouse),a9d41203fd98be9f,16,32x32,48,42,24.81,0,False,True
+Main Baselines (warehouse),d477dc4419e16d3e,16,32x32,48,37,21.69,0,False,True
+Main Baselines (warehouse),b624ba9d23e825a1,16,32x32,48,48,20.75,0,False,True
+Main Baselines (warehouse),fd0f1e46dcfa64e1,16,32x32,48,41,21.88,0,False,True
+Main Baselines (warehouse),fd7aa615b403ae18,16,32x32,48,37,20.94,0,False,True
+Main Baselines (warehouse),1461926dfac1bca9,16,32x32,48,53,24.88,1,False,False
+Main Baselines (warehouse),e758000e5af22807,16,32x32,48,40,17.5,0,False,True
+Main Baselines (warehouse),82e4154bf6714594,16,32x32,48,40,16.0,0,False,True
+Main Baselines (warehouse),ced41eed8ee49653,16,32x32,48,36,23.12,0,False,True
+Main Baselines (warehouse),dae5c20e322741d1,16,32x32,48,42,20.12,0,False,True
+Main Baselines (warehouse),3f67d3545f0b3939,16,32x32,48,41,20.19,0,False,True
+Main Baselines (warehouse),26a83d2fde41f027,16,32x32,48,41,19.81,0,False,True
+Main Baselines (warehouse),30d376a1bc3cd2f5,16,32x32,48,34,19.62,0,False,True
+Main Baselines (warehouse),ec9d65b536134090,16,32x32,48,36,19.0,0,False,True
+Main Baselines (warehouse),c0b12396f5284048,16,32x32,48,42,26.81,0,False,True
+Main Baselines (warehouse),e2a8f8ac8bf37499,16,32x32,48,37,19.69,0,False,True
+Main Baselines (warehouse),5975f24add3639f0,16,32x32,48,41,25.31,0,False,True
+Main Baselines (warehouse),5b3dd61fbb68fec5,16,32x32,48,32,17.0,0,False,True
+Main Baselines (warehouse),fc4bb6f410a8c202,16,32x32,48,31,19.06,0,False,True
+Main Baselines (warehouse),0a6b04d45f2e37db,16,32x32,48,43,23.56,0,False,True
+Main Baselines (warehouse),5d0b91d068cb6409,16,32x32,48,35,20.62,0,False,True
+Main Baselines (warehouse),622dc31ffde2e93e,16,32x32,48,37,18.12,0,False,True
+Main Baselines (warehouse),9d1c0fdc76edde4f,16,32x32,48,51,25.44,1,False,False
+Main Baselines (warehouse),09c44bb889eb739c,16,32x32,48,40,24.75,0,False,True
+Main Baselines (warehouse),343a92c0d6109eff,16,32x32,48,43,17.06,0,False,True
+Main Baselines (warehouse),aaa70f8f59686536,16,32x32,48,43,22.81,0,False,True
+Main Baselines (warehouse),2be18b009c394e80,16,32x32,48,44,21.44,0,False,True
+Main Baselines (warehouse),10ab5204635f3fbf,16,32x32,48,51,23.62,1,False,False
+Main Baselines (warehouse),6ea1fe1648c7c083,16,32x32,48,53,23.62,2,False,False
+Main Baselines (warehouse),a64bcceea35a9e4d,16,32x32,48,35,21.25,0,False,True
+Main Baselines (warehouse),febb4504ccaf6057,16,32x32,48,45,23.88,0,False,True
+Main Baselines (warehouse),e755541b04070868,16,32x32,48,35,19.88,0,False,True
+Main Baselines (warehouse),193c483b3cab8b32,16,32x32,48,34,16.06,0,False,True
+Main Baselines (warehouse),f8db849cb74885ed,16,32x32,48,48,24.19,0,False,True
+Main Baselines (warehouse),02cedc0e18dd56cf,16,32x32,48,47,18.25,0,False,True
+Main Baselines (warehouse),f8bd118dbba0345b,16,32x32,48,39,18.44,0,False,True
+Main Baselines (warehouse),9025c28d9d31e0f0,16,32x32,48,27,16.44,0,False,True
+Main Baselines (warehouse),59377563cf75b4c8,16,32x32,48,43,21.25,0,False,True
+Main Baselines (warehouse),f8ceca03a693a8f9,16,32x32,48,43,23.0,0,False,True
+Main Baselines (maze),026eda2912a8543c,16,32x32,48,45,24.75,0,False,True
+Main Baselines (maze),77d47646ba42789c,16,32x32,48,44,20.44,0,False,True
+Main Baselines (maze),2946673241d8b348,16,32x32,48,45,25.69,0,False,True
+Main Baselines (maze),dda2647d7cf37eb2,16,32x32,48,45,27.0,0,False,True
+Main Baselines (maze),be86bb1ccd6d8bfc,16,32x32,48,40,24.94,0,False,True
+Main Baselines (maze),ac2539a92a333544,16,32x32,48,48,27.5,0,False,True
+Main Baselines (maze),58b290df7c8b0ff3,16,32x32,48,41,21.38,0,False,True
+Main Baselines (maze),3d3b617ed1009f28,16,32x32,48,51,30.38,1,False,False
+Main Baselines (maze),855135bf90e320a6,16,32x32,48,43,24.06,0,False,True
+Main Baselines (maze),efbaf50d723362a1,16,32x32,48,49,22.5,1,False,False
+Main Baselines (maze),de7f0d7737e45347,16,32x32,48,35,18.94,0,False,True
+Main Baselines (maze),c6aa3410a5c870da,16,32x32,48,47,27.94,0,False,True
+Main Baselines (maze),16dcc688e7ac4d88,16,32x32,48,53,29.06,1,False,False
+Main Baselines (maze),5c9815d7ce17af95,16,32x32,48,36,23.94,0,False,True
+Main Baselines (maze),5cd1c21ed0251447,16,32x32,48,47,25.12,0,False,True
+Main Baselines (maze),d9eafc488bf1e955,16,32x32,48,38,18.56,0,False,True
+Main Baselines (maze),b0d68c94cbf729d0,16,32x32,48,47,28.5,0,False,True
+Main Baselines (maze),0a5da3eefef53780,16,32x32,48,40,19.81,0,False,True
+Main Baselines (maze),85ee31e801b77408,16,32x32,48,46,26.25,0,False,True
+Main Baselines (maze),ce99269b25862f51,16,32x32,48,42,18.44,0,False,True
+Main Baselines (maze),ef60edff28fe7678,16,32x32,48,48,24.5,0,False,True
+Main Baselines (maze),5fa79c3ad412331b,16,32x32,48,42,28.56,0,False,True
+Main Baselines (maze),2468b8ffd8eac12b,16,32x32,48,52,28.56,1,False,False
+Main Baselines (maze),1b78967353a856a4,16,32x32,48,49,27.12,1,False,False
+Main Baselines (maze),0724802e6039dd3e,16,32x32,48,39,21.38,0,False,True
+Main Baselines (maze),ecd08722ec76d0d1,16,32x32,48,49,23.19,1,False,False
+Main Baselines (maze),dbacff19260079ac,16,32x32,48,42,25.69,0,False,True
+Main Baselines (maze),fe4fc99951a5bc89,16,32x32,48,49,22.81,1,False,False
+Main Baselines (maze),dd458aff2a11345b,16,32x32,48,42,21.75,0,False,True
+Main Baselines (maze),019c7688ef33e45f,16,32x32,48,37,22.88,0,False,True
+Main Baselines (maze),8a5b1547aae66b82,16,32x32,48,46,28.88,0,False,True
+Main Baselines (maze),6f019e8ea03b80e9,16,32x32,48,45,22.25,0,False,True
+Main Baselines (maze),c2c0212a6a615a51,16,32x32,48,33,16.5,0,False,True
+Main Baselines (maze),d408e0dcbb54fbba,16,32x32,48,42,23.62,0,False,True
+Main Baselines (maze),ea19ca55771b059b,16,32x32,48,42,23.5,0,False,True
+Main Baselines (maze),0be86a3ec98b2fcb,16,32x32,48,51,24.81,1,False,False
+Main Baselines (maze),0276ed3fcbe38817,16,32x32,48,34,20.38,0,False,True
+Main Baselines (maze),cfd342779dd8452a,16,32x32,48,47,23.06,0,False,True
+Main Baselines (maze),d27bb3bfa2ccfb87,16,32x32,48,46,29.25,0,False,True
+Main Baselines (maze),03e1b8a369f143c6,16,32x32,48,40,23.06,0,False,True
+Main Baselines (maze),3ba231afdb72b614,16,32x32,48,42,25.81,0,False,True
+Main Baselines (maze),c3c16e66488101f3,16,32x32,48,41,24.75,0,False,True
+Main Baselines (maze),258c19cf5f7f234e,16,32x32,48,41,23.69,0,False,True
+Main Baselines (maze),d9cd6ea43c9ca3ee,16,32x32,48,45,26.56,0,False,True
+Main Baselines (maze),2a6c3f0487d3f31a,16,32x32,48,47,22.5,0,False,True
+Main Baselines (maze),4c93ac3d36647215,16,32x32,48,39,20.44,0,False,True
+Main Baselines (maze),9be242ddb29ec76e,16,32x32,48,47,24.75,0,False,True
+Main Baselines (maze),18acda9f9d3212f9,16,32x32,48,51,24.31,1,False,False
+Main Baselines (maze),50ce5416be27d1f8,16,32x32,48,46,24.88,0,False,True
+Main Baselines (maze),99c8e5b613639ad5,16,32x32,48,38,22.25,0,False,True
+Main Baselines (maze),2ea071744453746a,16,32x32,48,39,26.5,0,False,True
+Main Baselines (maze),b5e993e806172e9a,16,32x32,48,48,30.06,0,False,True
+Main Baselines (maze),398525671e156d7f,16,32x32,48,64,24.5,1,False,False
+Main Baselines (maze),fa3bf9631b011dcc,16,32x32,48,48,26.5,0,False,True
+Main Baselines (maze),5f0ffc83261b1243,16,32x32,48,40,23.81,0,False,True
+Main Baselines (maze),f003347702e1abbe,16,32x32,48,43,26.12,0,False,True
+Main Baselines (maze),64296d414ea1514e,16,32x32,48,44,23.06,0,False,True
+Main Baselines (maze),f7826e7b48e32896,16,32x32,48,46,23.62,0,False,True
+Main Baselines (maze),02f5a0b8d561a200,16,32x32,48,33,17.88,0,False,True
+Main Baselines (maze),7c97f1b8ef409f32,16,32x32,48,43,24.38,0,False,True
+Main Baselines (maze),183bc8487bab482e,16,32x32,48,41,24.19,0,False,True
+Main Baselines (maze),6a9b803e3a9b940d,16,32x32,48,37,20.44,0,False,True
+Main Baselines (maze),242fe7554fe61991,16,32x32,48,39,21.12,0,False,True
+Main Baselines (maze),47cd5610e697b08a,16,32x32,48,38,20.75,0,False,True
+Main Baselines (maze),7f8fca7689908bfc,16,32x32,48,37,25.06,0,False,True
+Main Baselines (maze),8d38965e6cb4f34a,16,32x32,48,47,27.12,0,False,True
+Main Baselines (maze),dc1cf2f2f4c29c60,16,32x32,48,56,25.25,1,False,False
+Main Baselines (maze),e5cd4d7c5010979d,16,32x32,48,39,22.38,0,False,True
+Main Baselines (maze),f23c6f34773d5703,16,32x32,48,42,24.75,0,False,True
+Main Baselines (maze),8a94959ccb1e97ca,16,32x32,48,49,24.31,1,False,False
+Main Baselines (maze),d719c62cd4dd9996,16,32x32,48,56,24.81,1,False,False
+Main Baselines (maze),faf22b6901069ce6,16,32x32,48,48,22.75,0,False,True
+Main Baselines (maze),beae031740638cff,16,32x32,48,46,26.56,0,False,True
+Main Baselines (maze),09b828da8eac2527,16,32x32,48,36,23.19,0,False,True
+Main Baselines (maze),dc75feb8a766adee,16,32x32,48,39,20.81,0,False,True
+Main Baselines (maze),2b5b4b713185bf2a,16,32x32,48,39,22.25,0,False,True
+Main Baselines (maze),66a1bcce981f164b,16,32x32,48,43,23.75,0,False,True
+Main Baselines (maze),cb8cb397c38f1661,16,32x32,48,36,20.56,0,False,True
+Main Baselines (maze),e6c7d0bbf026b57c,16,32x32,48,43,20.69,0,False,True
+Main Baselines (maze),b77ddb680b59fe54,16,32x32,48,42,22.31,0,False,True
+Main Baselines (maze),bd74c8f0ede73ab8,16,32x32,48,36,22.19,0,False,True
+Main Baselines (maze),dd4e27295da2a5e8,16,32x32,48,43,25.94,0,False,True
+Main Baselines (maze),e182399b9c4a98c4,16,32x32,48,42,18.69,0,False,True
+Main Baselines (maze),8bfb5a5137fb99e7,16,32x32,48,38,21.31,0,False,True
+Main Baselines (maze),496a9d5c6ee889c0,16,32x32,48,32,18.31,0,False,True
+Main Baselines (maze),07478b149cd4840a,16,32x32,48,36,21.81,0,False,True
+Main Baselines (maze),c497286205743b9c,16,32x32,48,48,27.69,0,False,True
+Main Baselines (maze),a3745e93d131f3b0,16,32x32,48,39,25.25,0,False,True
+Main Baselines (maze),384dc836e01dc6db,16,32x32,48,42,23.31,0,False,True
+Main Baselines (maze),e969b120bf8170c4,16,32x32,48,51,22.94,1,False,False
+Main Baselines (maze),5c69857cd667c0da,16,32x32,48,49,29.31,1,False,False
+Main Baselines (maze),fd6543ea4ab210ad,16,32x32,48,41,23.44,0,False,True
+Main Baselines (maze),8edac45844573fa7,16,32x32,48,47,21.69,0,False,True
+Main Baselines (maze),858fa95a843cb11c,16,32x32,48,38,21.44,0,False,True
+Main Baselines (maze),c92fbdef3032409f,16,32x32,48,38,22.0,0,False,True
+Main Baselines (maze),e8ac189e3c7d888a,16,32x32,48,49,26.0,1,False,False
+Main Baselines (maze),50fe4862b6d71912,16,32x32,48,57,20.88,1,False,False
+Main Baselines (maze),5dc6f41eaa5a9922,16,32x32,48,53,26.81,1,False,False
+Main Baselines (maze),c5d7a739cd903c62,16,32x32,48,52,22.25,1,False,False
+Main Baselines (maze),001d3fbcc72ff509,16,32x32,48,36,23.0,0,False,True
+Main Baselines (random_grid),dae8ccacc49413b6,16,32x32,48,48,24.06,0,False,True
+Main Baselines (random_grid),8e329456108fa7bf,16,32x32,48,38,20.69,0,False,True
+Main Baselines (random_grid),d8b573d127a22998,16,32x32,48,36,22.5,0,False,True
+Main Baselines (random_grid),69f4d2a719b8702f,16,32x32,48,37,17.94,0,False,True
+Main Baselines (random_grid),a49a25cf891afeb0,16,32x32,48,47,20.12,0,False,True
+Main Baselines (random_grid),a0811343eec2a0a7,16,32x32,48,44,23.12,0,False,True
+Main Baselines (random_grid),18ab5dbd526b283d,16,32x32,48,39,22.56,0,False,True
+Main Baselines (random_grid),5b808baeccb13f4b,16,32x32,48,43,24.31,0,False,True
+Main Baselines (random_grid),d4c4b1fbf8bb1f03,16,32x32,48,49,24.0,1,False,False
+Main Baselines (random_grid),fe0f64e6aba25f37,16,32x32,48,43,22.56,0,False,True
+Main Baselines (random_grid),067c51dfd1e3ac5e,16,32x32,48,44,21.56,0,False,True
+Main Baselines (random_grid),267792034fd61fd9,16,32x32,48,51,24.19,1,False,False
+Main Baselines (random_grid),b478da6d8e5f3d04,16,32x32,48,52,30.88,1,False,False
+Main Baselines (random_grid),b9f7fc65b281dae2,16,32x32,48,40,20.81,0,False,True
+Main Baselines (random_grid),405e2e9ee3657551,16,32x32,48,44,28.25,0,False,True
+Main Baselines (random_grid),f7ae2dda642abaa6,16,32x32,48,35,21.06,0,False,True
+Main Baselines (random_grid),5c2ae06018d12425,16,32x32,48,38,21.12,0,False,True
+Main Baselines (random_grid),d31029060f031df2,16,32x32,48,46,24.5,0,False,True
+Main Baselines (random_grid),ddca19de121bed57,16,32x32,48,41,26.38,0,False,True
+Main Baselines (random_grid),73becba1c090d16e,16,32x32,48,46,27.88,0,False,True
+Main Baselines (random_grid),7573293b06a07787,16,32x32,48,43,21.81,0,False,True
+Main Baselines (random_grid),2675628e4783fcf1,16,32x32,48,35,17.62,0,False,True
+Main Baselines (random_grid),8e0c57a41580cdaa,16,32x32,48,39,24.25,0,False,True
+Main Baselines (random_grid),1b589581de4f62f1,16,32x32,48,44,22.62,0,False,True
+Main Baselines (random_grid),5c70655c80e58b21,16,32x32,48,39,19.44,0,False,True
+Main Baselines (random_grid),8fe371efebd0fe7f,16,32x32,48,33,20.19,0,False,True
+Main Baselines (random_grid),11278ae7c84ff387,16,32x32,48,51,23.56,1,False,False
+Main Baselines (random_grid),23093c6501a5d851,16,32x32,48,46,25.25,0,False,True
+Main Baselines (random_grid),c9caa1fb87eb813b,16,32x32,48,44,15.44,0,False,True
+Main Baselines (random_grid),d64cf3385a12d139,16,32x32,48,41,22.06,0,False,True
+Main Baselines (random_grid),e4baa9eddffbfa06,16,32x32,48,42,25.38,0,False,True
+Main Baselines (random_grid),d17512084c7b0ef5,16,32x32,48,44,24.88,0,False,True
+Main Baselines (random_grid),8ffc40feee35f22f,16,32x32,48,41,20.75,0,False,True
+Main Baselines (random_grid),c02078e87331b51f,16,32x32,48,35,19.06,0,False,True
+Main Baselines (random_grid),8543a1033a5e5538,16,32x32,48,34,19.38,0,False,True
+Main Baselines (random_grid),a14b4e33fec780d7,16,32x32,48,44,23.06,0,False,True
+Main Baselines (random_grid),d4766aa639774f4f,16,32x32,48,46,22.56,0,False,True
+Main Baselines (random_grid),df3427ce00a95a6c,16,32x32,48,38,22.94,0,False,True
+Main Baselines (random_grid),222fcdc942419a19,16,32x32,48,36,22.75,0,False,True
+Main Baselines (random_grid),fda1b54996663f7e,16,32x32,48,44,21.62,0,False,True
+Main Baselines (random_grid),16dd40718216edef,16,32x32,48,43,27.69,0,False,True
+Main Baselines (random_grid),152c217ce5f9c545,16,32x32,48,46,23.75,0,False,True
+Main Baselines (random_grid),29f28ad3cb6049d2,16,32x32,48,32,22.31,0,False,True
+Main Baselines (random_grid),6cd9ecbcfce3179c,16,32x32,48,39,23.75,0,False,True
+Main Baselines (random_grid),19b121c920d80922,16,32x32,48,39,21.88,0,False,True
+Main Baselines (random_grid),82742b88a5733f1e,16,32x32,48,36,23.19,0,False,True
+Main Baselines (random_grid),31bfb2ee2d2b3b69,16,32x32,48,49,22.69,1,False,False
+Main Baselines (random_grid),2f26df4ec333b51b,16,32x32,48,54,26.94,1,False,False
+Main Baselines (random_grid),1e7d32d20403476f,16,32x32,48,50,25.81,1,False,False
+Main Baselines (random_grid),a2111cafa72a762c,16,32x32,48,33,19.88,0,False,True
+Main Baselines (random_grid),c320d287ec91d4f1,16,32x32,48,35,21.44,0,False,True
+Main Baselines (random_grid),6291588b6c817172,16,32x32,48,45,21.75,0,False,True
+Main Baselines (random_grid),5ecc409f7e9a7307,16,32x32,48,44,21.69,0,False,True
+Main Baselines (random_grid),66ea0e88143f45f9,16,32x32,48,42,21.5,0,False,True
+Main Baselines (random_grid),7db506994e7b7b50,16,32x32,48,51,25.88,1,False,False
+Main Baselines (random_grid),8843cf6eb0ae74a2,16,32x32,48,40,22.25,0,False,True
+Main Baselines (random_grid),3fc9dcadabafc96c,16,32x32,48,49,21.75,1,False,False
+Main Baselines (random_grid),c8ac4c61fa89d31e,16,32x32,48,44,19.38,0,False,True
+Main Baselines (random_grid),c08e131d829f1ba1,16,32x32,48,52,18.25,1,False,False
+Main Baselines (random_grid),a01bbfdbf8f0cf04,16,32x32,48,44,23.75,0,False,True
+Main Baselines (random_grid),7e5a977b332afe8e,16,32x32,48,43,23.69,0,False,True
+Main Baselines (random_grid),ff66b310eea1b326,16,32x32,48,45,20.06,0,False,True
+Main Baselines (random_grid),36d305d9e22c4c5d,16,32x32,48,44,26.38,0,False,True
+Main Baselines (random_grid),f39d401ed4cc0d9a,16,32x32,48,53,24.06,2,False,False
+Main Baselines (random_grid),5e97ffe24f8892fa,16,32x32,48,54,26.81,1,False,False
+Main Baselines (random_grid),26a29b4b9f057bc4,16,32x32,48,41,23.88,0,False,True
+Main Baselines (random_grid),4bcfa5f26618e428,16,32x32,48,38,24.25,0,False,True
+Main Baselines (random_grid),825bd79d0b5c86c0,16,32x32,48,46,26.25,0,False,True
+Main Baselines (random_grid),495181562846788d,16,32x32,48,42,21.81,0,False,True
+Main Baselines (random_grid),4caa638c43d00095,16,32x32,48,47,29.5,0,False,True
+Main Baselines (random_grid),f3fbcbb883cc6371,16,32x32,48,26,16.38,0,False,True
+Main Baselines (random_grid),407a0fd288751c92,16,32x32,48,53,24.25,1,False,False
+Main Baselines (random_grid),12b5732c8496b276,16,32x32,48,43,25.38,0,False,True
+Main Baselines (random_grid),6375d3bc7201b127,16,32x32,48,47,28.44,0,False,True
+Main Baselines (random_grid),158b4e0bf11405db,16,32x32,48,48,21.56,0,False,True
+Main Baselines (random_grid),c75e5a4ae8a34a4d,16,32x32,48,42,23.81,0,False,True
+Main Baselines (random_grid),388e91336c78380b,16,32x32,48,50,28.44,1,False,False
+Main Baselines (random_grid),c77b4b207ace885c,16,32x32,48,46,24.5,0,False,True
+Main Baselines (random_grid),5d9403f0107a4b01,16,32x32,48,39,20.0,0,False,True
+Main Baselines (random_grid),6bfaa866acd1234f,16,32x32,48,32,22.38,0,False,True
+Main Baselines (random_grid),0d246b4d3ecfd065,16,32x32,48,47,22.19,0,False,True
+Main Baselines (random_grid),4c9610df800dee8e,16,32x32,48,40,29.25,0,False,True
+Main Baselines (random_grid),0d26cb0414e26899,16,32x32,48,52,22.5,1,False,False
+Main Baselines (random_grid),5d5418718f462c66,16,32x32,48,49,24.56,1,False,False
+Main Baselines (random_grid),4e1124b70426712b,16,32x32,48,38,22.56,0,False,True
+Main Baselines (random_grid),8627e468bee2f84f,16,32x32,48,40,23.25,0,False,True
+Main Baselines (random_grid),52c6e1ad221ec12c,16,32x32,48,37,24.75,0,False,True
+Main Baselines (random_grid),b8321ad2f4f493c0,16,32x32,48,41,24.06,0,False,True
+Main Baselines (random_grid),9ef89a390be4c2f0,16,32x32,48,39,19.81,0,False,True
+Main Baselines (random_grid),37a08ba18cfb81f4,16,32x32,48,44,27.31,0,False,True
+Main Baselines (random_grid),dc970ad5a63b6b22,16,32x32,48,50,23.31,1,False,False
+Main Baselines (random_grid),223a241912ded696,16,32x32,48,50,24.25,1,False,False
+Main Baselines (random_grid),47932bac02a572e5,16,32x32,48,44,24.19,0,False,True
+Main Baselines (random_grid),76afcb245ae88ba9,16,32x32,48,42,22.06,0,False,True
+Main Baselines (random_grid),3bc0eef5e69d9d50,16,32x32,48,26,12.69,0,False,True
+Main Baselines (random_grid),9c56715a111e9319,16,32x32,48,33,18.81,0,False,True
+Main Baselines (random_grid),2f06a82065b43dac,16,32x32,48,47,23.06,0,False,True
+Main Baselines (random_grid),0ff5360778763981,16,32x32,48,34,17.69,0,False,True
+Main Baselines (random_grid),7a62b19631ee7036,16,32x32,48,47,24.19,0,False,True
+Main Baselines (random_grid),ee77929f11e18ee5,16,32x32,48,37,22.69,0,False,True
+Density Scaling (M=4),59e5170b209513fb,4,32x32,48,39,31.0,0,False,True
+Density Scaling (M=4),6030ae02f1f86673,4,32x32,48,33,23.5,0,False,True
+Density Scaling (M=4),875eaca2e6836b4a,4,32x32,48,21,12.25,0,False,True
+Density Scaling (M=4),b58381d16cf5af32,4,32x32,48,30,18.75,0,False,True
+Density Scaling (M=4),d30bc57ac6d4bfaa,4,32x32,48,37,23.75,0,False,True
+Density Scaling (M=4),2737a913be6e3bf5,4,32x32,48,35,17.5,0,False,True
+Density Scaling (M=4),c20f290bb0bc5853,4,32x32,48,48,31.5,0,False,True
+Density Scaling (M=4),4d2f3c0a7c45759b,4,32x32,48,33,26.75,0,False,True
+Density Scaling (M=4),c178f2ba5d0fa282,4,32x32,48,28,18.5,0,False,True
+Density Scaling (M=4),467f7de8b4d657a7,4,32x32,48,34,22.5,0,False,True
+Density Scaling (M=4),1573eb69d4ac774a,4,32x32,48,26,17.5,0,False,True
+Density Scaling (M=4),df7047a05e30a0b2,4,32x32,48,31,15.75,0,False,True
+Density Scaling (M=4),b7c09e693645c030,4,32x32,48,31,21.0,0,False,True
+Density Scaling (M=4),d15588f1d883d420,4,32x32,48,41,33.0,0,False,True
+Density Scaling (M=4),6ce964fbc6331500,4,32x32,48,33,21.25,0,False,True
+Density Scaling (M=4),3a64f8c83cde4a0e,4,32x32,48,28,17.25,0,False,True
+Density Scaling (M=4),56bba1a3d4e7691d,4,32x32,48,47,25.75,0,False,True
+Density Scaling (M=4),6f34f48564479bc4,4,32x32,48,36,28.5,0,False,True
+Density Scaling (M=4),433a2762853e71a4,4,32x32,48,36,26.25,0,False,True
+Density Scaling (M=4),266961e67da43b4c,4,32x32,48,40,26.0,0,False,True
+Density Scaling (M=4),f0faf486d7ca8119,4,32x32,48,25,17.25,0,False,True
+Density Scaling (M=4),74e816932eac4309,4,32x32,48,29,14.0,0,False,True
+Density Scaling (M=4),c25de5a0b0bf690e,4,32x32,48,40,24.0,0,False,True
+Density Scaling (M=4),9c25dee279628240,4,32x32,48,26,16.0,0,False,True
+Density Scaling (M=4),eca277ae0925ada4,4,32x32,48,35,28.25,0,False,True
+Density Scaling (M=4),5991d1deaec9e453,4,32x32,48,36,30.75,0,False,True
+Density Scaling (M=4),740ae54494af55a4,4,32x32,48,33,21.0,0,False,True
+Density Scaling (M=4),c3f24f7db20b63bf,4,32x32,48,38,33.25,0,False,True
+Density Scaling (M=4),9c9b5db2251adbeb,4,32x32,48,40,20.5,0,False,True
+Density Scaling (M=4),ce33bdb3d8f8dd40,4,32x32,48,18,13.75,0,False,True
+Density Scaling (M=4),2da84d254a30c671,4,32x32,48,42,28.25,0,False,True
+Density Scaling (M=4),9a943f68f155e0d4,4,32x32,48,16,14.0,0,False,True
+Density Scaling (M=4),13a9d618171eb4af,4,32x32,48,35,29.25,0,False,True
+Density Scaling (M=4),23ea4bf05f674470,4,32x32,48,22,16.25,0,False,True
+Density Scaling (M=4),77fab299e3fc0514,4,32x32,48,56,24.5,1,False,False
+Density Scaling (M=4),67008773971aefd5,4,32x32,48,42,32.75,0,False,True
+Density Scaling (M=4),a90bf23802253297,4,32x32,48,31,23.25,0,False,True
+Density Scaling (M=4),34e4dfc1f01dfaca,4,32x32,48,25,22.0,0,False,True
+Density Scaling (M=4),a167185886a90060,4,32x32,48,30,17.25,0,False,True
+Density Scaling (M=4),2a6b46902818eeed,4,32x32,48,32,21.5,0,False,True
+Density Scaling (M=4),9ffa187cf8c442c9,4,32x32,48,31,16.75,0,False,True
+Density Scaling (M=4),cf2e122d0245067a,4,32x32,48,31,24.75,0,False,True
+Density Scaling (M=4),063eb88b35274efd,4,32x32,48,32,15.5,0,False,True
+Density Scaling (M=4),459cbfe47940a946,4,32x32,48,40,21.25,0,False,True
+Density Scaling (M=4),9ba0db4539225286,4,32x32,48,26,20.75,0,False,True
+Density Scaling (M=4),1b004267ac5537b8,4,32x32,48,24,13.0,0,False,True
+Density Scaling (M=4),c9578f8bb86b9978,4,32x32,48,35,30.0,0,False,True
+Density Scaling (M=4),472f4afe6e11b659,4,32x32,48,34,30.75,0,False,True
+Density Scaling (M=4),175cda38c7fcc2c1,4,32x32,48,46,23.25,0,False,True
+Density Scaling (M=4),c2896780169a6f9c,4,32x32,48,20,16.5,0,False,True
+Density Scaling (M=4),fa80d1625d151a13,4,32x32,48,37,22.0,0,False,True
+Density Scaling (M=4),544062ce94d0f2b2,4,32x32,48,22,17.25,0,False,True
+Density Scaling (M=4),aeb6a3b9c7949009,4,32x32,48,27,17.25,0,False,True
+Density Scaling (M=4),38ff7b4f1de785dc,4,32x32,48,31,20.5,0,False,True
+Density Scaling (M=4),848a14eaddd3b170,4,32x32,48,48,20.0,0,False,True
+Density Scaling (M=4),90dbf1b59dabbc46,4,32x32,48,37,24.5,0,False,True
+Density Scaling (M=4),1f9cfe74238d1f42,4,32x32,48,27,12.5,0,False,True
+Density Scaling (M=4),743c5a7d46551a0b,4,32x32,48,38,21.5,0,False,True
+Density Scaling (M=4),e9b895e3548a70a3,4,32x32,48,28,14.75,0,False,True
+Density Scaling (M=4),bb0f1fb7aa9263e2,4,32x32,48,33,27.0,0,False,True
+Density Scaling (M=4),77dc228ca0d893cb,4,32x32,48,29,19.5,0,False,True
+Density Scaling (M=4),a9559dec31fd7341,4,32x32,48,34,25.75,0,False,True
+Density Scaling (M=4),fa0b19d64289bd09,4,32x32,48,36,22.75,0,False,True
+Density Scaling (M=4),5e6b89754a83fdc9,4,32x32,48,35,22.5,0,False,True
+Density Scaling (M=4),597a9ac6b18cdea1,4,32x32,48,27,15.25,0,False,True
+Density Scaling (M=4),a79fab654616a007,4,32x32,48,41,24.25,0,False,True
+Density Scaling (M=4),6f6f4408ba9b824b,4,32x32,48,31,23.25,0,False,True
+Density Scaling (M=4),ca5529ed11447e46,4,32x32,48,52,22.75,1,False,False
+Density Scaling (M=4),6aad550041949d0d,4,32x32,48,26,16.25,0,False,True
+Density Scaling (M=4),b58f8a7178de0dea,4,32x32,48,34,20.75,0,False,True
+Density Scaling (M=4),15bf34020bf06fc1,4,32x32,48,22,19.25,0,False,True
+Density Scaling (M=4),25f947c776f08749,4,32x32,48,33,25.25,0,False,True
+Density Scaling (M=4),7727ec051c13e5cd,4,32x32,48,56,22.0,1,False,False
+Density Scaling (M=4),0920719d0832bb45,4,32x32,48,33,22.5,0,False,True
+Density Scaling (M=4),9ead301dc08505a7,4,32x32,48,40,31.75,0,False,True
+Density Scaling (M=4),ce988eb6699a9209,4,32x32,48,28,21.5,0,False,True
+Density Scaling (M=4),0d6a291fee495e23,4,32x32,48,26,19.75,0,False,True
+Density Scaling (M=4),ba2d39d7a331a33e,4,32x32,48,45,30.0,0,False,True
+Density Scaling (M=4),05a3fe71cf80af4c,4,32x32,48,41,24.5,0,False,True
+Density Scaling (M=4),7492cfc2dd6c7c5f,4,32x32,48,24,20.0,0,False,True
+Density Scaling (M=4),606781846bf46154,4,32x32,48,20,16.75,0,False,True
+Density Scaling (M=4),0cf4727d1afd3cb8,4,32x32,48,36,21.75,0,False,True
+Density Scaling (M=4),ecc34dbe601ce8e6,4,32x32,48,28,17.75,0,False,True
+Density Scaling (M=4),d7b8b952964012e2,4,32x32,48,36,18.25,0,False,True
+Density Scaling (M=4),25b1175c90c3cfe8,4,32x32,48,28,18.5,0,False,True
+Density Scaling (M=4),d4c59078c6b1765e,4,32x32,48,33,23.25,0,False,True
+Density Scaling (M=4),dfc76cf1fe7c0bad,4,32x32,48,43,26.5,0,False,True
+Density Scaling (M=4),44c66e6e96bc63f2,4,32x32,48,27,21.25,0,False,True
+Density Scaling (M=4),092964e50fd74ea5,4,32x32,48,53,27.25,1,False,False
+Density Scaling (M=4),a52c5ae494ef56d6,4,32x32,48,27,22.25,0,False,True
+Density Scaling (M=4),6258f269ac7d57fa,4,32x32,48,42,25.75,0,False,True
+Density Scaling (M=4),a0c93b9a04af781c,4,32x32,48,33,25.25,0,False,True
+Density Scaling (M=4),690dccc530959928,4,32x32,48,56,24.25,1,False,False
+Density Scaling (M=4),f5a5528a36f5137f,4,32x32,48,55,28.5,1,False,False
+Density Scaling (M=4),7b2f9df7c1411dd2,4,32x32,48,39,21.75,0,False,True
+Density Scaling (M=4),50c89f6226616605,4,32x32,48,28,17.0,0,False,True
+Density Scaling (M=4),5a5301c9dcbd5e09,4,32x32,48,27,18.75,0,False,True
+Density Scaling (M=4),cd6e2c7680d5a5f7,4,32x32,48,40,26.5,0,False,True
+Density Scaling (M=4),c6e49fff43f966c5,4,32x32,48,33,19.75,0,False,True
+Density Scaling (M=4),0c0a2f478795374b,4,32x32,48,35,20.5,0,False,True
+Density Scaling (M=8),1d46476161a740ff,8,32x32,48,37,21.12,0,False,True
+Density Scaling (M=8),5ee935279f5fec49,8,32x32,48,35,17.38,0,False,True
+Density Scaling (M=8),e2d9f18feaf563b9,8,32x32,48,43,24.25,0,False,True
+Density Scaling (M=8),d306f8af56b33885,8,32x32,48,46,22.12,0,False,True
+Density Scaling (M=8),f57e5c497201fde2,8,32x32,48,34,21.88,0,False,True
+Density Scaling (M=8),457e5d2cee8c7b50,8,32x32,48,35,23.5,0,False,True
+Density Scaling (M=8),43b34225698cb5f4,8,32x32,48,44,27.12,0,False,True
+Density Scaling (M=8),32988b337c74029d,8,32x32,48,30,22.38,0,False,True
+Density Scaling (M=8),30ae05a4d2e46169,8,32x32,48,20,16.75,0,False,True
+Density Scaling (M=8),f048a44389bac6c2,8,32x32,48,42,24.88,0,False,True
+Density Scaling (M=8),ce2263571f375e32,8,32x32,48,38,19.75,0,False,True
+Density Scaling (M=8),3065a8541a07b21d,8,32x32,48,33,18.25,0,False,True
+Density Scaling (M=8),f984b55435efa96a,8,32x32,48,33,18.88,0,False,True
+Density Scaling (M=8),957a796e669e1cf3,8,32x32,48,39,26.38,0,False,True
+Density Scaling (M=8),a604958515af2c14,8,32x32,48,38,16.88,0,False,True
+Density Scaling (M=8),bdaa82998527a798,8,32x32,48,36,23.75,0,False,True
+Density Scaling (M=8),820bd99506bd1eb3,8,32x32,48,33,19.0,0,False,True
+Density Scaling (M=8),74b8ad436cfbdbd4,8,32x32,48,42,17.5,0,False,True
+Density Scaling (M=8),61661d557012babf,8,32x32,48,32,24.25,0,False,True
+Density Scaling (M=8),0a9709f40f015eea,8,32x32,48,35,18.75,0,False,True
+Density Scaling (M=8),e9b98025b9fa02a7,8,32x32,48,31,13.75,0,False,True
+Density Scaling (M=8),647ebc2b7ae821a3,8,32x32,48,41,21.88,0,False,True
+Density Scaling (M=8),8b2c1b3ae37453fb,8,32x32,48,27,17.25,0,False,True
+Density Scaling (M=8),084e4b50c1e4cd2b,8,32x32,48,38,19.88,0,False,True
+Density Scaling (M=8),c63e73df8b756c13,8,32x32,48,45,33.38,0,False,True
+Density Scaling (M=8),5cc1b870dece5874,8,32x32,48,35,22.88,0,False,True
+Density Scaling (M=8),4655a0cb28240819,8,32x32,48,29,16.75,0,False,True
+Density Scaling (M=8),c7eb52500fe82f4d,8,32x32,48,39,25.38,0,False,True
+Density Scaling (M=8),9de5a2e314006da0,8,32x32,48,48,22.38,0,False,True
+Density Scaling (M=8),ae20503d70164931,8,32x32,48,41,25.12,0,False,True
+Density Scaling (M=8),5b98a145e64b20af,8,32x32,48,42,27.62,0,False,True
+Density Scaling (M=8),4f7a5f1c47558e0c,8,32x32,48,37,21.75,0,False,True
+Density Scaling (M=8),e69d6fc91069bc8a,8,32x32,48,35,19.0,0,False,True
+Density Scaling (M=8),6cf8043096e7dca4,8,32x32,48,42,20.25,0,False,True
+Density Scaling (M=8),0eee985a24f800b0,8,32x32,48,36,23.62,0,False,True
+Density Scaling (M=8),0969e2d36e3b4002,8,32x32,48,36,21.75,0,False,True
+Density Scaling (M=8),5c836329703710b2,8,32x32,48,35,19.38,0,False,True
+Density Scaling (M=8),7dd0c44543904512,8,32x32,48,27,17.62,0,False,True
+Density Scaling (M=8),ac289cd7a1ab640e,8,32x32,48,50,23.88,1,False,False
+Density Scaling (M=8),54836b237edee3fa,8,32x32,48,45,28.0,0,False,True
+Density Scaling (M=8),6003c01d8d06124f,8,32x32,48,33,18.75,0,False,True
+Density Scaling (M=8),debef22a3be261dc,8,32x32,48,36,21.5,0,False,True
+Density Scaling (M=8),fa22beb39dac246d,8,32x32,48,37,23.0,0,False,True
+Density Scaling (M=8),f62630335fb924ad,8,32x32,48,35,21.5,0,False,True
+Density Scaling (M=8),d937c01bc261c945,8,32x32,48,28,18.25,0,False,True
+Density Scaling (M=8),1e26e1f5efd65858,8,32x32,48,32,24.88,0,False,True
+Density Scaling (M=8),8f972e6b8085cdf3,8,32x32,48,32,17.62,0,False,True
+Density Scaling (M=8),68f557955ac96d9f,8,32x32,48,32,19.75,0,False,True
+Density Scaling (M=8),0f205e9f04dfc18b,8,32x32,48,34,17.88,0,False,True
+Density Scaling (M=8),978117b4c0a4d68c,8,32x32,48,48,25.25,0,False,True
+Density Scaling (M=8),4bdb1b97df5ec864,8,32x32,48,50,18.25,1,False,False
+Density Scaling (M=8),c7822a2024bf60e0,8,32x32,48,41,28.12,0,False,True
+Density Scaling (M=8),21ed3530405613b5,8,32x32,48,34,24.88,0,False,True
+Density Scaling (M=8),ceec9bf3ef582541,8,32x32,48,27,15.75,0,False,True
+Density Scaling (M=8),4f0b0d8739ea8d30,8,32x32,48,42,20.88,0,False,True
+Density Scaling (M=8),6e375d5c19e946a5,8,32x32,48,36,19.12,0,False,True
+Density Scaling (M=8),15644bdfc86bbab8,8,32x32,48,42,26.0,0,False,True
+Density Scaling (M=8),bf098537cdb09093,8,32x32,48,37,16.5,0,False,True
+Density Scaling (M=8),42863ac577ad28c9,8,32x32,48,40,28.25,0,False,True
+Density Scaling (M=8),caf6636c48e64e29,8,32x32,48,33,20.25,0,False,True
+Density Scaling (M=8),5798e1d821458b34,8,32x32,48,44,17.12,0,False,True
+Density Scaling (M=8),cf0af3416ce7c078,8,32x32,48,42,23.12,0,False,True
+Density Scaling (M=8),80470e2aab347ca4,8,32x32,48,38,25.0,0,False,True
+Density Scaling (M=8),50f62d5df049d5dd,8,32x32,48,30,16.88,0,False,True
+Density Scaling (M=8),3adf7c9612f4b4a8,8,32x32,48,34,19.62,0,False,True
+Density Scaling (M=8),de164eebea04fb19,8,32x32,48,37,26.62,0,False,True
+Density Scaling (M=8),9d937ff36c3261da,8,32x32,48,31,19.25,0,False,True
+Density Scaling (M=8),3d24b9a13904585d,8,32x32,48,50,34.0,2,False,False
+Density Scaling (M=8),695dc187a5c762d1,8,32x32,48,32,21.25,0,False,True
+Density Scaling (M=8),905cbb66a06eabd0,8,32x32,48,37,27.12,0,False,True
+Density Scaling (M=8),275dea21988d0e74,8,32x32,48,48,22.75,0,False,True
+Density Scaling (M=8),c7140c1f017bb51c,8,32x32,48,46,27.5,0,False,True
+Density Scaling (M=8),4c4ff2e648aa014d,8,32x32,48,48,28.12,0,False,True
+Density Scaling (M=8),583824bc615630ba,8,32x32,48,42,27.0,0,False,True
+Density Scaling (M=8),2e9a98ef4d4caf13,8,32x32,48,41,23.75,0,False,True
+Density Scaling (M=8),3cda83cf6f9f6c7b,8,32x32,48,40,24.88,0,False,True
+Density Scaling (M=8),7e1026d3b1bbc980,8,32x32,48,24,17.62,0,False,True
+Density Scaling (M=8),f5e5ccdd8c504eca,8,32x32,48,31,22.25,0,False,True
+Density Scaling (M=8),0d5c7f405b6156c0,8,32x32,48,34,20.5,0,False,True
+Density Scaling (M=8),3ececef3c80a3c93,8,32x32,48,40,23.12,0,False,True
+Density Scaling (M=8),a38a8c2cdc597cd1,8,32x32,48,48,27.38,0,False,True
+Density Scaling (M=8),ea27d33873bcd549,8,32x32,48,41,29.12,0,False,True
+Density Scaling (M=8),83a7711fc8c4f925,8,32x32,48,33,25.25,0,False,True
+Density Scaling (M=8),540c345aa0e787dd,8,32x32,48,39,26.5,0,False,True
+Density Scaling (M=8),39a62427e24f087d,8,32x32,48,51,28.0,1,False,False
+Density Scaling (M=8),50cdd251b1a62820,8,32x32,48,31,20.88,0,False,True
+Density Scaling (M=8),775c07c5e92444d3,8,32x32,48,35,21.0,0,False,True
+Density Scaling (M=8),8257a5a7f6aa3133,8,32x32,48,29,21.0,0,False,True
+Density Scaling (M=8),a06dc90cb345fb4b,8,32x32,48,33,24.12,0,False,True
+Density Scaling (M=8),57a9779513c0b25a,8,32x32,48,47,24.75,0,False,True
+Density Scaling (M=8),1c160fb799bf5bfe,8,32x32,48,36,21.0,0,False,True
+Density Scaling (M=8),6b8506f05356e4db,8,32x32,48,29,17.62,0,False,True
+Density Scaling (M=8),eb78709f1c9e743e,8,32x32,48,30,19.25,0,False,True
+Density Scaling (M=8),855f2802cf6f6a75,8,32x32,48,39,22.38,0,False,True
+Density Scaling (M=8),a8017f76f93fbd88,8,32x32,48,44,26.12,0,False,True
+Density Scaling (M=8),6b85e3e17ee4ecc2,8,32x32,48,34,20.0,0,False,True
+Density Scaling (M=8),738ec8d0d220409a,8,32x32,48,32,22.12,0,False,True
+Density Scaling (M=8),3d978630e56fdad7,8,32x32,48,31,20.5,0,False,True
+Density Scaling (M=8),f260d758678b26e2,8,32x32,48,37,21.0,0,False,True
+Density Scaling (M=8),c48fbf8818a71701,8,32x32,48,38,20.75,0,False,True
+Density Scaling (M=16),9fa17c5bd2c52a90,16,32x32,48,43,20.94,0,False,True
+Density Scaling (M=16),a474e0ecbe859e0f,16,32x32,48,47,23.19,0,False,True
+Density Scaling (M=16),dec3608337655753,16,32x32,48,37,20.06,0,False,True
+Density Scaling (M=16),2689fe76608460f6,16,32x32,48,52,25.38,1,False,False
+Density Scaling (M=16),19e3bb534af690cc,16,32x32,48,43,20.44,0,False,True
+Density Scaling (M=16),1c434258b877c349,16,32x32,48,44,25.06,0,False,True
+Density Scaling (M=16),0aefcf58913f7041,16,32x32,48,38,20.94,0,False,True
+Density Scaling (M=16),681ab52691061251,16,32x32,48,47,25.5,0,False,True
+Density Scaling (M=16),984407869f47fc82,16,32x32,48,40,16.44,0,False,True
+Density Scaling (M=16),896a3348cbe30b23,16,32x32,48,33,21.31,0,False,True
+Density Scaling (M=16),4ae0f7475030b73b,16,32x32,48,38,18.19,0,False,True
+Density Scaling (M=16),a36abb057eb02e6a,16,32x32,48,46,21.81,0,False,True
+Density Scaling (M=16),47299cb8eef095ad,16,32x32,48,37,20.94,0,False,True
+Density Scaling (M=16),2cf5a19a44cea2db,16,32x32,48,46,25.0,0,False,True
+Density Scaling (M=16),7f522d2ca7b101db,16,32x32,48,43,23.81,0,False,True
+Density Scaling (M=16),c63cb9ee746d3ed0,16,32x32,48,43,22.25,0,False,True
+Density Scaling (M=16),7eb525a4f94d3ed0,16,32x32,48,50,21.0,1,False,False
+Density Scaling (M=16),95c4b18f26805d75,16,32x32,48,42,26.19,0,False,True
+Density Scaling (M=16),e02796d172176bc5,16,32x32,48,42,25.12,0,False,True
+Density Scaling (M=16),057c819f5e17b73e,16,32x32,48,40,20.88,0,False,True
+Density Scaling (M=16),1323903ff8129c63,16,32x32,48,46,22.75,0,False,True
+Density Scaling (M=16),747f446da84628cf,16,32x32,48,44,22.44,0,False,True
+Density Scaling (M=16),1eb835f7ef444d92,16,32x32,48,35,20.12,0,False,True
+Density Scaling (M=16),4432a63046a8e8e7,16,32x32,48,48,23.69,0,False,True
+Density Scaling (M=16),9d0f4940e36b83f0,16,32x32,48,38,26.06,0,False,True
+Density Scaling (M=16),b6d4974f04924419,16,32x32,48,33,22.56,0,False,True
+Density Scaling (M=16),dcda66938254bc61,16,32x32,48,39,19.19,0,False,True
+Density Scaling (M=16),6ce58db4d804cea4,16,32x32,48,37,16.06,0,False,True
+Density Scaling (M=16),6950944c67ee54a8,16,32x32,48,37,21.81,0,False,True
+Density Scaling (M=16),6dff808046d90249,16,32x32,48,36,20.44,0,False,True
+Density Scaling (M=16),86407683b8f9494b,16,32x32,48,37,23.44,0,False,True
+Density Scaling (M=16),eb02888e890ac59a,16,32x32,48,42,21.12,0,False,True
+Density Scaling (M=16),a257d29a8aea5122,16,32x32,48,42,20.44,0,False,True
+Density Scaling (M=16),80bcaa58bf2e6bb1,16,32x32,48,38,22.12,0,False,True
+Density Scaling (M=16),1e2bbdccb4fc9766,16,32x32,48,49,23.38,1,False,False
+Density Scaling (M=16),b9dddd60d8b1f066,16,32x32,48,49,26.38,1,False,False
+Density Scaling (M=16),48db84a11b69251d,16,32x32,48,37,23.81,0,False,True
+Density Scaling (M=16),ad8a20e3029f20c6,16,32x32,48,40,21.62,0,False,True
+Density Scaling (M=16),ab07e2776db76ee3,16,32x32,48,36,20.31,0,False,True
+Density Scaling (M=16),bf4290f22bb1335d,16,32x32,48,46,20.81,0,False,True
+Density Scaling (M=16),c59d37106d127311,16,32x32,48,38,21.69,0,False,True
+Density Scaling (M=16),2319147f44a03ac6,16,32x32,48,44,18.5,0,False,True
+Density Scaling (M=16),8bdbc5e628c228f2,16,32x32,48,48,23.19,0,False,True
+Density Scaling (M=16),a85df1dd8e281f94,16,32x32,48,35,20.75,0,False,True
+Density Scaling (M=16),55790ef484223a11,16,32x32,48,30,18.25,0,False,True
+Density Scaling (M=16),e2e91a93cc9796c9,16,32x32,48,38,19.12,0,False,True
+Density Scaling (M=16),ad4e1a0dfad48318,16,32x32,48,41,23.12,0,False,True
+Density Scaling (M=16),3551ea10da80649c,16,32x32,48,43,21.25,0,False,True
+Density Scaling (M=16),ffabd9545ffe75e8,16,32x32,48,52,25.0,1,False,False
+Density Scaling (M=16),6add52b31e3f9482,16,32x32,48,53,22.38,1,False,False
+Density Scaling (M=16),aa32200846a785be,16,32x32,48,41,18.88,0,False,True
+Density Scaling (M=16),930151b89f8460d7,16,32x32,48,45,23.81,0,False,True
+Density Scaling (M=16),c09703d86352fdcb,16,32x32,48,37,20.62,0,False,True
+Density Scaling (M=16),0b2cdc7ed3d83e35,16,32x32,48,52,25.69,1,False,False
+Density Scaling (M=16),7f0fb241f361051c,16,32x32,48,52,24.12,1,False,False
+Density Scaling (M=16),cde74a196371c5e7,16,32x32,48,51,23.31,1,False,False
+Density Scaling (M=16),cb5401c675bd0f75,16,32x32,48,55,27.88,1,False,False
+Density Scaling (M=16),b4adfe2fd96629e2,16,32x32,48,47,25.19,0,False,True
+Density Scaling (M=16),bec8fab5bc100747,16,32x32,48,38,22.31,0,False,True
+Density Scaling (M=16),c8ce8223c0e23598,16,32x32,48,48,22.94,0,False,True
+Density Scaling (M=16),01c928aa870438ef,16,32x32,48,32,19.19,0,False,True
+Density Scaling (M=16),86940f6f9b28bc5a,16,32x32,48,30,17.38,0,False,True
+Density Scaling (M=16),f7fec1151c5af738,16,32x32,48,42,18.75,0,False,True
+Density Scaling (M=16),6295b0752359e1bf,16,32x32,48,41,23.44,0,False,True
+Density Scaling (M=16),3860fd6e40ccc341,16,32x32,48,45,26.06,0,False,True
+Density Scaling (M=16),1827a0331f284b0d,16,32x32,48,44,24.38,0,False,True
+Density Scaling (M=16),63306d89e4effc07,16,32x32,48,35,20.75,0,False,True
+Density Scaling (M=16),e2174f6d815385e2,16,32x32,48,29,18.44,0,False,True
+Density Scaling (M=16),7bd1b08f958c6642,16,32x32,48,41,23.5,0,False,True
+Density Scaling (M=16),e41b596bd75a8065,16,32x32,48,42,21.56,0,False,True
+Density Scaling (M=16),2e6b93bc9388ddf7,16,32x32,48,41,19.56,0,False,True
+Density Scaling (M=16),c1245b4e7a60ba29,16,32x32,48,56,24.31,2,False,False
+Density Scaling (M=16),e9348f206f6d2b8d,16,32x32,48,49,20.31,1,False,False
+Density Scaling (M=16),064df65b99cdebab,16,32x32,48,35,21.69,0,False,True
+Density Scaling (M=16),470ea82dbfa34746,16,32x32,48,50,25.38,1,False,False
+Density Scaling (M=16),e352f07ba28de40e,16,32x32,48,41,22.38,0,False,True
+Density Scaling (M=16),f6f0cce4bbc6b771,16,32x32,48,39,21.38,0,False,True
+Density Scaling (M=16),39e753112326cb9d,16,32x32,48,42,21.0,0,False,True
+Density Scaling (M=16),67b3daf41d410643,16,32x32,48,45,21.62,0,False,True
+Density Scaling (M=16),04c454428df58a3f,16,32x32,48,41,20.69,0,False,True
+Density Scaling (M=16),c09eae6ed311094a,16,32x32,48,43,19.44,0,False,True
+Density Scaling (M=16),5b84fe4058ab06a7,16,32x32,48,41,19.0,0,False,True
+Density Scaling (M=16),2282ae17ece65eef,16,32x32,48,44,23.75,0,False,True
+Density Scaling (M=16),1265d1cfd925ec1f,16,32x32,48,53,24.75,1,False,False
+Density Scaling (M=16),274efad3205e0843,16,32x32,48,41,25.88,0,False,True
+Density Scaling (M=16),f479f213ab420899,16,32x32,48,39,25.25,0,False,True
+Density Scaling (M=16),2290d92d882607fd,16,32x32,48,33,19.75,0,False,True
+Density Scaling (M=16),ed321a4b7f9e5ee2,16,32x32,48,40,20.19,0,False,True
+Density Scaling (M=16),d4b82fb5ef1073e1,16,32x32,48,44,21.56,0,False,True
+Density Scaling (M=16),4794581d1e9e4fa0,16,32x32,48,36,21.12,0,False,True
+Density Scaling (M=16),3ed245c32ebc3952,16,32x32,48,45,26.06,0,False,True
+Density Scaling (M=16),7eb202dc56f76793,16,32x32,48,47,21.56,0,False,True
+Density Scaling (M=16),59ab9e45dafd0562,16,32x32,48,51,20.44,1,False,False
+Density Scaling (M=16),173120bff03b769e,16,32x32,48,41,21.12,0,False,True
+Density Scaling (M=16),42bd3875026b70b6,16,32x32,48,49,23.12,1,False,False
+Density Scaling (M=16),9b5bc7d42bca1369,16,32x32,48,31,21.06,0,False,True
+Density Scaling (M=16),bef160c4ce16ac00,16,32x32,48,39,19.44,0,False,True
+Density Scaling (M=16),428973f4df759b03,16,32x32,48,47,22.81,0,False,True
+Density Scaling (M=16),e0e85eddb3dbdc41,16,32x32,48,35,20.88,0,False,True
+Density Scaling (M=16),641db7a7ba4492ca,16,32x32,48,44,20.44,0,False,True
+Density Scaling (M=32),b4ab9a8bc4b3a48a,32,32x32,48,42,21.81,0,False,True
+Density Scaling (M=32),370273fb9190cea4,32,32x32,48,43,20.09,0,False,True
+Density Scaling (M=32),3a995e8ec4923e8e,32,32x32,48,44,22.62,0,False,True
+Density Scaling (M=32),97f68e206a8b3112,32,32x32,48,49,21.5,1,False,False
+Density Scaling (M=32),f42633bfc5cbe13a,32,32x32,48,52,20.69,1,False,False
+Density Scaling (M=32),f202c6d8b473afac,32,32x32,48,44,24.47,0,False,True
+Density Scaling (M=32),7ca35f824bd9c489,32,32x32,48,50,24.19,1,False,False
+Density Scaling (M=32),ffa69de028a54471,32,32x32,48,42,22.28,0,False,True
+Density Scaling (M=32),d1c42fc5d774a59b,32,32x32,48,47,20.75,0,False,True
+Density Scaling (M=32),3339cdd619ae52f9,32,32x32,48,51,22.5,1,False,False
+Density Scaling (M=32),b5dfceca7c11bd30,32,32x32,48,41,23.03,0,False,True
+Density Scaling (M=32),a1cc231c47937185,32,32x32,48,41,22.62,0,False,True
+Density Scaling (M=32),3b299c94ecdf2ebd,32,32x32,48,42,20.16,0,False,True
+Density Scaling (M=32),477f1db14a60bb8f,32,32x32,48,43,22.66,0,False,True
+Density Scaling (M=32),c9707fcf99348966,32,32x32,48,55,20.16,1,False,False
+Density Scaling (M=32),9a98bb7b90c4f573,32,32x32,48,42,24.03,0,False,True
+Density Scaling (M=32),4cabaa4751f064db,32,32x32,48,39,21.34,0,False,True
+Density Scaling (M=32),4881a60675a67d11,32,32x32,48,46,19.84,0,False,True
+Density Scaling (M=32),93a34ccc71efdaee,32,32x32,48,39,23.59,0,False,True
+Density Scaling (M=32),3f9462eb76aadf71,32,32x32,48,51,21.22,1,False,False
+Density Scaling (M=32),8c10a33b4f84646c,32,32x32,48,41,19.69,0,False,True
+Density Scaling (M=32),fa2b4dea00f024c3,32,32x32,48,44,20.31,0,False,True
+Density Scaling (M=32),de09308b9ab8d177,32,32x32,48,44,20.34,0,False,True
+Density Scaling (M=32),92876c7b283da78f,32,32x32,48,44,23.84,0,False,True
+Density Scaling (M=32),9da2418ccafc7bbe,32,32x32,48,40,20.62,0,False,True
+Density Scaling (M=32),4b0dcd83442b2cb4,32,32x32,48,45,22.06,0,False,True
+Density Scaling (M=32),3b823deaee918d72,32,32x32,48,42,22.53,0,False,True
+Density Scaling (M=32),3280dd30b6f096f3,32,32x32,48,41,19.09,0,False,True
+Density Scaling (M=32),f918bea1c6d0f096,32,32x32,48,50,21.91,1,False,False
+Density Scaling (M=32),e4b8cb09cd326e0e,32,32x32,48,49,20.91,1,False,False
+Density Scaling (M=32),5ee71e031720af8d,32,32x32,48,42,23.03,0,False,True
+Density Scaling (M=32),357b49fe00980c79,32,32x32,48,33,19.0,0,False,True
+Density Scaling (M=32),5a411d574056b7ef,32,32x32,48,47,22.91,0,False,True
+Density Scaling (M=32),5e9790deb97df3d9,32,32x32,48,38,20.28,0,False,True
+Density Scaling (M=32),614261f981314d3f,32,32x32,48,44,23.75,0,False,True
+Density Scaling (M=32),44a08f828ea379b0,32,32x32,48,50,25.06,1,False,False
+Density Scaling (M=32),d2d9d41998c240e2,32,32x32,48,43,26.06,0,False,True
+Density Scaling (M=32),b329b27e71f16e2e,32,32x32,48,41,21.25,0,False,True
+Density Scaling (M=32),d1439e49c58de3ea,32,32x32,48,37,21.25,0,False,True
+Density Scaling (M=32),c6b29fa40e0b445b,32,32x32,48,54,24.22,1,False,False
+Density Scaling (M=32),78bc1d63d8623a69,32,32x32,48,50,24.38,1,False,False
+Density Scaling (M=32),7d4cdba1401a35cb,32,32x32,48,40,19.16,0,False,True
+Density Scaling (M=32),a6f80f6495b326ef,32,32x32,48,51,21.44,1,False,False
+Density Scaling (M=32),0d3981dc63b60e8d,32,32x32,48,44,20.53,0,False,True
+Density Scaling (M=32),06a650a6ffea4cef,32,32x32,48,51,23.91,1,False,False
+Density Scaling (M=32),1232e0618825ac69,32,32x32,48,33,19.75,0,False,True
+Density Scaling (M=32),73d18f332fb049ac,32,32x32,48,38,21.72,0,False,True
+Density Scaling (M=32),ed3a478bbca8a9d1,32,32x32,48,49,23.91,1,False,False
+Density Scaling (M=32),e7195655b5b36711,32,32x32,48,54,22.25,2,False,False
+Density Scaling (M=32),737032beada322e4,32,32x32,48,37,19.94,0,False,True
+Density Scaling (M=32),4f1c07753cd8aff0,32,32x32,48,49,21.28,1,False,False
+Density Scaling (M=32),a7f25a85a84bbb3b,32,32x32,48,49,22.75,1,False,False
+Density Scaling (M=32),1fd0a5cfc314b4b9,32,32x32,48,51,21.53,1,False,False
+Density Scaling (M=32),997c043011411a0b,32,32x32,48,52,22.38,1,False,False
+Density Scaling (M=32),f9187bf873fe3dc0,32,32x32,48,51,20.47,1,False,False
+Density Scaling (M=32),4be6a09258a633b3,32,32x32,48,49,24.19,1,False,False
+Density Scaling (M=32),0d145cc9d6ff2d0e,32,32x32,48,43,23.84,0,False,True
+Density Scaling (M=32),dd3ba94a7decbf63,32,32x32,48,57,21.25,1,False,False
+Density Scaling (M=32),a465f7747623f80a,32,32x32,48,36,18.94,0,False,True
+Density Scaling (M=32),d2c2bed635c5b577,32,32x32,48,46,22.66,0,False,True
+Density Scaling (M=32),1cf8c983927fef52,32,32x32,48,42,24.19,0,False,True
+Density Scaling (M=32),600de0c76439a401,32,32x32,48,46,21.56,0,False,True
+Density Scaling (M=32),a7b12089d9b4fcab,32,32x32,48,49,23.19,1,False,False
+Density Scaling (M=32),2a84d2c20487c5f5,32,32x32,48,48,23.25,0,False,True
+Density Scaling (M=32),7b35276dab88a8d3,32,32x32,48,47,23.47,0,False,True
+Density Scaling (M=32),1b65f1eff54af06a,32,32x32,48,43,23.44,0,False,True
+Density Scaling (M=32),0fd85ecd1bf130df,32,32x32,48,46,20.16,0,False,True
+Density Scaling (M=32),7d6f136db7677622,32,32x32,48,49,21.75,1,False,False
+Density Scaling (M=32),9acf1df4109806a2,32,32x32,48,46,20.28,0,False,True
+Density Scaling (M=32),577d839abb894046,32,32x32,48,51,20.19,1,False,False
+Density Scaling (M=32),38b23c02fccd84ea,32,32x32,48,41,21.69,0,False,True
+Density Scaling (M=32),c736926d62a62057,32,32x32,48,50,23.31,2,False,False
+Density Scaling (M=32),073112fa791bb806,32,32x32,48,42,21.75,0,False,True
+Density Scaling (M=32),cc47e9050d09b251,32,32x32,48,59,22.66,1,False,False
+Density Scaling (M=32),96c1a85d0358555c,32,32x32,48,47,26.38,0,False,True
+Density Scaling (M=32),28a2224a643e50de,32,32x32,48,41,20.78,0,False,True
+Density Scaling (M=32),4e28cfd8289656e8,32,32x32,48,51,22.22,1,False,False
+Density Scaling (M=32),eaefa991dea1aa79,32,32x32,48,49,19.81,1,False,False
+Density Scaling (M=32),2ab544ba5d91c9fb,32,32x32,48,48,25.41,0,False,True
+Density Scaling (M=32),ee7d421faca89e38,32,32x32,48,50,22.16,1,False,False
+Density Scaling (M=32),b833df609168101b,32,32x32,48,47,22.56,0,False,True
+Density Scaling (M=32),92043732611ca032,32,32x32,48,43,24.12,0,False,True
+Density Scaling (M=32),01008eb1dcee64fe,32,32x32,48,51,19.78,1,False,False
+Density Scaling (M=32),769ebc8db2c58d6a,32,32x32,48,39,21.31,0,False,True
+Density Scaling (M=32),1186758cfa0f48cf,32,32x32,48,39,20.84,0,False,True
+Density Scaling (M=32),24ff13293ff51e6f,32,32x32,48,40,21.94,0,False,True
+Density Scaling (M=32),c7033f4efb0dfeea,32,32x32,48,38,21.44,0,False,True
+Density Scaling (M=32),a5331ce3ff5b58bc,32,32x32,48,51,21.19,1,False,False
+Density Scaling (M=32),e4c9a1dc40d31069,32,32x32,48,43,21.75,0,False,True
+Density Scaling (M=32),f6c490b484a2dd99,32,32x32,48,45,23.16,0,False,True
+Density Scaling (M=32),c45fe2c8e73d613c,32,32x32,48,41,22.09,0,False,True
+Density Scaling (M=32),95457bbc48f7b8d5,32,32x32,48,40,19.62,0,False,True
+Density Scaling (M=32),0703201d22086c09,32,32x32,48,54,23.56,2,False,False
+Density Scaling (M=32),6b82500b05ab3a67,32,32x32,48,40,19.44,0,False,True
+Density Scaling (M=32),01f0a2f689f4e38d,32,32x32,48,50,24.06,1,False,False
+Density Scaling (M=32),89e8c37cf9e348fb,32,32x32,48,44,22.78,0,False,True
+Density Scaling (M=32),dc95ec1936c19a62,32,32x32,48,37,21.62,0,False,True
+Density Scaling (M=32),ffd9047136f5f296,32,32x32,48,39,18.78,0,False,True
+Density Scaling (M=32),ed2d902efe2af295,32,32x32,48,41,22.47,0,False,True
+Density Scaling (M=32),7fe57fa8f04d1b96,32,32x32,48,47,19.16,0,False,True
+Density Scaling (M=64),7b0f828e068efcd3,64,32x32,48,53,23.62,1,False,False
+Density Scaling (M=64),f81ccb1be801837b,64,32x32,48,46,20.95,0,False,True
+Density Scaling (M=64),49564568782c823f,64,32x32,48,47,21.3,0,False,True
+Density Scaling (M=64),f69e9da6c346d468,64,32x32,48,39,20.27,0,False,True
+Density Scaling (M=64),f855405dd5e33fef,64,32x32,48,50,23.06,1,False,False
+Density Scaling (M=64),647367338a406370,64,32x32,48,49,23.05,1,False,False
+Density Scaling (M=64),fc7a18270845ffb6,64,32x32,48,45,21.48,0,False,True
+Density Scaling (M=64),758bbfdcb45e3cca,64,32x32,48,54,22.92,2,False,False
+Density Scaling (M=64),412d0654a3819c74,64,32x32,48,52,21.22,1,False,False
+Density Scaling (M=64),43c873262901f4f5,64,32x32,48,43,21.58,0,False,True
+Density Scaling (M=64),03b74d6b282e47f3,64,32x32,48,51,23.02,1,False,False
+Density Scaling (M=64),6ba3c4dcc02b2a93,64,32x32,48,56,22.3,2,False,False
+Density Scaling (M=64),79ce976112df4627,64,32x32,48,42,20.81,0,False,True
+Density Scaling (M=64),3a61a1c12a719be1,64,32x32,48,49,23.98,1,False,False
+Density Scaling (M=64),90fa2d8bef53c44d,64,32x32,48,49,23.61,1,False,False
+Density Scaling (M=64),3af58d53eaf825b1,64,32x32,48,41,21.33,0,False,True
+Density Scaling (M=64),df6ca124533ecb7f,64,32x32,48,46,22.83,0,False,True
+Density Scaling (M=64),52bf8dfc74fb2ab4,64,32x32,48,51,21.72,1,False,False
+Density Scaling (M=64),091b3f79c482b20d,64,32x32,48,49,23.61,1,False,False
+Density Scaling (M=64),3a7478fe8ef8e6a8,64,32x32,48,47,23.09,0,False,True
+Density Scaling (M=64),f253021cdfa825f9,64,32x32,48,47,24.72,0,False,True
+Density Scaling (M=64),384ccbdab94bab91,64,32x32,48,50,24.0,1,False,False
+Density Scaling (M=64),83915f5ec59ec8e0,64,32x32,48,45,19.83,0,False,True
+Density Scaling (M=64),2c390ab76df14bf5,64,32x32,48,52,23.66,1,False,False
+Density Scaling (M=64),2abb468c41e5ec4c,64,32x32,48,47,20.2,0,False,True
+Density Scaling (M=64),2dd071af121fc07f,64,32x32,48,52,21.59,1,False,False
+Density Scaling (M=64),e41b76d4fc238c94,64,32x32,48,45,22.64,0,False,True
+Density Scaling (M=64),d95b4d2b01ab0f53,64,32x32,48,41,21.09,0,False,True
+Density Scaling (M=64),35e5ef074edc8776,64,32x32,48,43,21.5,0,False,True
+Density Scaling (M=64),c4ab3cc4f4f0f601,64,32x32,48,54,23.08,2,False,False
+Density Scaling (M=64),b8961787c30cd2d7,64,32x32,48,44,19.45,0,False,True
+Density Scaling (M=64),324cfdf448a559f5,64,32x32,48,51,24.39,1,False,False
+Density Scaling (M=64),29256c4c95423aec,64,32x32,48,43,21.83,0,False,True
+Density Scaling (M=64),51fcabf515d50d83,64,32x32,48,46,23.48,0,False,True
+Density Scaling (M=64),21a13b271375445d,64,32x32,48,55,24.06,1,False,False
+Density Scaling (M=64),57b021f6aeee5918,64,32x32,48,53,24.23,1,False,False
+Density Scaling (M=64),7f0f188d5c60e595,64,32x32,48,44,20.69,0,False,True
+Density Scaling (M=64),541b76a01c92c81d,64,32x32,48,48,20.8,0,False,True
+Density Scaling (M=64),ea944c35f096fb03,64,32x32,48,50,21.48,2,False,False
+Density Scaling (M=64),9f517dd6be61affe,64,32x32,48,47,21.62,0,False,True
+Density Scaling (M=64),aa883e46fee4949e,64,32x32,48,48,23.12,0,False,True
+Density Scaling (M=64),8dc87529a783ca1e,64,32x32,48,48,22.98,0,False,True
+Density Scaling (M=64),9975b372199770c3,64,32x32,48,48,23.92,0,False,True
+Density Scaling (M=64),2b52060e6d27c3e9,64,32x32,48,48,24.0,0,False,True
+Density Scaling (M=64),23af66e1dc2cec7f,64,32x32,48,48,22.41,0,False,True
+Density Scaling (M=64),01ac3b5db8202a33,64,32x32,48,49,21.83,1,False,False
+Density Scaling (M=64),6eedc71fc0a72439,64,32x32,48,49,23.0,1,False,False
+Density Scaling (M=64),3450c94848ef043a,64,32x32,48,55,22.61,2,False,False
+Density Scaling (M=64),2a5a6182ce45e9a2,64,32x32,48,54,25.61,3,False,False
+Density Scaling (M=64),eec4e9ab9358d978,64,32x32,48,39,19.84,0,False,True
+Density Scaling (M=64),9befe1ec2c0a4319,64,32x32,48,54,23.23,2,False,False
+Density Scaling (M=64),dfc36357a5d89f48,64,32x32,48,40,22.66,0,False,True
+Density Scaling (M=64),5f3cd62aad41a792,64,32x32,48,41,21.42,0,False,True
+Density Scaling (M=64),b93bc173d6bd4044,64,32x32,48,48,24.09,0,False,True
+Density Scaling (M=64),47d965e7131e0ed8,64,32x32,48,50,24.62,2,False,False
+Density Scaling (M=64),ccfa1b4ae17a39d7,64,32x32,48,47,20.36,0,False,True
+Density Scaling (M=64),6d380ba9a3a7d53a,64,32x32,48,45,21.61,0,False,True
+Density Scaling (M=64),e2fa0dd2a8804246,64,32x32,48,54,24.7,1,False,False
+Density Scaling (M=64),b1138d3f6843acb2,64,32x32,48,50,23.23,2,False,False
+Density Scaling (M=64),78a0ab8deef66790,64,32x32,48,53,22.67,2,False,False
+Density Scaling (M=64),44d2dcf564a7dc19,64,32x32,48,42,20.53,0,False,True
+Density Scaling (M=64),e7a17e6fbc5a19e5,64,32x32,48,53,24.56,4,False,False
+Density Scaling (M=64),bfaab0f1fc68d7b0,64,32x32,48,45,23.84,0,False,True
+Density Scaling (M=64),896000153e561e20,64,32x32,48,51,22.98,1,False,False
+Density Scaling (M=64),4158005475f5e664,64,32x32,48,47,23.67,0,False,True
+Density Scaling (M=64),98fb83e80a35b9be,64,32x32,48,47,21.62,0,False,True
+Density Scaling (M=64),a8fc40569040802b,64,32x32,48,54,19.97,2,False,False
+Density Scaling (M=64),ee47a0dfe998b5e7,64,32x32,48,51,21.48,2,False,False
+Density Scaling (M=64),3d15a5354b6ca113,64,32x32,48,48,22.56,0,False,True
+Density Scaling (M=64),f6cb20be75ff03ff,64,32x32,48,51,19.95,2,False,False
+Density Scaling (M=64),beae531cc80b0c3c,64,32x32,48,47,20.56,0,False,True
+Density Scaling (M=64),3f879faa744c8431,64,32x32,48,48,22.3,0,False,True
+Density Scaling (M=64),e7e7c554e2326e7c,64,32x32,48,44,18.8,0,False,True
+Density Scaling (M=64),42e7a4300d009ee8,64,32x32,48,48,21.98,0,False,True
+Density Scaling (M=64),2e95dd6a34a73dce,64,32x32,48,48,20.47,0,False,True
+Density Scaling (M=64),b98fef6e53f1bc73,64,32x32,48,51,21.88,1,False,False
+Density Scaling (M=64),654463e81741e150,64,32x32,48,43,21.67,0,False,True
+Density Scaling (M=64),afcd62ada91b6179,64,32x32,48,48,20.72,0,False,True
+Density Scaling (M=64),3f455b1d6217b1cb,64,32x32,48,49,22.03,2,False,False
+Density Scaling (M=64),078e22c830334d45,64,32x32,48,51,23.7,1,False,False
+Density Scaling (M=64),9adb71bc81115ad0,64,32x32,48,44,22.17,0,False,True
+Density Scaling (M=64),5bfcceb533008a58,64,32x32,48,41,20.22,0,False,True
+Density Scaling (M=64),9541f950081a12d7,64,32x32,48,47,21.17,0,False,True
+Density Scaling (M=64),0dcc174f988c7805,64,32x32,48,47,21.5,0,False,True
+Density Scaling (M=64),dc7982c9e820a39e,64,32x32,48,43,23.09,0,False,True
+Density Scaling (M=64),41b9d70c3f5bcbe6,64,32x32,48,50,21.89,1,False,False
+Density Scaling (M=64),6e972d615c4b5966,64,32x32,48,46,20.52,0,False,True
+Density Scaling (M=64),61b60f5b64eb572d,64,32x32,48,53,20.48,4,False,False
+Density Scaling (M=64),c6b4a7242f494b2b,64,32x32,48,49,24.5,1,False,False
+Density Scaling (M=64),cfe9e63ab916d593,64,32x32,48,45,20.0,0,False,True
+Density Scaling (M=64),66301c4e4aea67bc,64,32x32,48,51,23.2,1,False,False
+Density Scaling (M=64),8824554b0cb32e45,64,32x32,48,56,21.62,1,False,False
+Density Scaling (M=64),fe9ab286bf96cbaa,64,32x32,48,54,19.94,1,False,False
+Density Scaling (M=64),a4ee989dd9ec535f,64,32x32,48,49,23.5,1,False,False
+Density Scaling (M=64),d97ee309a2c53ede,64,32x32,48,51,23.45,1,False,False
+Density Scaling (M=64),2be96d2d8f304d3e,64,32x32,48,45,21.77,0,False,True
+Density Scaling (M=64),3a42f5a09a58b2cb,64,32x32,48,54,20.38,2,False,False
+Density Scaling (M=64),f5e4891737313b63,64,32x32,48,45,21.95,0,False,True
+Density Scaling (M=64),220bf0d0fb1aebc8,64,32x32,48,59,23.28,2,False,False
+Density Scaling (M=64),e524fb2f61862a64,64,32x32,48,49,20.8,1,False,False

@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\begin{document}
+
+\noindent \textbf{WonChan Cho}\\
+Department of Mathematics\\
+Sungkyunkwan University\\
+Suwon 16419, Republic of Korea\\
+Email: \texttt{chln0124@skku.edu}\\[1.5em]
+September 8, 2026\\[1.5em]
+\textbf{To:} Editors-in-Chief\\
+\textit{Autonomous Agents and Multi-Agent Systems} (JAAMAS)\\
+Springer Nature\\[1.5em]
+\textbf{Subject:} Submission of Original Regular Research Article: \textit{``Permutation-Equivariant Decentralized Tree Search and the Limits of Exchangeable Resource Arbitration in Multi-Agent Path Finding''}\\[1em]
+
+\noindent Dear Editors-in-Chief,
+
+\vspace{0.5em}
+\noindent I am pleased to submit our original research manuscript entitled \textbf{``Permutation-Equivariant Decentralized Tree Search and the Limits of Exchangeable Resource Arbitration in Multi-Agent Path Finding''} for consideration as a Regular Paper in \textit{Autonomous Agents and Multi-Agent Systems} (JAAMAS).
+
+In decentralized Multi-Agent Path Finding (MAPF), agents frequently face a fundamental duality between algorithmic representation symmetry and physical symmetry breaking. Standard decentralized planners often introduce artificial label biases (e.g., lower index priority in expansion or tie-breaking) or suffer from oscillatory livelocks and deadlocks in shared geometric constrictions. 
+
+This paper introduces \textbf{ESP-DTS} (Exchangeable Symmetry-Preserving Decentralized Tree Search), an integrated framework that rigorously decouples search representation equivariance from physical spatial arbitration:
+\begin{enumerate}
+    \item \textbf{Theoretical Equivariance Guarantees}: We establish the finite-budget pathwise permutation equivariance of decentralized PUCT search under permutation-coupled randomness (Theorem 1), prove distributional equivariance under exchangeable random measures (Corollary 1), and formalize one-step closed-loop action equivariance (Proposition 2).
+    \item \textbf{Constructive Resource Arbitration}: We formalize an Exchangeable Local Resource Reservation Protocol (ELRP) governed by an active \texttt{PREPARE} finite-state machine with constructive blocker yielding, establishing a conditional finite-horizon clearance bound for preparation-admissible closed contention queues (Theorem 2).
+    \item \textbf{Audited Empirical Evidence \& Operational Limits}: Across an audited campaign of \textbf{24,200 valid real method executions} on \textbf{1,100 unique physical instances}, we demonstrate that spatial reservation provides primary feasibility in 4-agent bottlenecks (30.0\% success for ESP-DTS vs.\ 0.0\% for canonical PIBT and MATS-style decentralized MCTS) and exhibits zero violating physical orbits across 19,200 permutation stress runs. Crucially, we also delineate explicit operational boundaries: an open-grid causal diagnostic reveals that disabling reservation recovers 46.0 percentage points of success (30.0\% $\to$ 76.0\%), identifying a strong reservation-induced over-coordination effect in unconstrained topologies.
+\end{enumerate}
+
+Given the foundational multi-agent theoretical focus, the formal symmetry analysis, and the transparent characterization of operational limits, this work is closely aligned with the scope and readership of JAAMAS.
+
+This manuscript is original work, has not been published previously as an archival conference or journal paper, and is not under consideration elsewhere. The accompanying JAAMAS Information Sheet and Declarations are included with this submission package.
+
+\vspace{1.5em}
+\noindent Sincerely,\\[1.5em]
+\textbf{WonChan Cho}\\
+Department of Mathematics, Sungkyunkwan University\\
+Email: \texttt{chln0124@skku.edu}
+
+\end{document}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "num_agents": 4,
+  "height": 8,
+  "width": 8,
+  "density": 0.1,
+  "obs_radius": 3,
+  "max_episode_steps": 32,
+  "collision_system": "block_both",
+  "pogema_commit": "2e27a16af86fe47dfa62ab2f685a659ed5dc9910",
+  "use_cuda": false,
+  "num_iterations": 3,
+  "episodes_per_iteration": 2,
+  "model": {"hidden_dim": 64, "num_layers": 2, "num_heads": 4},
+  "search": {"simulations": 12, "max_depth": 4, "c_puct": 1.4, "gamma": 0.95, "temperature": 0.5},
+  "loss": {"c_value": 0.5, "lambda_safe_kl": 0.1, "c_entropy": 0.01},
+  "training": {"learning_rate": 0.001, "weight_decay": 0.0001, "epochs_per_iteration": 2}
+}
